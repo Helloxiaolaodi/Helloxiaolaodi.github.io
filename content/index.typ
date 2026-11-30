@@ -33,7 +33,7 @@ This is my personal website. I collect research notes, cycling records, and frag
 
 == Lighting Up Jiangxi — 2026–2027 Cycling Check-in
 
-From 2026 to 2027 I am riding the map of Jiangxi into light, one city at a time. So far: ① Nanchang, ② Jiujiang (2026-11-15), ③ Yichun (2026-11-29), ④ Fuzhou (2026-11-29) — 4 of Jiangxi's 11 prefecture-level cities lit up. (Across all my rides I have lit up 8 provinces and 35 cities so far.)
+From 2026 to 2027 I am riding the map of Jiangxi into light, one city at a time. So far: ① Nanchang, ② Jiujiang (2026-11-15), ③ Yichun (2026-11-29), ④ Fuzhou (2026-11-29) — 4 of Jiangxi's 11 prefecture-level cities lit up. (Across all my rides I have lit up 8 provinces and 37 cities so far.)
 
 == About This Site
 
@@ -64,7 +64,7 @@ If you also have a world worth recording, start here.
 
     == 点亮江西 · 2026–2027 单车骑行打卡
 
-    2026 到 2027 年，我用单车一城一城地点亮江西地图。目前已完成：① 南昌市，② 九江市（2026 年 11 月 15 日），③ 宜春市（2026 年 11 月 29 日）、④ 抚州市（2026 年 11 月 29 日），点亮进度 4/11。（累计已点亮 8 省 35 市。）
+    2026 到 2027 年，我用单车一城一城地点亮江西地图。目前已完成：① 南昌市，② 九江市（2026 年 11 月 15 日），③ 宜春市（2026 年 11 月 29 日）、④ 抚州市（2026 年 11 月 29 日），点亮进度 4/11。（累计已点亮 8 省 37 市。）
 
     == 关于本站
 
@@ -95,7 +95,7 @@ If you also have a world worth recording, start here.
 
     == 장시(江西) 점등 — 2026–2027 자전거 라이딩
 
-    2026년부터 2027년까지 자전거로 도시를 하나씩 밟으며 장시성 지도를 ‘점등’하고 있습니다. 지금까지: ① 난창(南昌), ② 주장(九江, 2026-11-15), ③ 이춘(宜春, 2026-11-29)·④ 푸저우(抚州, 2026-11-29) — 11개 시 중 4곳 점등. (지금까지 누적 8개 성, 35개 도시 점등.)
+    2026년부터 2027년까지 자전거로 도시를 하나씩 밟으며 장시성 지도를 ‘점등’하고 있습니다. 지금까지: ① 난창(南昌), ② 주장(九江, 2026-11-15), ③ 이춘(宜春, 2026-11-29)·④ 푸저우(抚州, 2026-11-29) — 11개 시 중 4곳 점등. (지금까지 누적 8개 성, 37개 도시 점등.)
 
     == 이 웹사이트에 대하여
 
