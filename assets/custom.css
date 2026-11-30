@@ -45,18 +45,41 @@ details.lang-fold[open] > summary::before { content: "▾"; }
   }
 }
 
-/* Margin-note photo stack on Home. A global `img { width: auto }` in tufted.css
-   overrides the HTML `width=` attribute, so each image renders at its natural
-   pixel width capped by the column. home-photo-1 is 290px wide but the map and
-   medal are 1195px / 4096px, so they fill the whole side column and look wider
-   than home-photo-1. Pin all three to one common width so they match exactly
-   (290px = home-photo-1's natural width; max-width keeps them from overflowing
-   narrow columns). */
-.marginnote img[src$="home-photo-1.jpg"],
-.marginnote img[src$="cycling-jiangxi-nanchang-jiujiang.jpg"],
-.marginnote img[src$="pbp2027-jiangxi-brm200-medal.jpg"] {
+/* Home sidebar photo stack. A global `img { width: auto }` in tufted.css overrides
+   the HTML `width=` attribute, so pin every photo in the stack to one common
+   width (290px = home-photo-1's natural width) so they match exactly; max-width
+   keeps them from overflowing narrow margin columns. */
+.marginnote .photo-stack img {
+  display: block;
   width: 290px;
   max-width: 100%;
   height: auto;
+  margin: 0 0 0.55rem;
+}
+.marginnote .photo-stack img:last-child {
+  margin-bottom: 0;
+}
+
+/* The photo stack scrolls vertically so a growing archive never stretches the
+   right-hand column down the whole page. Capped relative to the viewport so the
+   notes stay beside the intro text; a slim, quiet scrollbar keeps it restrained. */
+.marginnote .photo-stack {
+  display: block;
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+}
+.marginnote .photo-stack::-webkit-scrollbar {
+  width: 6px;
+}
+.marginnote .photo-stack::-webkit-scrollbar-track {
+  background: transparent;
+}
+.marginnote .photo-stack::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 999px;
 }
 
