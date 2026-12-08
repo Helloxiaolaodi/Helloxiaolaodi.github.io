@@ -1,0 +1,66 @@
+[
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "b554f39b595fadd58e42fc7eea6ae7d96a2624ef",
+    "size": 1614,
+    "url": "https://api.github.com/repos/YongxinLiu/Metagenome/contents/README.md?ref=master",
+    "html_url": "https://github.com/YongxinLiu/Metagenome/blob/master/README.md",
+    "git_url": "https://api.github.com/repos/YongxinLiu/Metagenome/git/blobs/b554f39b595fadd58e42fc7eea6ae7d96a2624ef",
+    "download_url": "https://raw.githubusercontent.com/YongxinLiu/Metagenome/master/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/YongxinLiu/Metagenome/contents/README.md?ref=master",
+      "git": "https://api.github.com/repos/YongxinLiu/Metagenome/git/blobs/b554f39b595fadd58e42fc7eea6ae7d96a2624ef",
+      "html": "https://github.com/YongxinLiu/Metagenome/blob/master/README.md"
+    }
+  },
+  {
+    "name": "denovo1",
+    "path": "denovo1",
+    "sha": "7be1e86575dd68abe2661063b84bfa5878a0d401",
+    "size": 0,
+    "url": "https://api.github.com/repos/YongxinLiu/Metagenome/contents/denovo1?ref=master",
+    "html_url": "https://github.com/YongxinLiu/Metagenome/tree/master/denovo1",
+    "git_url": "https://api.github.com/repos/YongxinLiu/Metagenome/git/trees/7be1e86575dd68abe2661063b84bfa5878a0d401",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/YongxinLiu/Metagenome/contents/denovo1?ref=master",
+      "git": "https://api.github.com/repos/YongxinLiu/Metagenome/git/trees/7be1e86575dd68abe2661063b84bfa5878a0d401",
+      "html": "https://github.com/YongxinLiu/Metagenome/tree/master/denovo1"
+    }
+  },
+  {
+    "name": "train1903",
+    "path": "train1903",
+    "sha": "74721c9dc9090068e57161385a45c97e05b1b25a",
+    "size": 0,
+    "url": "https://api.github.com/repos/YongxinLiu/Metagenome/contents/train1903?ref=master",
+    "html_url": "https://github.com/YongxinLiu/Metagenome/tree/master/train1903",
+    "git_url": "https://api.github.com/repos/YongxinLiu/Metagenome/git/trees/74721c9dc9090068e57161385a45c97e05b1b25a",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/YongxinLiu/Metagenome/contents/train1903?ref=master",
+      "git": "https://api.github.com/repos/YongxinLiu/Metagenome/git/trees/74721c9dc9090068e57161385a45c97e05b1b25a",
+      "html": "https://github.com/YongxinLiu/Metagenome/tree/master/train1903"
+    }
+  },
+  {
+    "name": "train1906",
+    "path": "train1906",
+    "sha": "13a4a05d5e6c0b7e1a44e994e92d124d854a88cd",
+    "size": 0,
+    "url": "https://api.github.com/repos/YongxinLiu/Metagenome/contents/train1906?ref=master",
+    "html_url": "https://github.com/YongxinLiu/Metagenome/tree/master/train1906",
+    "git_url": "https://api.github.com/repos/YongxinLiu/Metagenome/git/trees/13a4a05d5e6c0b7e1a44e994e92d124d854a88cd",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/YongxinLiu/Metagenome/contents/train1906?ref=master",
+      "git": "https://api.github.com/repos/YongxinLiu/Metagenome/git/trees/13a4a05d5e6c0b7e1a44e994e92d124d854a88cd",
+      "html": "https://github.com/YongxinLiu/Metagenome/tree/master/train1906"
+    }
+  }
+]

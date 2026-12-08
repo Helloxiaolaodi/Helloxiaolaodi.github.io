@@ -1,0 +1,213 @@
+[IMG:Geneious by Dotmatics] 
+
+Products [IMG:] AI-powered end-to-end solution for antibody discovery—from molecular modeling to wet lab, data analysis, and registration.
+Learn More 
+
+ [IMG:] Geneious Prime
+Comprehensive suite of molecular biology and sequence analysis tools
+Geneious Prime Overview
+
+Sequence Analysis & Assembly
+
+Cloning, Primers & CRISPR
+
+Automation & Data Management
+
+What’s New
+
+ [IMG:] Geneious Biologics
+Cloud-based antibody screening, analysis and visualization solution
+Geneious Biologics Overview
+
+Antibody Discovery
+
+Candidate Selection
+
+Security & Collaboration
+
+What’s New
+
+ Enterprise
+Resources [IMG:] Geneious Prime Resources
+Getting Started
+
+Geneious Academy
+
+User Manual
+
+Knowledge Base
+
+Download
+
+Install Plugins
+
+ [IMG:] Geneious Biologics Resources
+Getting Started
+
+Geneious Academy
+
+User Guide
+
+Data Security
+
+Request Demo
+
+Contact
+
+SupportHelp Center
+ [IMG:] Geneious Prime Support
+
+ [IMG:] Geneious Biologics Support
+
+ Pricing
+
+Sign InSIGN IN
+ [IMG:] Geneious Prime My Account
+
+ [IMG:] Geneious Biologics
+
+ [IMG:] Geneious Biologics Starter (Free)
+
+Free Trial
+
+ [IMG:] 
+
+Metagenomic Analysis in Geneious Prime
+This metagenomic analysis series shows how to process NGS amplicon data in Geneious Prime, from preprocessing with BBDuk trimming and read merging, through clustering reads into OTUs and BLASTing them against the NCBI 16S microbial database, to building a custom taxonomy database and classifying sequences with the Sequence Classifier. The series spans four videos, 4 to 5 minutes each.
+
+Course Content
+ 1. Preprocessing of NGS Amplicon Data
+ 3. Creating a Taxonomy Database
+
+ 2. Cluster and Batch Blast Amplicon Data
+ 4. Classifying Amplicon Data
+
+1. Preprocessing of NGS Amplicon Data
+
+Trim paired Illumina amplicon reads with BBDuk, removing adapters and low-quality bases, then merge overlapping pairs into consensus sequences. Use the Length Graph to extract reads within the expected size range and exclude contaminated sequences.
+
+LENGTH 5 minutes
+
+2. Cluster and Batch Blast Amplicon Data
+
+Cluster amplicon reads into OTUs using de novo assembly with high-stringency settings, since BLASTing millions of individual reads isn't practical. BLAST one representative sequence per OTU against a local NCBI 16S database to build a reference.
+
+LENGTH 5 minutes
+
+3. Creating a Taxonomy Database
+
+Format BLAST hits into a taxonomy database for the Sequence Classifier: remove duplicates, download full sequences, extract only the BLAST hit regions, then batch rename each sequence to its source organism using the per-sequence metadata field.
+
+LENGTH 4 minutes
+
+4. Classifying Amplicon Data
+
+Classify preprocessed, clustered amplicon reads against your taxonomy database using the Sequence Classifier, setting overlap identity cutoffs per taxonomic level, such as 95% for genus. Review results in the Summary, Classifications, and Results tables.
+
+LENGTH 4 minutes
+
+ Recommended Resources
+Plugin - BBDuk Trimmer
+Download the plugin for quality trimming and filtering your sequences.
+
+How to preprocess NGS reads?
+The best practice for preprocessing NGS reads in Geneious Prime.
+
+Manual for Sequence Classifier
+A guide to using the Sequence Classifier plugin in Geneious Prime.
+
+De novo assembly advisor decision tree & validation table
+Identify the most appropriate assembly algorithm for your data.
+
+ More Geneious Academy
+ [IMG:] 
+TUTORIALHow to Analyze a Metagenomic Dataset in Geneious Prime
+Assemble, filter and classify a 16S rRNA V4 amplicon dataset from paired Illumina MiSeq reads.
+Read Tutorial 
+
+ [IMG:] 
+VIDEO SERIESDe Novo Assembly in Geneious Prime
+Learn to assemble NGS reads without a reference genome, covering sensitivity settings, read normalization, and circular genome assembly in Geneious Prime.
+Watch Series 
+
+ [IMG:] 
+VIDEO SERIESAnnotate Sequences in Geneious Prime
+Annotate sequences in Geneious Prime by importing files, transferring or copying annotations between homologs, using a database, or annotating by BLAST.
+Watch Series 
+
+ [IMG:] 
+VIDEO SERIESCreate Automated Workflows in Geneious Prime
+Build a custom workflow in Geneious Prime from Sanger trimming to tree building, then scale it across document sets using parallel steps and branching.
+Watch Series 
+
+Get started with Geneious today
+Try Geneious FreePricing
+
+Geneious Prime [IMG:] 
+Features
+Sanger Sequencing
+NGS Sequencing
+Assembly & Mapping
+Alignments
+Phylogenetics
+Molecular Cloning
+Primer Design
+CRISPR
+Annotate & Predict
+Microsatellite Analysis
+NCBI & Blast
+Workflows
+Convert File Formats
+Geneious Cloud
+
+Resources
+Free Trial
+Pricing
+Quote Request
+Download
+Plugins
+API & CLI
+Academy
+User Manual
+Course Licenses
+iGEM
+What's New
+Support
+
+Geneious Biologics [IMG:] 
+Features
+Antibody Discovery
+Candidate Selection
+Clustering & Filtering
+NGS Screening
+Data Security
+Free Antibody Annotator
+
+Resources
+Free Trial
+Pricing
+Academy
+User Guide
+Support
+What's New
+Contact Sales
+
+Company
+About Geneious
+Customers
+Citations
+Dotmatics
+Portfolio
+Careers
+Security
+Contact
+
+ [IMG:] 
+© 2026 DotmaticsPrivacy Policy
+Legal Disclaimers
+Do Not Sell or Share My 
+ Personal Information
+
+Cookies Settings 
+Trademarks
+Whistleblowing

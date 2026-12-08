@@ -10,6 +10,12 @@
 == 2026
 
 #tufted.blog-entry(
+  date: datetime(year: 2026, month: 12, day: 8),
+  path: "2026-12-08-metagenomic-workflow/",
+  title: "宏基因组分析全流程（Shotgun Metagenomics）",
+)
+
+#tufted.blog-entry(
   date: datetime(year: 2026, month: 11, day: 26),
   path: "2026-11-26-qiime2-16s-amplicon/",
   title: "16S rRNA 扩增子生信分析全流程（QIIME 2 2024.2）",

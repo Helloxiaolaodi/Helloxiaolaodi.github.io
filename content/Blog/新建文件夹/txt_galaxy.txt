@@ -1,0 +1,1437 @@
+[IMG:Galaxy Training Network logo] 
+ 
+ Galaxy Training!
+
+ curriculum Learning Pathways
+
+ help Help
+
+ Get Support
+
+ question FAQs
+
+ feedback Galaxy Help Forum
+
+ gitter Discuss on Matrix
+
+ galaxy-gear Settings
+
+ Preferences
+
+ gtn-theme Theme
+
+ pref-dataprivate Data Privacy
+
+ For Everyone
+
+ github Propose a change or correction
+
+ Instructor Utilities
+
+ galaxy-barchart GTN statistics
+
+ galaxy-barchart Page View Metrics
+
+ galaxy-barchart GTN feedback
+
+ galaxy-rulebuilder-history Previous Versions
+
+ Older Versions
+
+ GTN Policies
+
+ Accessibility Guarantee
+ Generative AI Policy
+ Code of Conduct
+ Security Policy
+
+ Editorial Board
+ License Overview
+ References
+
+ Metagenomics data processing and analysis for microbiome
+
+ purlPURL: https://gxy.io/GTN:P00008
+
+ Comment: What is a Learning Pathway?
+ [IMG:A graphic depicting a winding path from a start symbol to a trophy, with tutorials along the way] 
+ We recommend you follow the tutorials in the order presented on this page. They have been selected to fit together and build up your knowledge step by step. If a lesson has both slides and a tutorial, we recommend you start with the slides, then proceed with the tutorial. 
+
+ This learning path aims to teach you the basics of Galaxy and analysis of metagenomics data.
+You will learn how to use Galaxy for analysis, and will be guided through the common
+steps of microbiome data analysis: quality control, taxonomic profiling, taxonomic binning, assembly, functional profiling, and also some applications
+
+ Module 1: Introduction to metagenomics
+
+ Why study the microbiome? What are the different approaches for metagenomics? This module will give you a short introduction to metagenomics.
+
+ Time estimation: 
+
+ Learning Objectives
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ Introduction to Microbiome Analysis
+
+ plain text
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Plain text slides
+
+ video
+
+ video Lecture (February 2021) - 15m
+
+ video View All
+
+ plain text
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Plain text slides
+
+ video
+
+ video Lecture (February 2021) - 15m
+
+ video View All
+
+ Module 2: Introduction to Galaxy
+
+ Get a first look at the Galaxy platform for data analysis. We start with a
+short introduction (video slides & practical) to familiarize you with the Galaxy
+interface, and then proceed with a slightly longer introduction tutorials where
+you perform a first, very simple, analysis.
+
+ Time estimation: 1 hour 40 minutes
+
+ Learning Objectives
+
+ Learn how to upload a file
+
+ Learn how to use a tool
+
+ Learn how to view results
+
+ Learn how to view histories
+
+ Learn how to extract and run a workflow
+
+ Learn how to share a history
+
+ Familiarize yourself with the basics of Galaxy
+
+ Learn how to obtain data from external sources
+
+ Learn how to run tools
+
+ Learn how histories work
+
+ Learn how to create a workflow
+
+ Learn how to share your work
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ A short introduction to Galaxy
+
+ español
+
+ plain text
+
+ Toggle Dropdown
+
+ Curated translations
+
+ Español
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Plain text slides
+
+ Toggle Dropdown
+
+ Video Languages
+
+ tutorial
+
+ Toggle Dropdown
+
+ Curated translations
+
+ Español
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (March 2025) - 27m
+
+ video View All
+
+ plain text
+
+ Toggle Dropdown
+
+ Curated translations
+
+ Español
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Plain text slides
+
+ Toggle Dropdown
+
+ Video Languages
+
+ tutorial
+
+ Toggle Dropdown
+
+ Curated translations
+
+ Español
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (March 2025) - 27m
+
+ video View All
+
+ Galaxy Basics for genomics
+
+ galaxy-intro
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (September 2024) - 18m
+
+ video Tutorial (July 2021) - 13m
+
+ video View All
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (September 2024) - 18m
+
+ video Tutorial (July 2021) - 13m
+
+ video View All
+
+ Module 3: Quality control
+
+ When analysing sequencing data, you should always start with a quality control step to clean your data and make sure your data is good enough to answer your research question.
+
+ Time estimation: 1 hour 30 minutes
+
+ Learning Objectives
+
+ Assess short reads FASTQ quality using FASTQE 🧬😎 and FastQC
+
+ Assess long reads FASTQ quality using Nanoplot and PycoQC
+
+ Perform quality correction with Cutadapt (short reads)
+
+ Summarise quality metrics MultiQC
+
+ Process single-end and paired-end data
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ Quality Control
+
+ deutsch
+ 
+ español
+ 
+ italiano
+
+ plain text
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Plain text slides
+
+ tutorial
+
+ Toggle Dropdown
+
+ Curated translations
+
+ Deutsch
+
+ Español
+
+ Italiano
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Lecture (February 2021) - 40m
+
+ video Tutorial (September 2024) - 51m
+
+ video Tutorial (May 2023) - 50m
+
+ video Tutorial (February 2021) - 1h10m
+
+ video View All
+
+ plain text
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Plain text slides
+
+ tutorial
+
+ Toggle Dropdown
+
+ Curated translations
+
+ Deutsch
+
+ Español
+
+ Italiano
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Lecture (February 2021) - 40m
+
+ video Tutorial (September 2024) - 51m
+
+ video Tutorial (May 2023) - 50m
+
+ video Tutorial (February 2021) - 1h10m
+
+ video View All
+
+ Module 4: Community taxonomic profiling
+
+ This module covers the following questions:
+
+ Which species (or genera, families, …) are present in my sample?
+
+ What are the different approaches and tools to get the community profile of my sample?
+
+ How can we visualize and compare community profiles?
+
+This module will cover taxonomic profiling in theory and also with an example tutorial.
+
+ Time estimation: 3 hours
+
+ Learning Objectives
+
+ Explain what taxonomic assignment is
+
+ Explain how taxonomic assignment works
+
+ Apply Kraken and MetaPhlAn to assign taxonomic labels
+
+ Apply Krona and Pavian to visualize results of assignment and understand the output
+
+ Identify taxonomic classification tool that fits best depending on their data
+
+ Inspect metagenomics data
+
+ Run metagenomics tools
+
+ Identify yeast species contained in a sequenced beer sample using DNA
+
+ Visualize the microbiome community of a beer sample
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ Taxonomic Profiling and Visualization of Metagenomic Data
+
+ metagenomics
+ 
+ taxonomic profiling
+ 
+ microgalaxy
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (April 2025) - 2h4m
+
+ video Tutorial (May 2023) - 1h15m
+
+ video View All
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (April 2025) - 2h4m
+
+ video Tutorial (May 2023) - 1h15m
+
+ video View All
+
+ Identification of the micro-organisms in a beer using Nanopore sequencing
+
+ nanopore
+ 
+ beer
+ 
+ citizen science
+ 
+ metagenomics
+ 
+ microgalaxy
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (May 2023) - 1h5m
+
+ video View All
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (May 2023) - 1h5m
+
+ video View All
+
+ Module 5: Community diversity
+
+ This module covers the following questions:
+
+ How many different taxons are present in my sample? How do I additionally take their relative abundance into account?
+
+ How similar or how dissimilar are my samples in term of taxonomic diversity?
+
+ What are the different metrics used to calculate the taxonomic diversity of my samples?
+
+ Time estimation: 20 minutes
+
+ Learning Objectives
+
+ Explain what taxonomic diversity is
+
+ Explain different metrics to calculate α and β diversity
+
+ Apply Krakentools to calculate α and β diversity and understand the output
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ Calculating α and β diversity from microbiome taxonomic data
+
+ metagenomics
+ 
+ diversity
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (August 2024) - 23m
+
+ video View All
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (August 2024) - 23m
+
+ video View All
+
+ Module 6: Assembly
+
+ This module covers the following questions:
+
+ Why metagenomic data should be assembled?
+
+ What is the difference between co-assembly and individual assembly?
+
+ What is the difference between reads, contigs and scaffolds?
+
+ How tools based on De Bruijn graph work?
+
+ How to assess the quality of metagenomic data assembly?
+
+ Time estimation: 2 hours
+
+ Learning Objectives
+
+ Describe what an assembly is.
+
+ Explain the difference between co-assembly and individual assembly.
+
+ Explain the difference between reads, contigs and scaffolds.
+
+ Explain how tools based on de Bruijn graph work.
+
+ Evaluate the quality of the Assembly with QUAST, Bowtie2, and CoverM-Contig.
+
+ Construct and apply simple assembly pipelines on short read data.
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ Assembly of metagenomic sequencing data
+
+ assembly
+ 
+ metagenomics
+ 
+ microgalaxy
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (March 2026) - 1h15m
+
+ video Tutorial (May 2023) - 1h
+
+ video View All
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (March 2026) - 1h15m
+
+ video Tutorial (May 2023) - 1h
+
+ video View All
+
+ Module 7: Taxonomic binning
+
+ This module covers the process used to classify DNA sequences obtained from metagenomic sequencing into discrete groups, or bins, based on their similarity to each other.
+
+ Time estimation: 2 hours
+
+ Learning Objectives
+
+ Describe what is metagenomics binning.
+
+ Describe common challenges in metagenomics binning.
+
+ Perform metagenomic binning using MetaBAT 2 software.
+
+ Evaluation of MAG quality and completeness using CheckM software.
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ Binning of metagenomic sequencing data
+
+ binning
+ 
+ metagenomics
+ 
+ microgalaxy
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (March 2026) - 34m
+
+ video Tutorial (August 2024) - 25m
+
+ video View All
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (March 2026) - 34m
+
+ video Tutorial (August 2024) - 25m
+
+ video View All
+
+ Module 8: Applying concepts to metatranscriptomics data
+
+ This module covers the following questions:
+
+ How to analyze metatranscriptomics data?
+
+ What information can be extracted of metatranscriptomics data?
+
+ How to assign taxa and function to the identified sequences?
+
+ Time estimation: 5 hours
+
+ Learning Objectives
+
+ Choose the best approach to analyze metatranscriptomics data
+
+ Understand the functional microbiome characterization using metatranscriptomic results
+
+ Understand where metatranscriptomics fits in 'multi-omic' analysis of microbiomes
+
+ Visualise a community structure
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ Metatranscriptomics analysis using microbiome RNA-seq data
+
+ metatranscriptomics
+ 
+ microgalaxy
+
+ plain text
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Plain text slides
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (May 2023) - 1h5m
+
+ video Tutorial (February 2021) - 1h30m
+
+ video View All
+
+ plain text
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Plain text slides
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (May 2023) - 1h5m
+
+ video Tutorial (February 2021) - 1h30m
+
+ video View All
+
+ Recommended follow-up tutorials
+
+ Time estimation: 5 hours
+
+ Learning Objectives
+
+ Perform metagenomics read mapping against mobile genetic element database.
+
+ Evaluate the distribution of mapping scores to identify high-quality alignments.
+
+ Evaluate plasmid coverage to determine effective filtering thresholds.
+
+ Filter alignments based on plasmid coverage and mapping quality.
+
+ Justify the filtering thresholds chosen for identifying plasmid sequences.
+
+ Generate a curated table of plasmid sequences and convert it into a FASTA file for further analysis.
+
+ Use tools to process sequences, ensuring data is sorted, deduplicated, and formatted correctly.
+
+ Annotate features on the identified plasmids using mobile genetic element database annotations.
+
+ Construct a final annotated dataset integrating genetic element information for downstream applications.
+
+ Check quality reports generated by FastQC and NanoPlot for metagenomics Nanopore data
+
+ Preprocess the sequencing data to remove adapters, poor quality base content and host/contaminating reads
+
+ Perform taxonomy profiling indicating and visualizing up to species level in the samples
+
+ Identify pathogens based on the found virulence factor gene products via assembly, identify strains and indicate all antimicrobial resistance genes in samples
+
+ Identify pathogens via SNP calling and build the consensus gemone of the samples
+
+ Relate all samples' pathogenic genes for tracking pathogens via phylogenetic trees and heatmaps
+
+ Lesson
+ Slides
+ Hands-on
+ Recordings
+
+ Query an annotated mobile genetic element database to identify and annotate genetic elements (e.g. plasmids) in metagenomics data
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ Pathogen detection from (direct Nanopore) sequencing data using Galaxy - Foodborne Edition
+
+ microgalaxy
+ 
+ Nanopore data analysis
+ 
+ Pathogens detection
+ 
+ Phylogenetic tree
+ 
+ Heatmap
+ 
+ cyoa
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (August 2024) - 1h55m
+
+ video Tutorial (May 2023) - 1h45m
+
+ video View All
+
+ tutorial
+
+ Toggle Dropdown
+
+ Automatic translations
+
+ Deutsch
+
+ Español
+
+ 中文
+
+ Français
+
+ 日本語
+
+ Português
+
+ العربية
+
+ Italiano
+
+ More Languages
+
+ video
+
+ video Tutorial (August 2024) - 1h55m
+
+ video Tutorial (May 2023) - 1h45m
+
+ video View All
+
+ Editorial Board
+
+ This material is reviewed by our Editorial Board:
+
+ [IMG:orcid logo] [IMG:Bérénice Batut avatar] 
+ Bérénice Batut
+
+ Funding
+
+ These individuals or organisations provided funding support for the development of this resource
+
+ [IMG:Logo] 
+
+ Gallantries
+
+ This project (2020-1-NL01-KA203-064717) is funded with the support of the Erasmus+ programme of the European Union. Their funding has supported a large number of tutorials within the GTN across a wide array of topics.
+
+ GTN
+ 
+ The GTN provides learners with a free, open repository of online training
+ materials, with a focus on hands-on training that aims to be directly applicable for learners.
+ We aim to connect researchers and learners with local trainers, and events worldwide.
+
+ We promote FAIR and Open Science practices worldwide, are committed to the accessibility of this platform and training for everyone.
+
+ About Us
+ 
+ About
+
+ Code of Conduct
+
+ Accessibility Policy
+
+ Generative AI Policy
+
+ Security Policy
+
+ 100% FAIR Training Policy
+
+ Collaborative Development
+
+ Page
+
+ purlPURL: gxy.io/GTN:P00008
+
+ Content licensed under Creative Commons Attribution 4.0 International License
+
+ github Edit on GitHub
+
+ github View Changes on GitHub
+
+ Support
+ 
+ Galaxy FAQs
+
+ Galaxy Help Forum
+
+ GTN Slack Chat
+
+ GTN Matrix Chat
+
+ Galaxy Matrix Chat
+
+ Framework
+ 
+ Revision 69c5217
+
+ MIT Licensed
+
+ Jekyll(4.3.2 | production)
+
+ Follow Us!
+ 
+ Mastodon
+
+ Bluesky
+
+ Publications
+ 
+ Hiltemann et al. 2023
+
+ Batut et al. 2018
+
+ Citing Us

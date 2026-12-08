@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Protein & Cell：扩增子和宏基因组数据分析实用指南</title>
+    <meta name="description" content="《扩增子和宏基因组数据分析实用指南》 A practical guide to amplicon and metagenome"/>
+    <meta name="keywords" content="热心肠研究院，热心肠先生，热心肠日报，热心肠智库，肠·道演讲，中国肠道大会，中国肠道产业大会，肠道产业，肠道，菌群" />
+    <link rel="icon" href="https://cdn.mr-gut.cn/statics/3.0/xicon/xicon_rxcyjy.svg?20240506" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no"/>
+    <meta data-react-helmet="true" property="og:title" content="Protein & Cell：扩增子和宏基因组数据分析实用指南"/>
+    <meta data-react-helmet="true" property="og:description" content="《扩增子和宏基因组数据分析实用指南》 A practical guide to amplicon and metagenome"/>
+    <meta data-react-helmet="true" property="og:image" content="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/3.0/images/share/rxcyjy.png"/>
+    <meta data-react-helmet="true" property="og:type" content="article"/>
+    <!--jquery-->
+    <script type="text/javascript" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/js/ext/jquery-1.11.3.min.js"></script>
+    <script type="text/javascript" src="https://cdn.mr-gut.cn/statics/js/ext/jquery.form.js"></script>
+    <!--layui-->
+    <link rel="stylesheet" href="https://cdn.mr-gut.cn/statics/js/ext/layui/css/layui.css">
+    <!--icon-->
+    <link rel="stylesheet" type="text/css" href="https://at.alicdn.com/t/font_1339173_h4w54ht2fno.css">
+    <!--自定义css-->
+    <link rel="stylesheet" type="text/css" href="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/3.0/css/pc/rxcyjy.min.css?20240506" />
+    <link rel="stylesheet" type="text/css" href="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/gutui/pc/gutui.min.css?20240506" />
+    <link rel="stylesheet" type="text/css" href="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/js/login/index.min.css?20240506" />
+    <link rel="stylesheet" type="text/css" href="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/3.0/css/pc/base.css">
+
+    <!--自定义js-->
+    <script type="text/javascript" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/gutui/gutui.js?20240506"></script>
+
+    <!--New 登录-->
+    <script type="text/javascript" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/js/login/index.js?20240506"></script>
+	<!-- vue -->
+	<script src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/vue/vue.min.js?20240506"></script>
+	<script src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/vue/qs.js?20240506"></script>
+	<script src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/vue/axios.min.js?20240506"></script>
+    <script type="text/javascript" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/vue/axios.config.js?20240506"></script>
+
+    
+<!-- element-ui -->
+<link type="text/css" rel="stylesheet" href="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/js/ext/elementui/2.15.6/index.css"/>
+<script type="text/javascript" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/js/ext/elementui/2.15.6/index.js"></script>
+<!-- element-ui end -->
+
+    <!--统计-->
+          <script type="text/javascript" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/js/spot/sr.js?20240506"></script>
+          <script>
+  var _hmt = _hmt || [];
+  (function () {
+    var baidu_statis_code = '80a5758ab9937e695d923c47b1e1b6a7';
+    var pageURL = '/articles/ss/a8be09d9eae14a5f8a55ddb8069f4ea5';
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?" + baidu_statis_code;
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+    _hmt.push(['_setAutoPageview', false]);
+    _hmt.push(['_trackPageview', pageURL]);
+  })();
+</script>  </head>
+  <body>
+    <!-- header -->
+      <div class="rxc-header">
+          <div class="rxc-nav">
+        <a class="rxc-logo rxc-logo-zhiku" href="/"
+           style="min-width: unset;width: 113px;display: block;background: url('	https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcgw/logo.svg') no-repeat;"></a>
+        <div class="rxc-nav-box" style="justify-content: space-between; width: 100%;">
+          <ul class="rxc-nav-ul rxc-user">
+            <li  path="/" class="nav-item"><a  href="/"
+                                                                class="link nuxt-link-active">首页</a>
+              
+            </li>
+            <li  path="/daily" class="nav-item rxc-user-icon"><a  href="/daily"
+                                                                                   aria-current="page" class="link nuxt-link-exact-active nuxt-link-active">热心肠日报</a>
+              <i class="iconfont icon-xia"></i>
+              <ul data-v-64e8cd80=""  class="nav-list one-menu">
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" href="/daily/academic" target="_blank" class="link">文献库</a>
+                  
+                </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" href="/daily/industry" target="_blank" class="link">产业库</a>
+                  
+                </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" href="/daily/bd" target="_blank" class="link">榜单</a> <!---->
+                  <!---->
+                </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/about#daily"
+                                                           class="link">关于日报</a> </li>
+              </ul>
+            </li>
+            <li  path="/talks" class="nav-item"><a  href="/talks"
+                                                                     class="link">《肠·道》演讲</a>
+              <i class="iconfont icon-xia"></i>
+              <ul data-v-64e8cd80=""  class="nav-list  one-menu">
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" href="javascript:;" class="link">往期精彩</a>
+                  <i class="iconfont icon-xia" style="transform: rotate(-90deg);"></i>
+                  <ul data-v-64e8cd80="" class="nav-list">
+                    <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/talks#《肠·道》2024"
+                                                               class="link">《肠·道》2024</a> </li>
+                    <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/talks#《肠·道》2023"
+                                                               class="link">《肠·道》2023</a> </li>
+                    <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/talks#《肠·道》2022"
+                                                               class="link">《肠·道》2022</a> </li>
+                    <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/talks#《肠·道》2021"
+                                                               class="link">《肠·道》2021</a> </li>
+                    <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/talks#《肠·道》2020"
+                                                               class="link">《肠·道》2020</a> </li>
+                    <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/talks#《肠·道》2019"
+                                                               class="link">《肠·道》2019</a> </li>
+                    <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/talks#《肠·道》2018"
+                                                               class="link">《肠·道》2018</a> </li>
+                    <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/talks#《肠·道》2017"
+                                                               class="link">《肠·道》2017</a> </li>
+                                                               
+                  </ul>
+                </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/about#talks"
+                                                           class="link">关于《肠·道》</a> </li>
+              </ul>
+            </li>
+            <li  class="nav-item"><a  target="_blank" href="https://cs.chinagut.cn/"
+              class="link">肠道大会</a> </li>
+            <li  class="nav-item"><a  target="_blank" href="https://rxc.chinagut.cn/"
+                class="link">热心肠大会</a> </li>
+            <li  path="/zhiku" class="nav-item"><a  href="/zhiku"
+                                                                     class="link">热心肠智库</a>
+              <i class="iconfont icon-xia"></i>
+              <ul data-v-64e8cd80=""  class="nav-list  one-menu">
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/zhiku/persons"
+                                                           class="link">智库专家</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/zhiku/dongtai"
+                                                           class="link">专家动态</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/zhiku/news"
+                                                           class="link">智库新闻</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/about#zhiku"
+                                                           class="link">关于智库</a> </li>
+              </ul>
+            </li>
+            <li  class="nav-item"><a  target="_blank" href="/scholarship"
+                                                       class="link">奖学金</a> </li>
+            <li  class="nav-item"><a  target="_blank" href="https://cs.chinagut.cn/rxcj"
+                                                       class="link">年度人物奖</a> </li>
+            <li  class="nav-item"><a  href="javascript:;" class="link">更多</a>
+              <i class="iconfont icon-xia"></i>
+              <ul data-v-64e8cd80=""  class="nav-list one-menu">
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="https://rxc.chinagut.cn/hope"
+                                                           class="link">HOPE</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" href="/articles/meeting_news"
+                                                           class="link">会议信息</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" target="_blank" href="/art/"
+                                                           class="link">科学与艺术</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" href="/academic"
+                                                           class="link">学术专刊</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80="" href="/rai" class="link">R·AI</a> <!---->
+                  <!---->
+                </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80=""  href="/weekly/latest"
+                                                           class="link">周刊</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80=""  href="/articles/yuanchuang"
+                                                           class="link">热心肠先生</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80=""  href="/articles/mrgut_news"
+                                                           class="link">研究院动态</a> </li>
+                <li data-v-64e8cd80="" class="nav-item"><a data-v-64e8cd80=""  href="/about"
+                                                           class="link">关于我们</a> </li>
+              </ul>
+            </li>
+          </ul>
+          <ul class="rxc-nav-right rxc-user">
+            <li>
+              <div class="link search-wrap" onmouseenter="showInput()" onmouseleave="handleBlur()">
+                <input type="text" onfocus="inputFocus()" @blur="inputBlur()">
+                <img class="icon icon1" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcgw/search-pc.svg"
+                     alt="">
+                <span ref="search-text">搜索</span>
+              </div>
+            </li>
+                                          <li onclick="login()">
+                  <div class="link">
+                    <img class="icon" style="margin-top:-1px"
+                         src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcgw/user-pc.svg" />
+                    <span>登录</span>
+                  </div>
+                </li>
+                                      </ul>
+        </div>
+      </div>
+    
+  </div>
+
+  <!-- js -->
+  <script>
+
+    var inputFalse = false
+    let currentUrlArr = window.location.pathname.split('/')
+    var currentUrl = currentUrlArr[1]
+
+    $('.search-wrap').click(function (e) {
+      e.stopPropagation()
+    })
+
+    $(document).click(function () {
+      inputFalse = false
+      handleBlur()
+    })
+
+    function login() {
+      showLogin()
+    }
+
+    function inputFocus() {
+      inputFalse = true
+    }
+
+    function inputBlur() {
+      inputFalse = false
+    }
+
+    function showInput() {
+      $('.search-wrap input').val('')
+      $('.search-wrap span').css({
+        color: 'rgba(153, 153, 153, 1)'
+      })
+      $('.search-wrap img').attr('src', 'https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcgw/search-pc-g.svg')
+      $('.search-wrap input').css({
+        width: '230px',
+        opacity: '1'
+      })
+    }
+
+    function handleBlur() {
+    if (inputFalse) return
+      setTimeout(() => {
+        $('.search-wrap input').css({
+          width: '10px',
+          opacity: '0'
+        })
+        $('.search-wrap img').attr('src', 'https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcgw/search-pc.svg')
+        $('.search-wrap span').css({
+          color: 'rgba(51, 51, 51, 1)'
+        })
+      }, 50)
+    }
+
+    $('.search-wrap input').on('keydown', function (e) {
+    if (e.keyCode == 13 && $(this).val().trim()) {
+      window.open(`/search?q=${encodeURIComponent($(this).val().trim())}`, '_self')
+      }
+    })
+
+    $('.search-wrap .icon1').on('click', function (e) {
+    if ($('.search-wrap input').val().trim()) {
+      window.open(`/search?q=${encodeURIComponent($('.search-wrap input').val().trim())}`, '_self')
+      }
+    })
+    $('.search-wrap span').on('click', function (e) {
+    if ($('.search-wrap input').val().trim()) {
+      window.open(`/search?q=${encodeURIComponent($('.search-wrap input').val().trim())}`, '_self')
+      }
+    })
+    $('.rxc-nav-ul>.nav-item').each((index, item) => {
+      if ($(item).attr('path') == '/' + currentUrl) {
+        $(item).addClass('active')
+      }
+    });
+  </script>
+  <div class="rxc-login-box" id="mcb_login">
+  <div class="rxc-login-content">
+    <div class="rxc-login-main">
+      <div class="rxc-login-title">
+        <img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcyjy/rxcyjy-logo.svg">
+        <span class="rxc-login-close" onclick="pop_close()">关闭</span>
+      </div>
+      <div class="rxc-login-qrcode">
+        <a href="javascript:;" class="rxc-phone-login-btn" onclick="pop_phone_login()">手机邮箱登录</a>
+        <div class="rxc-login-header">扫码登录</div>
+        <div class="rxc-login-by-qr">
+          <div class="rxc-login-qr-img">
+            <img src="" class="rxc-pass-qr pass_qr"/>
+            <img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/statics/3.0/images/loading.gif" class="rxc-pass-loading pass_loading"/>
+          </div>
+          <div class="rxc-login-tips hi_first">微信扫描二维码快捷登录</div>
+          <div class="rxc-login-tips2 hi_second"><span class="pass_name"></span>验证成功，将在<span class="pass_time">3</span>秒钟后跳转</div>
+          <div class="rxc-login-tips2 hi_third">已超时，请&nbsp;<a href="javascript:;" class="pass_retry">重试</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rxc-login-box" id="phone_login">
+  <div class="rxc-login-content">
+    <div class="rxc-login-main">
+      <div class="rxc-login-title">
+        <img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcyjy/rxcyjy-logo.svg">
+        <span class="rxc-login-close" onclick="pop_close()">关闭</span>
+      </div>
+      <div class="rxc-login-phone">
+        <a href="javascript:;" class="rxc-weixin-login-btn" onclick="pop_weixin_login()">二维码登录</a>
+        <div class="rxc-login-header-l">
+          <a href="javascript:;" class="gut-blue-font" onclick="pop_phone_login()">手机登录</a>
+          <a href="javascript:;" onclick="pop_email_login()">邮箱登录</a>
+        </div>
+        <div class="rxc-login-by-email">
+          <div class="rxc-login-tel">
+            <select id="area_code">
+              <option value="">+86</option>
+              <option value="1">+1</option>
+              <option value="852">+852</option>
+              <option value="886">+886</option>
+              <option value="81">+81</option>
+              <option value="65">+65</option>
+              <option value="61">+61</option>
+              <option value="44">+44</option>
+            </select>
+            <input id="phone" type="text" class="" placeholder="请输入手机号" autocomplete="off">
+          </div>
+          <div class="">
+            <input id="phone_vcode" class="rxc-phone-vcode-input " type="text" placeholder="请输入6位验证码" maxlength="6" autocomplete="off">
+            <button id="phone_vcode_btn" type="button" class="rxc-phone-vcode-btn" onclick="sendPhoneCode(this)">获取验证码</button>
+          </div>
+          <div id="phone-tips" class="weui-cells__tips rxc-phone-tips"></div>
+          <div class="mt20">
+            <button type="button" class="rxc-login-button" onclick="phoneLogin(this)">登录 / 注册</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rxc-login-box" id="email_login">
+  <div class="rxc-login-content">
+    <div class="rxc-login-main">
+      <div class="rxc-login-title">
+        <img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcyjy/rxcyjy-logo.svg">
+        <span class="rxc-login-close" onclick="pop_close()">关闭</span>
+      </div>
+      <div class="rxc-login-phone">
+        <a href="javascript:;" class="rxc-weixin-login-btn" onclick="pop_weixin_login()">二维码登录</a>
+        <div class="rxc-login-header-l">
+          <a href="javascript:;" onclick="pop_phone_login()">手机登录</a>
+          <a href="javascript:;" class="gut-blue-font" onclick="pop_email_login()">邮箱登录</a>
+        </div>
+        <div class="rxc-login-by-email">
+          <div class="rxc-login-email">
+            <input id="email" type="text" class="" placeholder="请输入邮箱" autocomplete="off">
+          </div>
+          <div class="">
+            <input id="email_vcode" class="rxc-phone-vcode-input " type="text" placeholder="请输入6位验证码" maxlength="6" autocomplete="off">
+            <button id="email_vcode_btn" type="button" class="rxc-phone-vcode-btn" onclick="sendEmailCode(this)">获取验证码</button>
+          </div>
+          <div id="email-tips" class="weui-cells__tips rxc-phone-tips"></div>
+          <div class="mt20">
+            <button type="button" class="rxc-login-button" onclick="emailLogin(this)">登录 / 注册</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript" src="https://cdn.mr-gut.cn/statics/js/public/front_login.js"></script>
+<!--提取公共代码里-->
+<script type="text/javascript">
+  /**
+   * 隐藏元素
+   * @param {type} e
+   */
+  function elemHide(e) {
+    $(e).hide();
+    $(e).addClass('hide');
+  }
+  /**
+   * 展示元素
+   * @param {type} e
+   */
+  function elemShow(e) {
+    $(e).show();
+    $(e).removeClass('hide');
+  }
+</script>
+<script type="text/javascript">
+  var ccc = new Login("mcb_login", function () {
+    ccc.close();
+    location.reload();
+  });
+  ccc.init();
+  function web_weixin_login() {
+    ccc.show();
+    elemHide("#phone_login");
+    elemHide("#email_login");
+  }
+
+  function pop_weixin_login() {
+    ccc.show();
+    elemHide("#phone_login");
+    elemHide("#email_login");
+  }
+
+  function pop_phone_login() {
+    ccc.close();
+    elemShow("#phone_login");
+    elemHide("#email_login");
+  }
+
+  function pop_email_login() {
+    ccc.close();
+    elemHide("#phone_login");
+    elemShow("#email_login");
+  }
+
+  function pop_close() {
+    ccc.close();
+    elemHide("#phone_login");
+    elemHide("#email_login");
+  }
+
+  // 隐藏close按钮
+  function hideLoginCloseBtn() {
+    $('.rxc-login-close').hide();
+  }
+
+</script>
+<script type="text/javascript">
+  var count = 60;
+  var phoneCount = 0;
+  var emailCount = 0;
+  function sendPhoneCode(e) {
+    $("#phone-tips").text('');
+    $("#phone_vcode").val('');
+    var phone = $.trim($("#phone").val());
+    var area_code = $.trim($("#area_code").val());
+    if (phone == "") {
+      $("#phone-tips").text('请输入手机号');
+      $("#phone").focus();
+      return;
+    }
+    if (!is_number(phone)) {
+      $("#phone-tips").text('手机号格式不正确');
+      return;
+    }
+    if (area_code == '' && !is_china_phone(phone)) {
+      $("#phone-tips").text('手机号格式不正确');
+      return;
+    }
+    layer.load(1, {shade: 0.3});
+    $.ajax({
+      url: "/users/axSmsLoginVerifyCode",
+      dataType: 'json',
+      type: 'POST',
+      data: {
+        phone: phone,
+        area_code: area_code
+      },
+      success: function (rt) {
+        layer.closeAll();
+        if (rt.rt > 0) {
+          $("#phone_vcode_btn").attr("disabled", true);
+          $("#phone_vcode_btn").addClass('rxc-phone-vcode-send');
+          phoneCount = count;
+          PhoneInterValObj = window.setInterval(function () {
+            if (phoneCount == 0) {
+              window.clearInterval(PhoneInterValObj); //停止计时器
+              $("#phone_vcode_btn").removeAttr("disabled"); //启用按钮
+              $("#phone_vcode_btn").removeClass('rxc-phone-vcode-send');
+              $("#phone_vcode_btn").text("获取验证码");
+            } else {
+              phoneCount--;
+              $("#phone_vcode_btn").text(phoneCount + '秒后重发');
+            }
+          }, 1000);
+        } else {
+          if (rt.errmsg) {
+            $("#phone-tips").text(rt.errmsg);
+          } else {
+            layer.msg('获取验证码失败');
+          }
+        }
+      }
+    });
+  }
+
+  function sendEmailCode(e) {
+    $("#email-tips").text('');
+    $("#email_vcode").val('');
+    var email = $.trim($("#email").val());
+    if (email == "") {
+      $("#email-tips").text('请输入邮箱');
+      $("#email").focus();
+      return;
+    }
+    if (!is_email(email)) {
+      $("#email-tips").text('邮箱格式不正确');
+      return;
+    }
+    layer.load(1, {shade: 0.3});
+    $.ajax({
+      url: "/users/axEmailLoginVerifyCode",
+      dataType: 'json',
+      type: 'POST',
+      data: {
+        email: email
+      },
+      success: function (rt) {
+        layer.closeAll();
+        if (rt.rt > 0) {
+          $("#email_vcode_btn").attr("disabled", true);
+          $("#email_vcode_btn").addClass('rxc-phone-vcode-send');
+
+          emailCount = count;
+          EmailInterValObj = window.setInterval(function () {
+            if (emailCount == 0) {
+              window.clearInterval(EmailInterValObj); //停止计时器
+              $("#email_vcode_btn").removeAttr("disabled"); //启用按钮
+              $("#email_vcode_btn").removeClass('rxc-phone-vcode-send');
+              $("#email_vcode_btn").text("获取验证码");
+            } else {
+              emailCount--;
+              $("#email_vcode_btn").text(emailCount + '秒后重发');
+            }
+          }, 1000);
+        } else {
+          if (rt.errmsg) {
+            $("#email-tips").text(rt.errmsg);
+          } else {
+            layer.msg('获取验证码失败');
+          }
+        }
+      }
+    });
+  }
+
+  function phoneLogin(e) {
+    $("#phone-tips").text('');
+    var phone = $.trim($("#phone").val());
+    var area_code = $.trim($("#area_code").val());
+    if (phone == "") {
+      $("#phone-tips").text('请输入手机号');
+      $("#phone").focus();
+      return;
+    }
+    if (!is_number(phone)) {
+      $("#phone-tips").text('手机号格式不正确');
+      return;
+    }
+    if (area_code == '' && !is_china_phone(phone)) {
+      $("#phone-tips").text('手机号格式不正确');
+      return;
+    }
+    var code = $.trim($("#phone_vcode").val());
+    if (code == "") {
+      $("#phone-tips").text('请输入验证码');
+      $("#phone_vcode").focus();
+      return;
+    }
+    if (code.length != 6) {
+      $("#phone-tips").text('验证码格式不正确');
+      return;
+    }
+    layer.load(1, {shade: 0.3});
+    $.ajax({
+      url: "/users/axPhoneLogin",
+      dataType: 'json',
+      type: 'POST',
+      data: {
+        phone: phone,
+        area_code: area_code,
+        code: code
+      },
+      success: function (rt) {
+        layer.closeAll();
+        if (rt.rt > 0) {
+          layer.msg('登录成功', {time: 1000}, function () {
+            if (rt.redirect) {
+              location.href = rt.redirect;
+            } else {
+              location.reload();
+            }
+          });
+        } else {
+          if (rt.errmsg) {
+            $("#phone-tips").text(rt.errmsg);
+          } else {
+            layer.msg('登录失败');
+          }
+        }
+      }
+    });
+  }
+
+  function emailLogin(e) {
+    $("#email-tips").text('');
+    var email = $.trim($("#email").val());
+    if (email == "") {
+      $("#email-tips").text('请输入邮箱');
+      $("#email").focus();
+      return;
+    }
+    if (!is_email(email)) {
+      $("#email-tips").text('邮箱格式不正确');
+      return;
+    }
+    var code = $.trim($("#email_vcode").val());
+    if (code == "") {
+      $("#email-tips").text('请输入验证码');
+      $("#email_vcode").focus();
+      return;
+    }
+    if (code.length != 6) {
+      $("#email-tips").text('验证码格式不正确');
+      return;
+    }
+    layer.load(1, {shade: 0.3});
+    $.ajax({
+      url: "/users/axEmailLogin",
+      dataType: 'json',
+      type: 'POST',
+      data: {
+        email: email,
+        code: code
+      },
+      success: function (rt) {
+        layer.closeAll();
+        if (rt.rt > 0) {
+          layer.msg('登录成功', {time: 1000}, function () {
+            if (rt.redirect) {
+              location.href = rt.redirect;
+            } else {
+              location.reload();
+            }
+          });
+        } else {
+          if (rt.errmsg) {
+            $("#email-tips").text(rt.errmsg);
+          } else {
+            layer.msg('登录失败');
+          }
+        }
+      }
+    });
+  }
+</script>  <script type="text/javascript">
+    function logout() {
+      $.ajax({
+        url: "/users/axLogout",
+        dataType: 'json',
+        async: true,
+        success: function (rt) {
+          if (rt.rt > 0) {
+            location.reload();
+          } else {
+            layer.msg('系统异常！');
+          }
+        }
+      });
+    }
+    function showJournals() {
+      $.ajax({
+        url: "https://rai-api.chinagut.cn/api/bjb/user/channals",
+        dataType: 'json',
+        async: true,
+        type: 'GET',
+        xhrFields: {
+          withCredentials: true
+        },
+        success: function (res) {
+          if (res.code == 200) {
+            var div = $(".rxc-nav-select");
+            $.each(res.data.reverse(), function (i, item) {
+              var link = `<a class="a" href="https://raieb.chinagut.cn/?id=${item.channelId}" target="_blank">${item.channelName}-编辑部</a>`;
+              div.prepend(link);
+            });
+          }
+        }
+      });
+    }
+    showJournals();
+  </script>
+  
+    <style>
+  iframe {
+    width: 100%;
+  }
+</style>
+<div class="gut-main rxc-main" style="">
+  <div class="rxc-lr-box">
+    <div class="rxc-l rxc-l-main">
+      <!-- 面包屑 -->
+            <!-- 标题 -->
+      <div class="gut-title-one">Protein & Cell：扩增子和宏基因组数据分析实用指南</div>
+      <!-- 作者 -->
+      <div class="rxc-author-line">
+        <span>宏基因组</span>
+                  <span>2020-12-23</span>
+              </div>
+      <!-- 视频 -->
+            <!-- 摘要 -->
+              <div class="gut-abstract">
+          《扩增子和宏基因组数据分析实用指南》 A practical guide to amplicon and metagenome        </div>
+              <div class="gut-line"></div>
+
+      
+      
+      <!-- 赞助商 -->
+      
+      <!-- 正文内容 -->
+                      <div class="rxc-article">
+          <p><strong><span style="font-size: 15px;">编者按：</span></strong></p>
+<p><span style="font-size: 15px; color: #787878;">本文是中国科学院遗传与发育生物学研究所工程师刘永鑫博士发表于 Protein &amp; Cell 期刊上的综述译稿，转载自公众号《宏基因组》。</span></p>
+<p><span style="color: #787878;">以下是正文：</span></p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/010d6a8bf64fad708e23d38a0a50cf06.jpg" alt="" /></p>
+<p>文章发表仅半年，Google 学术统计被引 11 次。</p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/083b5ff56446056b0caefccdf4d8bb85.png" alt="" /></p>
+<p><span style="color: #1e9fff;"><strong>扩增子和宏基因组数据分析实用指南</strong></span></p>
+<p><span style="color: #787878;">A practical guide to amplicon and metagenomic analysis of microbiome data</span></p>
+<p><span style="font-size: 15px; color: #787878;">Protein Cell&mdash;&mdash;<span style="color: #15862d;">[IF: 10.164]</span></span></p>
+<p><span style="font-size: 15px; color: #787878;">DOI: https://doi.org/10.1007/s13238-020-00724-8</span></p>
+<p><span style="font-size: 15px; color: #787878;">Review: 2020-5-11</span></p>
+<p><span style="font-size: 15px; color: #787878;">第一作者：刘永鑫<sup>1,2,3</sup>, 秦媛<sup>1,2,3,4</sup>, 陈同<sup>5</sup></span></p>
+<p><span style="font-size: 15px; color: #787878;">通讯作者：刘永鑫(yxliu@genetics.ac.cn)<sup>1,2,3</sup>, 白洋(ybai@genetics.ac.cn)<sup>1,2,3,4</sup></span></p>
+<p><span style="font-size: 15px; color: #787878;">其他作者：卢美萍<sup>6</sup>, 钱旭波6, 郭晓璇<sup>1,2,3</sup></span></p>
+<p><span style="font-size: 15px; color: #787878;">作者单位：</span></p>
+<p><span style="font-size: 15px; color: #787878;">1.中国科学院遗传与发育生物学研究所，植物基因组学国家重点实验室</span></p>
+<p><span style="font-size: 15px; color: #787878;">2.中国科学院大学，生物互作卓越创新中心</span></p>
+<p><span style="font-size: 15px; color: #787878;">3.中国科学院遗传与发育生物学研究所，中国科学院-英国约翰英纳斯中心植物和微生物科学联合研究中心</span></p>
+<p><span style="font-size: 15px; color: #787878;">4.中国科学院大学，现代农学院</span></p>
+<p><span style="font-size: 15px; color: #787878;">5.中国中医科学院中药资源中心</span></p>
+<p><span style="font-size: 15px; color: #787878;">6.浙江大学医学院附属儿童医院风湿、免疫和变态反应科</span></p>
+<p><strong><span style="color: #1e9fff;">摘要</span></strong></p>
+<p>近年来高通量测序技术的发展促进了一系列适合微生物组研究的技术发展，同时也积累了海量数据。然而，微生物组数据分析过程复杂、分析工具种类较多，这限制了广大研究者进入该领域。</p>
+<p>本文系统概述了微生物组常用测序技术&mdash;&mdash;扩增子和宏基因组等方法的优缺点，推荐了常用软件、分析流程和数据库，以便研究者选择恰当的分析工具和方法。</p>
+<p>此外，我们还介绍了微生物组下游分析通用的统计和可视化方法，包括多样性分析、物种组成分析、差异分析、相关分析、网络分析、机器学习、进化分析、来源追溯以及常用可视化方法。最后我们还介绍了可重复分析方法。</p>
+<p>我们希望研究者通过阅读此文能学会分析工具的选择方法和高效的数据分析方法，进而有效地挖掘数据背后的生物学意义。</p>
+<p><span style="color: #1e9fff;"><strong>关键字：</strong></span></p>
+<p>微生物组、宏基因组、标记基因、高通量测序、分析方法、分析流程、可重复性、可视化</p>
+<p><strong><span style="color: #1e9fff;">1. 概述</span></strong></p>
+<p>微生物组是指整个微生境，包括微生物、基因组和周围环境，定义详见<a href="https://mp.weixin.qq.com/s/PbOBgsLgktBTOJvmGWFdWA" target="_blank" rel="noopener">Microbiome：微生物组名词定义</a>。随着高通量测序（high-throughput sequencing, HTS）技术和数据分析方法的发展，近年来微生物组在人类、动物、植物和环境中所起的作用变得越来越清晰，植物中进展可阅读我 2019 年在 Current Opinion 上发表的综述，详见<a href="https://mp.weixin.qq.com/s/-gXoRIy6ZuEmHH6txH8txA" target="_blank" rel="noopener">COM：重组菌群体系在根系微生物组研究中应用</a>。这些研究成果彻底改变了我们对微生物组的理解。许多国家已经成功启动了国际微生物组研究计划，例如 NIH 人类微生物组计划（HMP）、人类肠道宏基因组学计划（MetaHIT，<a href="https://mp.weixin.qq.com/s/KLMm62kD5uhpaE24b5P1Xg" target="_blank" rel="noopener">Nature：基于宏基因组测序构建人类肠道微生物组参考基因集</a>）、整合 HMP（iHMP<a href="https://mp.weixin.qq.com/s/Fsu9WPnZQBm2rXoNnt560g" target="_blank" rel="noopener">10 篇 Nature 专题报导人类微生物组计划2(iHMP)成果及展望</a>）和中国科学院微生物组计划（CAS-CMI，<a href="https://mp.weixin.qq.com/s/Tu8oLxNDMPmeN7aPCFwudQ" target="_blank" rel="noopener">NAR：gcMeta&mdash;&mdash;全球微生物组数据存储和标准化分析平台</a>）。这些项目都取得了令人瞩目的成就，将微生物组研究推向了黄金时代。</p>
+<p>扩增子和宏基因组学分析的框架是在近十年建立的。但是，微生物组分析方法及标准在近年来有着迅猛地发展。例如，有人提出了在扩增子数据分析中用扩增子序列变异体（amplicon sequence variants, ASV）代替操作分类单位（operational taxonomic units, OTU）的建议，详见<a href="https://mp.weixin.qq.com/s/D3qKT7mYEg52nCfQWF75wg" target="_blank" rel="noopener">扩增子分析还聚OTU就真OUT了</a>。又如，最近发布了下一代微生物组分析软件 QIIME 2，它是一种可重复、交互式、高效、有社区支持的分析平台，文章解读和教程合集见<a href="https://mp.weixin.qq.com/s/-_FHxF1XUBNF4qMV1HLPkg" target="_blank" rel="noopener">NBT：QIIME 2可重复、交互式的微生物组分析平台</a>。此外，最近也提出了许多新的方法用于物种分类、机器学习和多组学整合分析，如<a href="https://mp.weixin.qq.com/s/hvlSQ-HI7JOdZ8_m2PKo5A" target="_blank" rel="noopener">Nature Protocols：整合宏基因组、代谢组和表型分析的的计算框架</a>。</p>
+<p>高通量测序和分析方法的发展为深入了解微生物组的结构和功能提供了新的手段。但是，这些新的发展让研究人员，特别是那些<strong>没有生物信息学背景的研究人员在选择合适的软件和分析流程时中变得颇为费劲</strong>。为了让研究者了解本领域最新进展，并让大家快速掌握相应的软件选择和使用技巧，我们特推出此综述。在这篇文章中，我们将<strong>讨论广泛用于微生物组分析的软件包，总结他们的优点和局限性，并提供了示例代码和选择使用这些工具的窍门。</strong></p>
+<p><strong><span style="color: #1e9fff;">2. 高通量测序方法介绍</span></strong></p>
+<p><strong><span style="color: #1e9fff;"><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/e69959caecc8c9ea220cef9e39eeebad.jpg" alt="" /></span></strong></p>
+<p><span style="font-size: 15px; color: #787878;">图 1 各种高通量测序方法的优势和局限性：A. 介绍了用于不同分析层次的测序方法。在分子水平上，微生物组研究分为三种层面：微生物、DNA 和 mRNA。相应的研究技术包括培养组、扩增子、宏基因组、宏病毒组和宏转录组。B. 用于微生物组研究测序方法的优缺点。</span></p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/25cfdfa34a39eb6880375900e6f1dcd8.jpg" alt="" /></p>
+<p>微生物组研究的第一步是了解高通量测序方法具体的优点和局限性。这些测序方法主要用于三个层面的分析：<strong>微生物、DNA和mRNA层面（图1A</strong>），研究者应根据样本类型和研究目标选择适合的方法。</p>
+<p>培养组学（Culturome）是一种在微生物层面培养和鉴定微生物的高通量方法<strong>（图1A）</strong>。通常微生物的获取方法如下。首先，将样品破碎，根据经验在液体培养基中将其稀释，然后分散至96孔细胞培养板或培养皿中。第二步，将培养板在室温下培养20天。第三步，对每个孔中的微生物进行扩增子测序，并选择纯度高、非冗余菌落孔中的样本作为候选样本。第四步，纯化候选样本并进行16S rDNA全长Sanger测序。最后保留纯化的分离株，详见<a href="https://mp.weixin.qq.com/s/YplXZjsOnadHkmyR9IlYAg" target="_blank" rel="noopener">NBT封面：水稻NRT1.1B基因调控根系微生物组参与氮利用中方法和附图的培养组学流程</a>。培养组学是获得细菌种群最有效的方法，但它昂贵且劳动强度大<strong>（图1B）</strong>。这种方法在<a href="https://mp.weixin.qq.com/s/6xayEgL5Rg2fV73_Q3x4Ag" target="_blank" rel="noopener">人类</a>、<a href="https://mp.weixin.qq.com/s/6xayEgL5Rg2fV73_Q3x4Ag" target="_blank" rel="noopener">小鼠</a>、<a href="https://mp.weixin.qq.com/s/AaZGYszwmXCdg3TbT1zTcA" target="_blank" rel="noopener">海洋沉积物</a>、<a href="https://mp.weixin.qq.com/s/_xaxicmV5cyKfnYoKHQQbg" target="_blank" rel="noopener">拟南芥</a>和<a href="https://mp.weixin.qq.com/s/YplXZjsOnadHkmyR9IlYAg" target="_blank" rel="noopener">水稻</a>的微生物组研究中得到开展。这些研究不仅进一步完善了宏基因组学分析的物种分类和功能基因的数据库，而且还为开展功能实验验证提供了细菌基础材料。如想了解培养组学更多的信息请参阅这两篇文献(Lagier et al., 2018 <a href="https://mp.weixin.qq.com/s/6xayEgL5Rg2fV73_Q3x4Ag" target="_blank" rel="noopener">NRM：人类微生物培养及培养组学</a>; Liu et al., 2019 COM：<a href="https://mp.weixin.qq.com/s/-gXoRIy6ZuEmHH6txH8txA" target="_blank" rel="noopener">重组菌群体系在根系微生物组研究中应用</a>)。</p>
+<p>DNA易于提取、保存和测序，这使研究人员能够开发各种高通量测序的方法<strong>（图1A）</strong>。微生物组最常用的高通量测序方法是扩增子和宏基因组测序<strong>（图1B）</strong>。扩增子测序是微生物组分析中使用最广泛的测序方法，几乎可以应用于所有类型的样品。扩增子测序中使用的主要标记基因包括用于原核生物的16S rDNA、用于真核生物的18S rDNA和内转录间隔区（internal transcribed spacers, ITS）。16S rDNA扩增子测序是最常用的方法，但是目前可用引物列表较为混乱。选择引物的一个好方法是先评估其特异性和总体覆盖度，这个过程要么利用真实样品进行，也可以<a href="https://mp.weixin.qq.com/s/incVEZmR9GaR0mrZ-qumTQ" target="_blank" rel="noopener">基于SILVA数据库和宿主因素（包括叶绿体、线粒体、核糖体和其他非特异性扩增的潜在来源）进行电子PCR</a>。另一个替代方案是研究者<strong>参考与自己研究相似的已发表论文中使用的引物，这样可以节省优化方法的时间，也便于研究结果之间的比较（为整合分析做准备）</strong>。两步PCR法通常用于扩增子文库制备，扩增同时向每个样品添加标签（barcode）和接头序列。样品测序通常在Illumina MiSeq、HiSeq 2500或NovaSeq 6000平台上进行，产出双端250bp（PE250）的序列，每个样品含有5~10万条序列。扩增子测序可应用于低生物含量标本或被宿主DNA污染的样品。然而，该技术只能达到&ldquo;属&rdquo;级分辨率（主要是由于测序片段较短，通常仅300~500 bp）。此外，它的可靠性受引物和PCR循环次数影响，这可能导致下游分析出现假阳性或假阴性结果<strong>（图1B）</strong>。</p>
+<p>宏基因组测序比扩增子测序提供了更多的信息，但是这种技术较昂贵。对于<strong>人类粪便等&ldquo;纯&rdquo;样本，每个样本可接受的测序数据量从6~9 GB不等。文库构建和测序的相应价格在100~300美元之间（700~2000元，测序量和耗材纯净级别对价格影响很大</strong>）。对于包含<strong>复杂微生物群（如土壤）或受宿主DNA污染的样品，每个样本所需的测序量需要30~300 GB</strong>。总之，<strong>16S rDNA扩增子测序可以用于研究细菌和/或古菌的组成，如果需要更高的物种分类学分辨率和功能信息，则可随机抽取部分样本进行宏基因组测序</strong>。当然，假设有足够的可用资金，宏基因组测序可直接用于样本量较小的研究。</p>
+<p>宏转录组测序可以分析微生物组中的mRNA，量化基因表达水平，并可提供微生物群落的功能信息。值得注意的是，为了获得微生物组的转录信息，需要有效去除宿主RNA和所有种类的rRNA<strong>（图1B）</strong>。详见<a href="https://mp.weixin.qq.com/s/mkT8uWqJCb6ZjVlA-b2TgA" target="_blank" rel="noopener">BBI：Eran Elinav组综述在微生物组研究中使用宏转录组</a>。</p>
+<p>由于病毒有DNA或RNA作为其遗传物质，从技术上讲，宏病毒组研究包含宏基因组和宏转录组<strong>（图1A/B）</strong>。由于样品中病毒的生物含量较低，因此要获得足够数量的病毒DNA或RNA进行分析，必须进行病毒富集或去除宿主DNA/RNA（图1B），如<a href="https://mp.weixin.qq.com/s/T-VH8x--AkHM-xdP2Idqig" target="_blank" rel="noopener">NBT：宏基因组中设计全面可扩展探针捕获序列多样性</a>。</p>
+<p>测序方法的选择取决于科学问题和样本类型。整合使用不同的方法是很多学者推荐的，因为多组学方法可同时获得微生物组分类和功能的信息。实际上，由于时间和成本的限制，大多数研究人员只能选择一种或两种测序方法。尽管扩增子测序只能提供微生物群的物种分类学组成信息，但它具有成本效益优势（每个样品仅需150~350元），可用于大规模研究。此外，扩增子测序产生的数据量相对较小，分析快速且容易进行。例如，使用普通的便携式计算机在一天之内就可以完成数百个扩增子样品的数据分析。因此，扩增子测序通常用于探索性研究。与扩增子测序相反，宏基因组测序不仅将分类学分辨率扩展到&ldquo;种&rdquo;或&ldquo;株&rdquo;的水平，而且还提供了潜在的功能信息。宏基因组测序也使得从短片段组装微生物基因组成为可能。但是，对于低生物含量或被宿主基因组严重污染的样品，宏基因组测序并非目前的最佳选择<strong>（图1B）</strong>。</p>
+<p><strong><span style="color: #1e9fff;">3. 分析流程</span></strong></p>
+<p>&ldquo;分析流程&rdquo;指的是特定程序或脚本，该程序或脚本以一定顺序整合了数个甚至数十个软件程序，用来完成复杂的分析任务。截至2020年6月23日，在Google学术中提及&ldquo;amplicon&rdquo;和&ldquo;metagenome&rdquo;分别超过24万和4万次。由于他们的广泛使用，我们将讨论用于扩增子和宏基因组分析的当前最佳流程。研究人员应该熟悉Shell环境和R语言，这在我们之前的综述中曾经讨论过，详见<a href="https://mp.weixin.qq.com/s/3XFmRe4l2uZrHZexx0Ou-g" target="_blank" rel="noopener">遗传：微生物组数据分析方法与应用</a>。</p>
+<p><span style="color: #1e9fff;"><strong>3.1 扩增子分析</strong></span></p>
+<p>扩增子分析的第一阶段任务是将原始序列（一般是fastq格式）转换为特征表。原始序列通常以双端250 bp（PE250）形式从Illumina测序平台生成。本文未讨论如Ion Torrent，PacBio和Nanopore等测序平台，他们产生的数据可能不适合下面讨论的分析流程。分析时，首先将原始序列根据标签（barcode）进行分组，这个过程又叫&ldquo;拆分&rdquo;（demultiplexing）。然后将序列合并以获得扩增子序列，并去除标签和引物。通常还需要质量控制步骤以去除低质量的扩增子序列。所有这些步骤都可以使用USEARCH或QIIME完成，或者也可选择测序服务公司提供的纯净扩增子数据用于下一步分析<strong>（图2A）</strong>。</p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/665c9f7bc2373d3459056e8387918d4d.jpg" alt="" /></p>
+<p><span style="font-size: 15px; color: #787878;">图2. 扩增子(A)和宏基因组(B)测序常用流程：蓝色、橙色和绿色分别代表输入、中间及输出文件。箭头边上的文字代表方法，括号中的是常用软件。物种和功能表格统称为特征表。关于这方面更详细的信息请阅读表1。</span></p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/ed1d20419ad105b24a8a533fa5e7515d.jpg" alt="" /></p>
+<p>挑选出代表性序列作为物种的代表是扩增子分析的关键步骤，主要包括聚类生成OTU和去噪生成ASV两类方法。UPARSE算法将具有97％相似性的序列聚类为OTU，但此方法可能无法检测&ldquo;种&rdquo;或&ldquo;株&rdquo;之间的细微差异。<a href="https://mp.weixin.qq.com/s/acvX4IkuPj-Hi8uOjuVbPA" target="_blank" rel="noopener">DADA2是最近开发的一种去噪算法，可挑选出更准确的代表性序列&mdash;&mdash;ASV</a>。QIIME 2流程中有二种去噪方法可选，即DADA2插件的denoise-paired/single和Deblur插件的denoise-16S，此外USEARCH中的-unoise3也可用于高速去噪并挑选ASV。最后，<strong>可以通过量化每个样本中特征序列的频率来获得特征表，即OTU或ASV表。同时，可以对特征序列进行分类，通常在界，门，纲，目，科，属和种的层级上进行分类，从而为微生物群提供了更多级别的降维视角。</strong></p>
+<p>通常，16S rDNA扩增子测序只能用于获得有关物种分类组成的信息。但是近几年开发了许多可用的软件包来预测潜在的功能信息。该预测的原理是将16S rDNA序列或分类学信息与数据库中的基因组或文献中的功能描述联系起来。<a href="https://mp.weixin.qq.com/s/LWtiwBbUCAadMZPaKKDMag" target="_blank" rel="noopener">PICRUSt是一种基于Greengenes数据库OTU表的功能预测软件，可用于预测如KEGG通路的宏基因组功能组成信息</a>。新开发的<strong>PICRUSt2软件包（https://github.com/picrust/picrust2 ）可以基于任意OTU / ASV表直接预测宏基因组功能，</strong>详见，<a href="https://mp.weixin.qq.com/s/fS4HRq3JAkbJm7Xez--29w" target="_blank" rel="noopener">NBT：PICRUSt2预测宏基因组功能</a>，<a href="https://mp.weixin.qq.com/s/WX3dM_zAYj2fuZfKtLw-gg" target="_blank" rel="noopener">PICRUSt2：OTU/ASV等16S序列随意预测宏基因组，参考数据库增大10倍</a>。R包Tax4Fun可以基于SILVA数据库预测微生物群的KEGG功能，<a href="https://mp.weixin.qq.com/s/zEP46wKLj9N16a-S9gnrWg" target="_blank" rel="noopener">Tax4Fun2介绍</a> 。<a href="https://mp.weixin.qq.com/s/J8EwJD_PTDhqRaD7kXlK1A" target="_blank" rel="noopener">原核生物分类功能注释（FAPROTAX）流程基于已发表微生物的代谢和生态功能执行功能注释 </a>，例如硝酸盐呼吸、铁呼吸、植物病原体、动物寄生虫或共生体，从而使其可用于对环境、农业和动物微生物组的功能分类和研究。<a href="https://mp.weixin.qq.com/s/1WdysPZWo0H6NSYiNpcMUQ" target="_blank" rel="noopener">BugBase是Greengenes的扩展数据库，用于预测表型，例如需氧性、革兰氏染色和致病性，该数据库常用于医学研究。</a></p>
+<p><strong><span style="color: #1e9fff;">3.2 宏基因组分析</span></strong></p>
+<p>宏基因组测序数据比扩增子测序提供了更高精度的物种组成信息，同时还能提供功能基因的信息，但数据量大、分析过程涉及软件众多，而且一般只能在高性能Linux服务器上开展分析。宏基因组相关软件安装推荐使用Bioconda频道，可有高效安装所需的软件和流程，并自动化解决依赖关系。宏基因组分析计算量大，多任务并行需要队列管理软件防止拥挤，如GNU Parallel软件。</p>
+<p>Illumina HiSeqX/NovaSeq系统产出原始数据一般是PE150数据，华大BGI Seq500产生的为PE100数据。宏基因组数据分析的第一个关键的步骤是质量控制和去除宿主污染，这些步骤需要KneadData流程（https://bitbucket.org/biobakery/kneaddata）或联合使用Trimmomatic和Bowtie 2。Trimmomatic是一种灵活的质量控制软件包，适用于Illumina测序数据，可进行修剪低质量序列、文库引物和接头序列。使用Bowtie 2软件，那些与宿主基因匹配的序列将被滤除。KneadData是一个集成的分析流程，包括Trimmomatic、Bowtie 2和相关脚本，可用于质量控制，滤除宿主来源的序列，并输出纯净序列<strong>（图2B）</strong>。</p>
+<p>宏基因组学分析的主要步骤是使用基于序列和/或基于组装的方法将纯净数据转换为物种组成表和功能组成表。基于序列的方法是直接比对纯净序列至预定义的参考数据库，可直接获得特征表<strong>（图2B）</strong>。<a href="https://mp.weixin.qq.com/s/hpJtU8I8OTPmwOeFh7R2VQ" target="_blank" rel="noopener">MetaPhlAn2是一种常用的生物物种分类学分析工具，可将宏基因序列与预定义的标记基因数据库比对，从而进行生物分类</a>。<a href="https://mp.weixin.qq.com/s/vlBH2cPd1mOO8XdNqoQwTA" target="_blank" rel="noopener">Kraken 2是基于精确k-mer匹配方法将序列与NCBI中非冗余序列数据库进行匹配，利用最低共同祖先（lowest common ancestor, LCA）算法进行物种分类</a>。分类学的软件众较，其优缺点和适用范围详见<a href="https://mp.weixin.qq.com/s/u9HhPLFmRaZfxLnYdtbr7g" target="_blank" rel="noopener">2019年Cell发表的关于20种分类软件评测综述(Ye et al., 2019)</a>。HUMAnN2是一种广泛使用的功能定量分析软件，特色是可以用于探索样本内和样本间的贡献多样性（物种对特定功能的贡献）。<a href="https://mp.weixin.qq.com/s/DaigDeYd80tTJ2GkI9LHvA" target="_blank" rel="noopener">MEGAN是一种跨平台的图形用户界面（GUI）软件，可进行分类和功能分析</a>（表1）。此外，一些研究提供了特定研究对象的宏基因组参考集，他们可以实现更高的数据利用率和更高质量的物种和功能注释，例如人类肠道2.0(<a href="https://mp.weixin.qq.com/s/UWWNdeXtRNzqlzOyUJRllA" target="_blank" rel="noopener">NBT：人类微生物组千万基因的参考基因集</a>)、小鼠肠道(Xiao et al., 2015)、鸡肠道<a href="https://mp.weixin.qq.com/s/VikfQJ9qDdJtroO_PaLOCA" target="_blank" rel="noopener">(Microbiome：鸡肠道微生物宏基因集(张和平、魏泓、秦楠点评)*</a>)、海洋OM-RGC.v2(Cell：Tara2.0基因表达的改变和群落的更替塑造了全球海洋宏转录组)、柑橘根际(<a href="https://mp.weixin.qq.com/s/urokvo4NUVfdZ-6cju5Zzw" target="_blank" rel="noopener">NC：全球柑橘根际微生物组的结构和功能</a>)等。</p>
+<p>基于组装的方法使用MEGAHIT或metaSPAdes等工具将纯净序列组装为长序列，即重叠群(contigs)（图2B）。MEGAHIT用于快速装配大量、复杂的宏基因组数据集，而且内存占用小；而metaSPAdes通常可以生成更长的重叠群，但需要更多的计算资源，详见<a href="https://mp.weixin.qq.com/s/NMKX0iDuR_qOzmLXxC8MEQ" target="_blank" rel="noopener">组装拼接MEGAHIT(多快好省)和评估quast</a>。metaGeneMark或Prokka等软件可以识别出重叠群中的基因。已经装配好的重叠群中的冗余基因需要用CD-HIT等工具去除。最后，可以使用基于比对的工具Bowtie 2或非比对的方法Salmon来生成基因丰度表。宏基因组数据集中基因数量通常在百万级别，需要结合蛋白数据库的层级功能注释实现降维，如KEGG中的KO、模块或通路表。</p>
+<p>此外，宏基因组学数据可用于挖掘基因簇或组装微生物基因组草图。AntiSMASH软件和数据库可以挖掘重叠群中潜在的生物合成基因簇，为挖掘新功能基因、酶、代谢通路、代谢物和抗生素等提供了非常重要的线索。分箱(binning)是一种恢复宏基因组数据中部分或完整细菌基因组的方法。可用的分箱工具包括CONCOCT、MaxBin 2和MetaBAT2。分箱工具根据四核苷酸频率和丰度将重重叠群可分类为不同的&ldquo;箱&rdquo;（bins），类似于基因组草图。用多个软件优化分析结果和用重新组装的方法可以获得更好的&ldquo;箱&rdquo;。我们建议使用MetaWRAP(Microbiome：宏基因组分箱流程MetaWRAP <a href="https://mp.weixin.qq.com/s/NMKX0iDuR_qOzmLXxC8MEQ" target="_blank" rel="noopener">简介</a>、 <a href="https://mp.weixin.qq.com/s/WrbKYybTCKab3AUcSzUWqg" target="_blank" rel="noopener">安装和数据库部署</a>、<a href="https://mp.weixin.qq.com/s/Ecn4DOrhfUhz1HynbgQtnw" target="_blank" rel="noopener"> 实战和结果解读</a>)或DAStool分箱流程，他们集成了多个分箱工具，可以获得更优的分箱结果、更少的污染，更完整的基因组。这些流程还提供了有用的脚本，用于对箱进行评估和可视化。如想了解宏基因组实验和分析更全面的知识，我们推荐阅读这篇在Nature Biotechnology杂志发表的文献(Quince et al., 2017)。- <a href="https://mp.weixin.qq.com/s/LH6q4gPDZzpIdGrjbhsqsA" target="_blank" rel="noopener">Nature综述：2万字带你系统入门鸟枪法宏基因组实验和分析。</a></p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/a29f3dcae03894c212a6b4b115bbf4d3.jpg" alt="" /></p>
+<p style="text-align: center;"><span style="font-size: 15px; color: #787878;">表 1 扩增子和宏基因组分析软件介绍</span></p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/c0aa54d1823c4f973ddc6d89c8bf0329.png" alt="" /></p>
+<p style="text-align: center;"><span style="font-size: 15px; color: #787878;">注：点击以上软件名链接为全文解读，描述中的链接可查看中文实战教程。</span></p>
+<p><strong><span style="color: #1e9fff;">4.统计和可视化</span></strong></p>
+<p>扩增子和宏基因组分析流程最重要的输出文件是物种和功能组成表<strong>（图2/3）</strong>。研究人员可以使用这些分析技术回答的科学问题包括：微生物群中存在哪些微生物？不同组在&alpha;和&beta;多样性上是否存在显著差异？哪些物种、基因或功能通路是各组的生物标记？为了回答这些问题，需要从整体和细节的角度熟悉统计分析和可视化方法。整体可视化可用于探索特征表中&alpha;/&beta;-多样性和物种分类学组成的差异。细节分析可能涉及生物标记识别、相关性分析、网络分析和机器学习等<strong>（图3）</strong>。我们将在下文讨论这些方法，并提供示例和参考资料来帮助理解这些分析过程<strong>（图3和表2）</strong>。</p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/3a2a9dd2126ce090156adb03bd7a3da8.jpg" alt="" /></p>
+<p><span style="font-size: 15px; color: #787878;">图3．特征表统计和可视化方法概览：微生物组特征表的下游分析包括 &alpha; 多样性（A）、&beta;多样性（B）、物种组成（C）、差异比较（D）、相关分析（E）、网络分析（F）、机器学习分类（G）/回归以及使用树图（H）展示的系统发育树或分类层级树。有关更多详细信息请参见表2。</span></p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/560cda1e195925735488380a9ad0de56.jpg" alt="" /></p>
+<p><img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/08ecd1c4e933c45191035370c953e5ab.jpg" alt="" /></p>
+<p style="text-align: center;"><span style="font-size: 15px; color: #787878;">表2. 数据分析和可视化方法介绍</span></p>
+<p>&alpha;多样性评估样本内的多样性，包括物种数量丰富度（richness）和均匀度（evenness）的测量。可以计算&alpha;多样性的软件包括QIIME、R语言的vegan包和USEARCH等。通常使用箱线图直观地比较每组样品的&alpha;多样性值<strong>（图3A）</strong>。可以使用方差分析（ANOVA）、Mann-Whitney U检验（2组比较的秩和检验）或Kruskal-Wallis检验（&ge;3组的秩和检验）来统计评估组间的&alpha;多样性差异。注意，如果将每个组进行两次以上的比较，则应校正P值。表2中介绍了其他有关&alpha;多样性指数的可视化方法。</p>
+<p>&beta;多样性评估样本之间微生物组的差异，通常将其与降维方法结合使用以便顺利实现可视化。降维方法有主坐标分析（PCoA）、非度量多维尺度（NMDS）或限制性主坐标分析（Constrained PCoA）等。这些分析可以在R包vegan中完成，并以散点图的方式可视化<strong>（图3B和表2）</strong>。这些&beta;-多样性指数之间的差异可以用置换多元方差分析（PERMANOVA）进行计算，计算工具以vegan包中的adonis()函数最常用。</p>
+<p>物种的分类学组成（taxonomic composition）描述了微生物群落中存在的微生物类群，通常使用堆叠柱状图进行可视化<strong>（图3C和表2）</strong>。为简单起见，微生物<strong>通常以门或属的水平在图中展示</strong>。</p>
+<p>差异比较用于识别组间特征差异，这些特征可以是物种、基因或通路等。可以使用的检验方法有Welch&rsquo;s t检验、Mann-Whitney U检验、或Kruskal-Wallis检验等，也可用ALDEx2、edgeR、STAMP或LEfSe等包或软件完成分析。差异比较的结果可以使用火山图、曼哈顿图<strong>（图3D）</strong>或扩展柱状图<strong>（表2）</strong>可视化。注意，由于组成型特征的相对丰度增加的同时伴有其他特征减少，这种数据的分析易于产生假阳性。研究者已经开发了几种方法来获得样品中的分类学绝对丰度，例如HTS结合流式细胞计数和<a href="https://mp.weixin.qq.com/s/i3f4lvsrmeRLvvZQPM1Eeg" target="_blank" rel="noopener">&ldquo;HTS+内参质粒+qPCR&rdquo;的方法</a>。</p>
+<p>相关分析用于揭示特征和样本元数据（sample metadata）之间的关联<strong>（图3E）</strong>，常用于识别分类群与环境因素（例如pH值、经度和纬度）或临床指标之间的关联，或用于识别在时间序列中影响微生物群和动态分类群的关键环境因素。</p>
+<p>网络分析从整体角度探讨了特征的共现性关系<strong>（图3F）</strong>。相关网络的属性可能表示同时出现的分类单元或功能路径之间的潜在相互作用。相关系数和P值的计算可使用语言R中的<em>cor.test()</em>函数，或者用专门为稀疏型微生物组数据开发的SparCC包分析。网络的可视化和分析还可以使用R语言igraph包、CytoScape、Gephi等软件实现。网络分析可参考几个很好的例子，例如探索门或模块分布的研究(<a href="https://mp.weixin.qq.com/s/jQ21NFLVPLha6JdmzbGSZg" target="_blank" rel="noopener">Fan et al., 2019</a>)或显示时间序列上趋势的研究(<a href="https://mp.weixin.qq.com/s/tFdclKJN9Ez9QPSeqmsl6w" target="_blank" rel="noopener">Wang et al., 2019</a>)。</p>
+<p>机器学习是人工智能的一个分支，可以从数据中学习、识别模式并做出决策<strong>（图3G）</strong>。在微生物组研究中，机器学习用于特定特征的物种分类、&beta;多样性分析、分箱和组成分析（compositional analysis）。常用的机器学习方法包括随机森林，Adaboost和深度学习等，他们可以用于&ldquo;分类&rdquo;和&ldquo;回归&rdquo;<strong>（表2）</strong>。注：&ldquo;分类&rdquo;是指应变量为分类变量，比如患病和未患病；&ldquo;回归&rdquo;是指应变量为连续型变量，如时间。</p>
+<p>树图被广泛用于微生物组系统发育树<strong>（图3H）</strong>或物种层级分类注释的可视化。扩增子的代表性序列均为同源序列，非常适合于系统发育分析。我们建议使用适合大数据的IQ-TREE快速构建高可信度的系统树，并<a href="https://mp.weixin.qq.com/s/ZATPWf47WBKl91gFEBzusg" target="_blank" rel="noopener">使用iTOL实现在线可视化。推荐使用R脚本table2itol（https://github.com/mgoeker/table2itol）快速生成iTOL格式的树注释文件</a> 。此外，我们还推荐使用GraPhlAn构建高颜值的系统发育树或层级分类分支图(Cladogram)。</p>
+<p>此外，研究人员可能对探明微生物来源感兴趣，以解决诸如肠道菌群起源、河流污染来源以及法医学检测等问题。<a href="https://mp.weixin.qq.com/s/xRkMpXeBr7EpeE-VIoPcQQ" target="_blank" rel="noopener">FEAST</a>和<a href="https://mp.weixin.qq.com/s/18U5YmzEPpCBsZJBYxwCkw" target="_blank" rel="noopener">SourceTracker</a>用于揭示微生物群落的起源。如果研究人员希望关注宿主遗传信息与微生物之间的调控关系，则全基因组关联分析（GWAS）可能是一个不错的选择。</p>
+<p><span style="color: #1e9fff;"><strong>5. 可重复分析</strong></span></p>
+<p>可重复分析要求研究人员在出版论文的同时提交他们的数据和代码，而不仅仅是描述他们的方法。可重复性对于微生物组分析至关重要，因为如果没有<strong>原始数据、详细的样本元数据和分析代码</strong>，就不可能重现结果。如果读者可以运行代码，他们将更好地理解研究中所做的事情。我们建议研究人员使用以下步骤共享其测序数据、元数据、分析代码和详细的统计报告。</p>
+<p><span style="color: #1e9fff;"><strong>5.1 将原始数据和元数据上传至数据中心</strong></span></p>
+<p>扩增子和宏基因组测序产生大量原始数据。通常，原始数据必须在论文发表期间上载到数据中心，例如NCBI、EBI或DDBJ。近年来在中国也建立了几个数据中心以提供数据存储和共享服务。例如，中国科学院北京基因组研究所建立的组学原始数据归档库（GSA）具有很多优势<strong>（表3）</strong>。我们建议研究人员将原始数据上传到表3中的数据中心之一，这不仅可以提供数据备份，还可以满足论文发表要求。诸如《Microbiome》等期刊都要求在投稿之前将原始数据存储在数据中心。</p>
+<p><a href="https://mp.weixin.qq.com/s/kppWmdMnXhfGIIyC6n7d_g" target="_blank" rel="noopener">中国核酸数据库GSA数据提交指南</a></p>
+<p><a href="https://mp.weixin.qq.com/s/bOpfgcbpvDeHCgw0YzfkdQ" target="_blank" rel="noopener">扩增子16S实例</a></p>
+<p><a href="https://mp.weixin.qq.com/s/ZbhVHRQj5kZVHMsvOyWr0w" target="_blank" rel="noopener">宏基因组实例</a></p>
+<p><span style="color: #1e9fff;"><strong>5.2 与其他研究人员共享数据分析代码</strong></span></p>
+<p>分析代码可以帮助审稿人或读者评估实验结果的可重复性。我们在 https://github.com/YongxinLiu/Liu2020ProteinCell 提供了用于扩增子和宏基因组分析的示例分析流程。此外，还应提供分析中使用的运行环境和软件版本，以确保可重复性。如果使用Conda来部署软件，则命令 &ldquo;conda env export -n environment_name &gt; environment_name.yaml&rdquo; 可以生成一个文件，其中包含所用软件及版本信息。对于不熟悉命令行的用户，可以使用Qiita、MGnify和<a href="https://mp.weixin.qq.com/s/Tu8oLxNDMPmeN7aPCFwudQ" target="_blank" rel="noopener">gcMeta</a>等在线服务器进行分析。但是，在线服务器分析方式的灵活性差强人意，因为他们提供的可调节步骤和参数较少。</p>
+<p><strong><span style="color: #1e9fff;">5.3 提供详细的统计和可视化报告</span></strong></p>
+<p>用于特征表统计分析和可视化的工具包括Excel、<a href="https://mp.weixin.qq.com/s/UXp2y7t1JqJutynvdFa4wA" target="_blank" rel="noopener">GraphPad</a>和Sigma plot，但是他们是商业软件工具，而且较难快速重现结果。我们建议使用诸如R Markdown或Python Notebooks之类的工具来记录所有分析代码和参数，并将他们存储在诸如GitHub之类的版本控制管理系统中<strong>（表3）</strong>。这些工具是免费、开源、跨平台的，并且易于使用。我们建议研究人员在R markdown文件中记录微生物组的所有统计分析和可视化方法。RMarkdown文档可以包含代码、表格、图片，支持输出为PDF/网页/Word格式报告方便阅读。这种工作模式将大大提高微生物组分析的效率，并使分析过程透明且易于理解。R可视化代码可以参考R Graph Gallery<strong>（表3）</strong>。可以将分析用的输入文件（特征表+元数据）、分析代码（* .Rmd）和输出结果（图、表和HTML报告）上载到GitHub，这将方便同行重复您的分析或重用您的分析代码。ImageGP（http://www.ehbio.com/ImageGP ）提供了20多种统计和可视化方法，对于没有R语言背景的研究人员而言是一个不错的选择。</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/210112/7d30bf1522ada31111842b5f67e82356.png" alt="" /></p>
+<p style="text-align: center;"><span style="font-size: 15px; color: #787878;">表3 提供可重复分析的网站和工具</span></p>
+<p><strong><span style="color: #1e9fff;">6. 注意事项和展望</span></strong></p>
+<p>值得注意的是，实验操作对研究结果的影响远大于选用的分析方法。最好将详细的实验过程记录为元数据，例如采样方法、时间、位置、操作员、<a href="https://mp.weixin.qq.com/s/lO5uiMjixJ6aYTjPX-IyaQ" target="_blank" rel="noopener">DNA提取试剂盒</a>、批次、引物和标签序列等。元数据可以用于下游分析，而且可以帮助研究者确定是否这些操作差异导致了假阳性结果。实验中应收集的元数据等信息请参阅&ldquo;<a href="https://mp.weixin.qq.com/s/FeFIDIwSyVAgaLvueKf7rg" target="_blank" rel="noopener">标记基因序列的最少信息标准（MIMARKS）</a>和宏基因组序列的最少信息标准&rdquo;(Field et al., 2008; Yilmaz et al., 2011)，&ldquo;细菌和古菌单个扩增基因组（MISAG）和宏基因组组装的基因组（MIMAG）的最少信息标准&rdquo;(Bowers et al., 2017)，以及&ldquo;<a href="https://mp.weixin.qq.com/s/ZSd8oq-drgfpfcE_UI0CGw" target="_blank" rel="noopener">未培养病毒基因组的最少信息标准&rdquo;(Roux et al., 2019)</a>。</p>
+<p>一些特定的实验步骤可提供微生物组分析的独特视角。例如，开发和使用去除宿主DNA的方法可以有效增加植物内生菌和人类呼吸道感染样品中真实微生物组的比例。叠氮化丙锭可以物理去除土壤中大量残留的DNA。此外，当使用微生物含量较低的样品时，研究人员必须格外小心，以免由于污染而导致假阳性结果。对于这些情况，可使用不含DNA的水作为阴性对照。在人类微生物组研究中，个体之间的主要差异是由于饮食、生活方式和药物使用等因素造成的，遗传对于微生物组的影响小于2％。-<a href="https://mp.weixin.qq.com/s/-BLMA1YQNDZTl1kE9Dnv3A" target="_blank" rel="noopener"> Nature: 你的肠道菌群是遗传自你父母还是后天</a></p>
+<p>随机(鸟枪)宏基因组测序可以深入了解菌株水平的微生物群落结构，但很难恢复高质量的全基因组。单细胞基因组测序显示了在微生物组研究中非常有前途的应用。基于流式细胞仪和单细胞测序，MetaSort可以从分选的亚宏基因组样品中恢复高质量的微生物基因组(Ji et al., 2017)。最近开发的第三代测序技术已用于宏基因组分析，例如太平洋生物科学（PacBio）的单分子实时（SMRT）测序和牛津纳米孔（ONT）测序平台。随着测序数据质量的提高和成本的降低，这些技术将引发微生物组测序领域的技术革命，并将微生物组研究带入一个新时代。</p>
+<p><strong><span style="color: #1e9fff;">7. 结论</span></strong></p>
+<p>在这篇综述中，我们讨论了各阶段分析扩增子和宏基因组数据的方法，包括测序方法的选择、分析软件和流程、统计分析和可视化以及可重复分析的实施等。其他方法，如宏转录组、宏蛋白组学和宏代谢组学等可提供微生物组的动态信息，但是由于这些方法成本高以及需要复杂的实验和分析方法且不够成熟，尚不及扩增子和宏基因组如此广泛应用，所以未在本文的讨论范围之内。将来随着这些技术的进一步发展，对于微生物组研究的视角将更全面。</p>
+<p><strong><span style="color: #1e9fff;">参考文献</span></strong></p>
+<p><span style="font-size: 15px; color: #787878;">Yong-Xin Liu, Yuan Qin, Tong Chen, Meiping Lu, Xubo Qian, Xiaoxuan Guo &amp; Yang Bai. (2020). A practical guide to amplicon and metagenomic analysis of microbiome data. Protein &amp; Cell 41, 1-16, doi: https://doi.org/10.1007/s13238-020-00724-8</span></p>
+<p><span style="font-size: 15px; color: #787878;">原文链接：http://bailab.genetics.ac.cn/pdf/Liu-2020-ProteinCell.pdf</span></p>        </div>
+      
+      <!-- 专家简介 -->
+              <div class="gut-title-two">专家简介</div>
+        <div class="gut-title-line"></div>
+                  <div class="rxc-expert-box">
+            <div class="rxc-author-box">
+              <div class="gut-author-avatar">
+                <img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/240124/62ce116707da4313148433497019cc00.png">
+              </div>
+              <div class="rxc-author-text">
+                <div>刘永鑫</div>
+                <div class="gut-min-font">中国农科院深圳农业基因组研究所研究员<br>iMeta期刊执行主编<br></div>              </div>
+            </div>
+                          <div class="rxc-author-synopsis">
+                刘永鑫，中国农科院基因组所研究员，iMeta期刊执行主编，宏基因组公众号创始人。主要研究方向为微生物组方法开发、功能挖掘和科学传播，在Science、iMeta、Nature Biotechnology、Nature Microbiology、Cell Host &amp; Microbe等期刊发表论文50余篇，被引16000余次，入选爱思维尔全球Top 2%高被引科学家。主编《微生物组实验手册》专著，由300多位同行参与，共同打造本领域长期更新的中文百科全书。创办宏基因组公众号，16万+同行关注，累计阅读量超4千万次，打造本领域最具影响的科学传播平台，免费为您团队发布成果宣传。发起iMeta期刊，打造微生物组/生物信息领域国际顶刊，解决我本领域期刊出版卡脖子问题，建立国际学术话语权体系。兼职为Nature Communications、Microbiome、ISME、Nucleic Acids Research等50余种期刊审稿160余次。              </div>
+                          <a class="gut-more-button" href="/zhiku/person/007f101ae6ee4f848aaba1b4ce003b1a" target="_blank">了解更多</a>
+          </div>
+                        <!--关键词-->
+      
+      <!-- 往期视频 -->
+              <div class="gut-title-two">相关推荐</div>
+        <div class="gut-title-line"></div>
+        <div class="rxc-list">
+          <a class="rxc-list-item" href="/articles/ss/f425ba94c1ec4372846a23b496acb226" target="_blank">
+      <div class="rxc-list-img">
+      <img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/240614/5879dff44d78445d8872ad7543b1dc27.jpg?x-oss-process=style/6_3">
+    </div>
+    <div class="rxc-list-text">
+    <div class="rxc-list-title">一图读懂 | 抗生素“连累”菌群促感染——机制与应对</div>
+    <div class="rxc-list-desc">减少抗生素对菌群的损害（抗生素管理、精准医疗、靶向性抗生素）和降低感染风险（感染控制措施、用益生菌/FMT恢复定植抗性、去除患者的潜在病原体），可减少抗生素相关感染。</div>
+    <div class="rxc-list-other">2024-06-13</div>
+  </div>
+</a>
+            <a class="rxc-list-item" href="/articles/ss/2d88eedbfd8b444890e8149f04fe267d" target="_blank">
+      <div class="rxc-list-img">
+      <img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/240612/472575175373d26a485cc6a92c6c7a84.png?x-oss-process=style/6_3">
+    </div>
+    <div class="rxc-list-text">
+    <div class="rxc-list-title">一图读懂 | 抗生素如何广泛影响肠道菌群</div>
+    <div class="rxc-list-desc">抗生素会降低肠道微生物组丰富度和多样性，粪菌移植、益生元、生物工程或合理应用抗生素</div>
+    <div class="rxc-list-other">2024-06-06</div>
+  </div>
+</a>
+            <a class="rxc-list-item" href="/articles/ss/16be0c835c904504a251a8f95470494f" target="_blank">
+      <div class="rxc-list-img">
+      <img src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/articles/240603/e01302d829c436fa65a9632a5646008d.jpg?x-oss-process=style/6_3">
+    </div>
+    <div class="rxc-list-text">
+    <div class="rxc-list-title">《2024肠道微生物组研究白皮书》重磅发布</div>
+    <div class="rxc-list-desc">多角度呈现全球和我国的肠道微生物组研究图景，成为热心肠研究院经年追踪肠道科学前沿与实践的又一力作。</div>
+    <div class="rxc-list-other">2024-05-31</div>
+  </div>
+</a>
+                    </div>
+              <!-- 评论 -->
+<div class="gut-title-two">评论</div>
+<div class="rxc-comment-box">
+  <textarea id="comment_textarea" class="rxc-textarea" rows="5" placeholder="请写点您的看法…"></textarea>
+  <div class="rxc-submit-box">
+    <button class="gut-submit-button" onclick="submit_comment(this)">提交评论</button>
+  </div>
+  <!-- 热门评论 -->
+  <div class="rxc-comment-hot hot-comm-list"></div>
+  <!-- 最新评论 -->
+  <div class="rxc-comment-new new-comm-list"></div>
+  <!--分页-->
+  <div id="pages" class="rxc-page"></div>
+</div>
+
+<script type="text/javascript">
+  var assoid = 1760;
+  var asso_model = 'MrgutArticles';
+  var page = 1;
+  var replyID = 0;
+  function fetch_comments() {
+    $.ajax({
+      url: "/api/rxcyjy/axGetComments",
+      dataType: 'json',
+      async: true,
+      type: 'POST',
+      data: {
+        asso_model: asso_model,
+        assoid: assoid,
+        page: page
+      },
+      success: function (rt) {
+        if (rt.rt > 0) {
+          draw_hot_comment_div(rt.hotComments);
+          draw_comment_div(rt.comments);
+          draw_paging(rt.pageParams);
+        } else {
+          layer.msg(!!rt.codemsg ? rt.codemsg : '加载评论失败！');
+        }
+      }
+    });
+  }
+  // 展示热门评论
+  function draw_hot_comment_div(comments) {
+    var header = draw_header('热门评论');
+    var content = draw_comments(comments);
+    if (content != '') {
+      content = header + content;
+    }
+    $('.hot-comm-list').empty();
+    $('.hot-comm-list').append(content);
+  }
+  // 展示最新评论
+  function draw_comment_div(comments) {
+    var header = draw_header('最新评论');
+    var content = draw_comments(comments);
+    if (content != '') {
+      content = header + content;
+    }
+    $('.new-comm-list').empty();
+    $('.new-comm-list').append(content);
+  }
+  function draw_header(title) {
+    var content = '<div class="rxc-comment-title">' + title + '</div>';
+    return content;
+  }
+  function draw_comments(comments) {
+    var comments_content = '';
+    for (var i = 0; i < comments.length; i++) {
+      var comment = comments[i];
+      var comment_content = draw_a_comment(comment);
+      comments_content += comment_content;
+    }
+    return comments_content;
+  }
+  function draw_a_comment(comment) {
+    var praise_class = 'rxc-zan';
+    if (!!comment['my_praise']) {
+      praise_class = 'rxc-zan rxc-zan-on';
+    }
+    var info_txt = '<a class="gut-blue-font rxc-comment-btn" href="javascript:;" data-id="' + comment['id'] + '" data-name="' + comment['userName'] + '" onclick="reply_comm(this)">回复</a>';
+    if (!!comment['is_me']) {
+      info_txt = '<a class="gut-red-font rxc-comment-btn" href="javascript:;" data-id="' + comment['id'] + '" onclick="del_comm(this)">删除</a>';
+    }
+    var reply_txt = '';
+    if (!!comment['replies']) {
+      reply_txt += draw_relies(comment['replies']);
+      if (comment['otherReplyCnt'] > 0) {
+        reply_txt += '<a class="rxc-comment-look" href="javascript:void(0)" onclick="more_reply(this)" data-id="' + comment['id'] + '">查看剩余' + comment['otherReplyCnt'] + '条回复<i class="iconfont icon-you"></i></a>';
+      }
+    }
+    if (reply_txt != '') {
+      reply_txt = '<div class="rxc-comment-reply-box">' + reply_txt + '</div>';
+    }
+
+    var content = '<div class="rxc-author-box">' +
+            '<div class="gut-author-avatar"><img src="' + comment['userAvatar'] + '"></div>' +
+            '<div class="rxc-author-text">' +
+            '<div>' + comment['userName'] +
+            '<a href="javascript:void(0)" class="' + praise_class + '" data-id="' + comment['id'] + '" onclick="praise_comm(this)">' + comment['praise_cnt'] + '</a>' +
+            '</div>' +
+            '<div class="rxc-comment-list-one">' + comment['content'] + '</div>' +
+            '<div class="gut-min-font">' + comment['createdAt'] +
+            info_txt +
+            '</div>' +
+            reply_txt +
+            '</div>' +
+            '</div>';
+    return content;
+  }
+  function draw_relies(relies) {
+    var reply_txt = '';
+    if (!!relies) {
+      for (var i = 0; i < relies.length; i++) {
+        var reply = relies[i];
+        var reply_content = draw_a_reply(reply);
+        reply_txt += reply_content;
+      }
+    }
+    return reply_txt;
+  }
+  function draw_a_reply(comment) {
+    var praise_class = 'rxc-zan';
+    if (!!comment['my_praise']) {
+      praise_class = 'rxc-zan rxc-zan-on';
+    }
+    var info_txt = '<a class="gut-blue-font rxc-comment-btn" href="javascript:;" data-id="' + comment['id'] + '" data-name="' + comment['userName'] + '" onclick="reply_comm(this)">回复</a>';
+    if (!!comment['is_me']) {
+      info_txt = '<a class="gut-red-font rxc-comment-btn" href="javascript:;" data-id="' + comment['id'] + '" onclick="del_comm(this)">删除</a>';
+    }
+    var replyUserTxt = '';
+    if (comment['reply_comment_id'] != comment['original_id']) {
+      replyUserTxt = '<span>回复@' + comment['replyUserName'] + '：</span>';
+    }
+
+    var content = '<div class="rxc-comment-reply">' +
+            '<p>' + comment['userName'] + '：' + replyUserTxt + comment['content'] + '</p>' +
+            '<div class="gut-min-font">' + comment['createdAt'] +
+            info_txt +
+            '<a href="javascript:void(0)" class="' + praise_class + '" data-id="' + comment['id'] + '" onclick="praise_comm(this)">' + comment['praise_cnt'] + '</a>' +
+            '</div>' +
+            '</div>';
+
+    return content;
+  }
+  function draw_paging(pageParams) {
+    if (pageParams['count'] == 0) {
+      $("#pages").hide();
+      return;
+    }
+    $("#pages").show();
+    // 自定义的分页
+    layui.use(['laypage'], function () {
+      var laypage = layui.laypage;
+      laypage.render({
+        elem: 'pages',
+        count: pageParams['count'],
+        limit: pageParams['limit'],
+        curr: pageParams['page'],
+        layout: ['prev', 'page', 'next'],
+        theme: '#3282c6',
+        jump: function (obj, first) {
+          //首次不执行
+          if (!first) {
+            page = obj.curr;
+            reload_comments();
+          }
+        }
+      });
+    });
+  }
+  function paginator_jump(e) {
+    page = $(e).attr('data-page');
+    reload_comments();
+  }
+  function reload_comments() {
+    replyID = 0;
+    $('#comment_textarea').val('');
+    fetch_comments();
+  }
+
+  // 提交评论
+  function submit_comment(e) {
+    if (!check_user_login()) {
+      return;
+    }
+    var content = $.trim($('#comment_textarea').val());
+    if (!content) {
+      layer.msg('评论内容不能为空！');
+      return;
+    }
+    replyID = 0;
+    pub_comment(content);
+  }
+  // 提交回复
+  function submit_reply(e) {
+    if (!check_user_login()) {
+      return;
+    }
+    var content = $.trim($('#reply_textarea').val());
+    if (!content) {
+      layer.msg('回复内容不能不为空！');
+      return;
+    }
+    pub_comment(content);
+  }
+  function reply_comm(e) {
+    if (!check_user_login()) {
+      return;
+    }
+    replyID = $(e).attr('data-id');
+    var userName = $(e).attr('data-name');
+    var placeholder = "回复" + userName;
+    var html = '<div class="rxc-comment-textarea-box">' +
+            '<textarea id="reply_textarea" class="rxc-textarea" rows="5" placeholder="' + placeholder + '"></textarea>' +
+            '<div class="rxc-submit-box">' +
+            '<button class="gut-submit-button" onclick="submit_reply(this)">提交</button>' +
+            '</div>' +
+            '</div>';
+    layer.open({
+      type: 1,
+      shade: 0.3,
+      title: "回复",
+      content: html,
+      area: ['auto', 'auto']
+    });
+  }
+  // 发布评论/回复
+  function pub_comment(content) {
+    if (!check_user_login()) {
+      return;
+    }
+    layer.load(1, {shade: 0.3});
+    $.ajax({
+      url: "/api/rxcyjy/axPubComment",
+      dataType: 'json',
+      async: true,
+      type: 'POST',
+      data: {
+        assoid: assoid,
+        asso_model: asso_model,
+        content: content,
+        reply_comment_id: replyID
+      },
+      success: function (rt) {
+        layer.closeAll();
+        if (rt.rt > 0) {
+
+          reload_comments();
+        } else {
+          layer.msg(!!rt.codemsg ? rt.codemsg : '系统异常！');
+        }
+      }
+    });
+  }
+  // 删除评论
+  function del_comm(e) {
+    if (!check_user_login()) {
+      return;
+    }
+    var comment_id = $(e).attr('data-id');
+    layer.confirm('确定要删除该评论吗？', {btn: ['确定', '取消'], title: '提示'}, function (idx) {
+      layer.close(idx);
+      del_comment(comment_id);
+    });
+  }
+  function del_comment(comment_id = 0) {
+    if (!check_user_login()) {
+      return;
+    }
+    layer.load(1, {shade: 0.3});
+    $.ajax({
+      url: "/api/rxcyjy/axDeleteComment",
+      dataType: 'json',
+      async: true,
+      type: 'POST',
+      data: {
+        comment_id: comment_id
+      },
+      success: function (rt) {
+        layer.closeAll();
+        if (rt.rt > 0) {
+          layer.msg('删除成功！', {time: 1000}, function () {
+            reload_comments();
+          });
+        } else {
+          layer.msg(!!rt.codemsg ? rt.codemsg : '系统异常！');
+        }
+      }
+    });
+  }
+  // 赞/取消赞
+  function praise_comm(e) {
+    if (!check_user_login()) {
+      return;
+    }
+    var _this = $(e);
+    var comment_id = $(e).attr('data-id');
+    $.ajax({
+      url: "/api/rxcyjy/axPraiseComment",
+      dataType: 'json',
+      async: true,
+      type: 'POST',
+      data: {
+        comment_id: comment_id
+      },
+      success: function (rt) {
+        if (rt.rt > 0) {
+          if (rt.my) {
+            _this.addClass('rxc-zan-on');
+          } else {
+            _this.removeClass('rxc-zan-on');
+          }
+          _this.html(rt.count);
+        } else {
+          layer.msg('系统异常！');
+        }
+      }
+    });
+  }
+  // 加载更多评论
+  function more_reply(e) {
+    var _this = $(e);
+    var comment_id = $(e).attr('data-id');
+    $.ajax({
+      url: "/api/rxcyjy/axGetCommentReplies",
+      dataType: 'json',
+      async: true,
+      type: 'POST',
+      data: {
+        comment_id: comment_id
+      },
+      success: function (rt) {
+        if (rt.rt > 0) {
+          var reply_txt = draw_relies(rt.replies);
+          _this.parent().html(reply_txt);
+        } else {
+          layer.msg(!!rt.codemsg ? rt.codemsg : '加载评论失败！');
+        }
+      }
+    });
+  }
+
+  $(document).ready(function () {
+    reload_comments();
+  });
+
+</script>    </div>
+    <div class="rxc-r">
+      <!-- 广告位 -->
+<div class="rxc-r-ad">
+  <div class="rxc-r-banner ad-general-div hide">
+    <a href="" target="_blank" class="ad-general-a"><img src="" class="ad-general-img"></a>
+  </div>
+</div>
+<script type="text/javascript">
+  $(function () {
+    $.ajax({
+      url: "/api/rxcyjy/axGetAdvertisement",
+      dataType: 'json',
+      async: true,
+      type: 'POST',
+      data: {theme: 'ad_general'},
+      success: function (rt) {
+        if (rt.rt > 0) {
+          $(".ad-general-div").show();
+          $('.ad-general-a').attr('href', rt.ad.url);
+          $('.ad-general-img').attr('src', rt.ad.pc_image);
+        }
+      }
+    });
+  });
+</script>      <!-- 历史头条文章推荐 -->
+<div class="rxc-r-item hide" id="lstt_view">
+  <div class="rxc-r-title">
+    <a href="/articles/lsttt" target="_blank"  class="rxc-r-title-name"></a>
+    <a href="/articles/lsttt" target="_blank" class="rxc-r-title-more">更多>></a>
+  </div>
+  <div class="rxc-r-list"></div>
+</div>
+<script type="text/javascript">
+  $(function () {
+    $.ajax({
+      url: "/api/rxcyjy/axGetRecommendLstt",
+      dataType: 'json',
+      async: true,
+      success: function (rt) {
+        if (rt.rt > 0) {
+          var content = '';
+          if (rt.items.length > 0) {
+            $("#lstt_view .rxc-r-title .rxc-r-title-name").html(rt.tagName);
+            for (var i in rt.items) {
+              var item = rt.items[i];
+              content += `
+            <a class="rxc-r-list-item" href="${item.defaultUrl}" target="_blank">
+      <div class="rxc-r-list-title">${item.title}</div>
+      <div class="rxc-r-list-desc">${item.summary}</div>
+      <div class="rxc-r-list-other">
+        <span>${item.time}</span>
+      </div>
+    </a>`;
+            }
+            $("#lstt_view").show();
+            $("#lstt_view .rxc-r-list").html(content);
+          }
+
+        }
+      }
+    });
+  });
+</script>      <div class="rxc-r-item hide" id="hot_tags_view">
+  <div class="rxc-r-title">
+    <div class="rxc-r-title-name">热门分类</div>
+  </div>
+  <div class="rxc-r-tag"></div>
+</div>
+<script type="text/javascript">
+  $(function () {
+    $.ajax({
+      url: "/api/rxcyjy/axGetRecommendArticleTags",
+      dataType: 'json',
+      async: true,
+      success: function (rt) {
+        if (rt.rt > 0) {
+          var content = '';
+          if (rt.items.length > 0) {
+            for (var i in rt.items) {
+              var item = rt.items[i];
+              content += `<a href="${item.defaultUrl}" target="_blank" class="rxc-r-tag-item">${item.name}</a>`;
+            }
+            $("#hot_tags_view").show();
+            $("#hot_tags_view .rxc-r-tag").html(content);
+          }
+
+        }
+      }
+    });
+  });
+</script>      <!-- 下载 -->
+          </div>
+  </div>
+</div>
+<script type="text/javascript">
+  function setIframeHeight() {
+    var iframes = document.getElementsByTagName('iframe');
+    var iframeids = ["iframe-expert", "iframe-daily", "iframe-extendread", "iframe-organization"];
+    // 判断是否有iframe
+    if (iframes.length > 0) {
+      // 遍历所有iframe
+      for (let i = 0; i < iframes.length; i++) {
+        // 通过class判断是否有特定需要自适应高度的iframe
+        if (iframeids.includes(iframes[i].className)) {
+          var iframeWin = iframes[i].contentWindow || iframes[i].contentDocument.parentWindow;
+          if (iframeWin.document.body) {
+            // 设置iframe高度为内容的实际高度
+            iframes[i].style.height = iframeWin.document.documentElement.scrollHeight + 'px' || iframeWin.document.body.scrollHeight + 'px';
+          }
+        } else {
+          // 对于不在列表中的iframe，使用宽高比调整高度
+          let frameWidth = iframes[i].clientWidth;
+          iframes[i].style.height = `${frameWidth * 0.5625}px`;
+        }
+      }
+    }
+  }
+  window.onload = function () {
+    setIframeHeight();
+    // 1秒后执行 setIframeHeight
+    setTimeout(setIframeHeight, 1000);
+  }
+</script>
+
+    <!-- footer -->
+      <div class="rxc-footer">
+    <div class="rxc-foot-box">
+      <div class="rxc-foot-nav">
+        <div>
+          <a class="rxc-foot-one" href="/" target="_blank">
+            <img style="width:142px" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcgw/logo.png" alt="" class="logo">
+          </a>
+          <div class="rxc-foot-two">
+            <a href="/daily" target="_blank">热心肠日报</a>
+            <a href="/scholarship" target="_blank">奖学金</a>
+            <a href="/academic" target="_blank">学术专刊</a>
+          </div>
+          <div class="rxc-foot-two">
+            <a href="/talks" target="_blank">《肠·道》演讲</a>
+            <a href="https://cs.chinagut.cn/rxcj" target="_blank">年度人物奖</a>
+            <a href="/rai" target="_blank">R·AI</a>
+          </div>
+          <div class="rxc-foot-two">
+            <a href="https://cs.chinagut.cn" target="_blank">肠道大会</a>
+            <a href="/articles/meeting_news" target="_blank">会议信息</a>
+            <a href="/articles/mrgut_news" target="_blank">研究院动态</a>
+          </div>
+          <div class="rxc-foot-two">
+            <a href="/zhiku" target="_blank">热心肠智库</a>
+            <a href="/art" target="_blank">科学与艺术</a>
+            <a href="/about" target="_blank">关于我们</a>
+          </div>
+        </div>
+      </div>
+      <div class="rxc-foot-subscribe">
+        <a href="/weekly/latest" target="_blank">订阅热心肠周刊</a>
+        <div class="rxc-foot-week-subscribe">
+          <input type="text" name="foot_email" placeholder="请输入正确的邮箱地址" autocomplete="off">
+          <button id="footerSubWeekly">订阅</button>
+        </div>
+        <!--<a href="/daily" class="rxc-popular-science-China-daily" target="_blank"></a>-->
+      </div>
+      <div class="rxc-foot-qrcode">
+        <span>热心肠研究院公众号</span>
+        <img class="qrcode" src="https://pics-xldkp-com.oss-cn-qingdao.aliyuncs.com/images/rxcyjy/qrcode.jpg" alt="">
+      </div>
+    </div>
+    <div class="rxc-foot-record">
+    北京热心肠生物技术研究院有限公司｜© 2017-2026 <a href="http://beian.miit.gov.cn/" target="_blank">京ICP备18003096号-3</a> |
+    <a href="https://yjj.beijing.gov.cn/" target="_blank">(京)网药械信息备字（2022）第00581号</a> |
+    <a href="https://cdn.mr-gut.cn/images/rxcgw/open-img.png"
+          target="_blank">增值电信业务经营许可证：合字B2-20230401</a>
+    </div>
+  </div>
+  <script>
+    $('#footerSubWeekly').click(function () {
+      let email = $('input[name=foot_email]').val();
+      layer.load(1, {shade: 0.3});
+      $.ajax({
+        url: "/weekly/axSubscribeWeekly",
+        dataType: 'json',
+        type: 'POST',
+        data: {email: email},
+        async: true,
+        success: function (rt) {
+          layer.closeAll();
+          if (rt.rt) {
+            layer.alert(rt.codemsg ? rt.codemsg : '您已成功订阅热心肠周刊，我们将会定时为您推送最新一期的周刊。', {title: '提示'}, function () {
+              layer.closeAll();
+              $('input[name=foot_email]').val('');
+            });
+          } else {
+            if (rt.codemsg) {
+              layer.msg(rt.codemsg);
+            } else {
+              layer.msg('系统异常');
+            }
+          }
+        }
+      });
+    })
+  </script>
+    <!-- 加载js -->
+    <!--layui.js不能写在head里-->
+<script src="https://cdn.mr-gut.cn/statics/js/ext/layui/layui.js"></script>
+<script>
+  layui.use(['layer'], function () {
+    var layer = layui.layer;
+  });
+</script>
+<script type="text/javascript">
+  function check_user_login() {
+    var user_id = 0;
+    if (!!user_id) {
+      return true;
+    }
+    showLogin();
+    return false;
+  }
+  // 检测用户是否关注公众号
+  function check_user_follow(title = '') {
+    var follow = 0;
+    if (!!follow) {
+      return true;
+    }
+    if (!!title) {
+      layer.alert(title, {title: '提示', btn: ['好的'], closeBtn: 0}, function () {
+        layer.closeAll();
+        onShowFollowGzh();// From pc_followgzh
+      });
+    } else {
+      onShowFollowGzh();// From pc_followgzh
+    }
+    return false;
+  }
+</script>
+<script>
+  let headerH = $('.rxc-header').height();
+  $('.gut-main').css('margin-top', headerH);
+</script>    <script type="text/javascript">
+  // TODO 提到一个公有js里
+  function update_visited_page() {
+    $.ajax({
+      url: "/users/axUpdateLatestVisitedPage",
+      dataType: 'json',
+      async: true,
+      success: function (rt) {
+        if (rt.rt > 0) {
+          console.info(rt.page);
+        } else {
+          console.info('系统异常！');
+        }
+      }
+    });
+  }
+  update_visited_page();
+</script>  </body>
+</html>

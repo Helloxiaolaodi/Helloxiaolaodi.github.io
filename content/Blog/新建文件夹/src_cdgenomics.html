@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="renderer" content="webkit">
+    <title>Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights - CD Genomics</title>
+    <meta name="description" content="Metagenomic Sequencing Data workflow guide reveals proven QC, host-DNA removal, assembly and annotation tactics. Learn to convert raw reads into insights." />
+    <meta name="keywords" content="" />
+    <link rel="alternate" hreflang="en-US" href="https://www.cd-genomics.com/resource-how-analyze-metagenomic-sequencing-data.html">
+<link rel="alternate" hreflang="de-DE" href="https://de.cd-genomics.com/resource-how-analyze-metagenomic-sequencing-data.html">
+<link rel="alternate" hreflang="fr-FR" href="https://fr.cd-genomics.com/resource-how-analyze-metagenomic-sequencing-data.html">
+<link rel="alternate" hreflang="pt-PT" href="https://pt.cd-genomics.com/resource-how-analyze-metagenomic-sequencing-data.html">
+<link rel="alternate" hreflang="x-default" href="https://www.cd-genomics.com/resource-how-analyze-metagenomic-sequencing-data.html">
+
+    <link rel="shortcut icon" href="https://www.cd-genomics.com/wp-content/themes/v1/img/favicon.png" type="image/x-icon">
+    <link rel="preload" href="https://www.cd-genomics.com/wp-content/themes/v1/img/banner-20221227-1s.webp" as="image">
+    <link rel="preload" href="https://www.cd-genomics.com/wp-content/themes/v1/img/logo-w.svg" as="image">
+    <link rel="preload" as="font" href="https://www.cd-genomics.com/wp-content/themes/v1/fonts/icomoon.woff2?v=4.6.1" type="font/woff2" crossorigin />
+    <script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery-3.1.1.min.js" type="text/javascript"></script>
+    <link rel="preconnect" href="https://www.googletagmanager.com"> 
+    <link rel="preconnect" href="https://bat.bing.com">
+    
+    <link rel="stylesheet" type="text/css" href="https://www.cd-genomics.com/wp-content/themes/v1/css/inpage.css?ver=202610140"><link rel="canonical" href="https://www.cd-genomics.com/resource-how-analyze-metagenomic-sequencing-data.html" />
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"WebPage","@id":"https:\/\/www.cd-genomics.com\/resource-how-analyze-metagenomic-sequencing-data.html#webpage","url":"https:\/\/www.cd-genomics.com\/resource-how-analyze-metagenomic-sequencing-data.html","name":"Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights","description":"Metagenomic Sequencing Data workflow guide reveals proven QC, host-DNA removal, assembly and annotation tactics. Learn to convert raw reads into insights."}</script>
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","@id":"https:\/\/www.cd-genomics.com\/resource-how-analyze-metagenomic-sequencing-data.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.cd-genomics.com"},{"@type":"ListItem","position":2,"name":"Company","item":"https:\/\/www.cd-genomics.com\/resource-how-analyze-metagenomic-sequencing-data.html"},{"@type":"ListItem","position":3,"name":"Resource","item":"https:\/\/www.cd-genomics.com\/resource.html"},{"@type":"ListItem","position":4,"name":"Genome Research","item":"https:\/\/www.cd-genomics.com\/genome-research-list.html"},{"@type":"ListItem","position":5,"name":"Microbial Research","item":"https:\/\/www.cd-genomics.com\/resource-how-analyze-metagenomic-sequencing-data.html"},{"@type":"ListItem","position":6,"name":"Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights","item":"https:\/\/www.cd-genomics.com\/resource-how-analyze-metagenomic-sequencing-data.html"}]}</script>
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","@id":"https:\/\/www.cd-genomics.com\/resource-how-analyze-metagenomic-sequencing-data.html#article","name":"Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights","description":"Metagenomic Sequencing Data workflow guide reveals proven QC, host-DNA removal, assembly and annotation tactics. Learn to convert raw reads into insights.","image":{"@type":"ImageObject","url":"https:\/\/www.cd-genomics.com\/wp-content\/themes\/v1\/images\/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-1.jpg"}}</script>
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BlogPosting","@id":"https:\/\/www.cd-genomics.com\/resource-how-analyze-metagenomic-sequencing-data.html#blogposting","headline":"Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights","datePublished":"2025-05-07T08:28:20+00:00","description":"Metagenomic Sequencing Data workflow guide reveals proven QC, host-DNA removal, assembly and annotation tactics. Learn to convert raw reads into insights."}</script>
+            <!-- Google Tag Manager -->
+        <script>dataLayer = [{"ip":"117.136.108.37","c_user_id":"2B82B875ED82B6E227A9ED5C0461FE1EDD4","c_session_id":"dkehgle4uof7641o3tcfu5tnjn"}];</script>
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                '/metrics/?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','');</script>
+        <!-- End Google Tag Manager -->
+    </head>
+
+<body>
+    <!-- Google Tag Manager -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5TT7P&ip=117.136.108.37&c_user_id=2B82B875ED82B6E227A9ED5C0461FE1EDD4&c_session_id=dkehgle4uof7641o3tcfu5tnjn" height="0" width="0" style="display: none; visibility: hidden"></iframe></noscript>
+    <!-- End Google Tag Manager -->
+<div class="language-switcher-tips"></div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        if (localStorage.getItem('languageTipClosed') === 'true') {
+            $('.language-switcher-tips').hide();
+            return;
+        }
+        $('.language-switcher-tips').each(function () {
+            var $tip = $(this);
+            if ($tip.find('.close-language').length === 0) {
+                $tip.append('');
+            }
+            $tip.show();
+        });
+        $(document).on('click', '.close-language', function () {
+            var $tip = $(this).closest('.language-switcher-tips');
+            $tip.slideUp(500, function () {
+                $(this).remove();
+            });
+            localStorage.setItem('languageTipClosed', 'true');
+        });
+
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.lang-tip-link').forEach(function(a){
+            a.addEventListener('click', function(e){
+                e.preventDefault();
+                const domain = a.getAttribute('data-domain');
+                const path = window.location.pathname;
+                window.location.href = domain + path;
+            });
+        });
+    });
+</script>
+<style>
+    .menu>ul>li>ul{box-shadow:0 0 10px rgba(0, 0, 0, 0.1);}
+    .menu>ul>li>ul.normal-sub{padding:10px 5px 10px 10px;}
+    @media (min-width:1025px){.menu>ul>li#nav-menu-item-1259>ul.normal-sub{width:100%;left:0;}
+    .menu>ul>li#nav-menu-item-1259>ul.normal-sub>li{width:49%;float:left;}}
+</style>
+<header role="banner">
+<div class="nav">
+    <!--<div class="top-webinar">
+        <div class="top-webinarbox"><strong>Webinar</strong> Tuesday, May 30, 2023:An Interactive App Flaski for Data Analysis and Visualization <a class="btn top-webinarbtn" href="/webinar-bioinformatics-tool-flaski.html">Register Now</a></div>
+    </div>-->
+    <div class="auto-header">
+        <div class="row nav-top">
+            <div class="col-lg-4 col-md-4 col-sm-5">
+                <a href="/" class="logo" aria-label="CD Genomics home"><img fetchpriority="high" width="300" height="60" src="https://www.cd-genomics.com/wp-content/themes/v1/img/logo-w.svg" alt="CD Genomics"/></a>
+            </div>
+            <div class="col-lg-8 col-md-8 col-sm-7">
+                <div class="top-sub"><a class="btn-guide"><img class="img-guide1" loading="lazy" decoding="async" width="50" height="50" src="https://www.cd-genomics.com/wp-content/themes/v1/img/top-dna.svg" alt="Sample Submission Guidelines"/><img class="img-guide2" loading="lazy" decoding="async" width="50" height="50" src="https://www.cd-genomics.com/wp-content/themes/v1/img/top-dna1.svg" alt="Sample Submission Guidelines"/> Sample Submission Guidelines</a></div>
+                <div class="top-flex">
+                    <div class="submit_search">
+                        <form method="get" action="https://www.cd-genomics.com">
+                            <div class="top_search">
+                                <label><input name="type" type="radio" checked="checked"value="2"> Google Search</label>
+                                <label><input name="type" type="radio"  value="1"> Keyword Search</label>
+                            </div>
+                            <input type="text" required="required" id="topkeys" name="s" minlength="2" class="search-input" placeholder="Please type your keywords." value="">
+                            <button type="submit" aria-label="Search"><span class="fa icon-search"></span></button>
+                        </form>
+                    </div>
+
+                    <a class="btn top-btn" href="/order-online.html">Order Online</a>
+                </div>
+            </div>
+        </div>
+        <nav class="menu" aria-label="Main navigation">
+            <ul id="menu-menu-1" class=""><li id="nav-menu-item-398" class="menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/next-generation-sequencing.html" class="menu-link main-menu-link">Sequencing</a>
+<ul class="menu-depth-1">
+	<li id="nav-menu-item-1144" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/genomics.html" class="menu-link sub-menu-link">Genomics Sequencing</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1145" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/complete-plasmid-dna-sequencing.html" class="menu-link sub-menu-link">Complete Phage and Plasmid Sequencing</a></li>
+		<li id="nav-menu-item-1146" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/mitochondrial-dna-mtdna-sequencing.html" class="menu-link sub-menu-link">Mitochondrial DNA (mtDNA) Sequencing</a></li>
+		<li id="nav-menu-item-1147" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/viral-genome-sequencing.html" class="menu-link sub-menu-link">Viral Genome Sequencing</a></li>
+		<li id="nav-menu-item-1148" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/whole-genome-sequencing.html" class="menu-link sub-menu-link">Whole Genome Sequencing</a></li>
+		<li id="nav-menu-item-1149" class="menu-item-depth-2 nav-hot menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/whole-exome-sequencing.html" class="menu-link sub-menu-link">Whole Exome Sequencing</a></li>
+		<li id="nav-menu-item-1150" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/targeted-region-sequencing.html" class="menu-link sub-menu-link">Targeted Region Sequencing</a></li>
+		<li id="nav-menu-item-1151" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/amplicon-sequencing-services.html" class="menu-link sub-menu-link">Amplicon Sequencing Services</a></li>
+		<li id="nav-menu-item-1152" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/chloroplast-dna-cpdna-sequencing.html" class="menu-link sub-menu-link">Chloroplast DNA (cpDNA) Sequencing</a></li>
+		<li id="nav-menu-item-1153" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/tcr-seq.html" class="menu-link sub-menu-link">TCR &#038; BCR Sequencing</a></li>
+		<li id="nav-menu-item-1156" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/human-mitochondrial-dna-mtdna-sequencing.html" class="menu-link sub-menu-link">Human Mitochondrial DNA (mtDNA) Sequencing</a></li>
+		<li id="nav-menu-item-2982" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/gene-panel-sequencing-service.html" class="menu-link sub-menu-link">Gene Panel Sequencing Service</a></li>
+		<li id="nav-menu-item-5661" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/animal-plant-exome-sequencing-service.html" class="menu-link sub-menu-link">Animal/Plant Exome Sequencing Service</a></li>
+		<li id="nav-menu-item-6827" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/human-mouse-exome-sequencing.html" class="menu-link sub-menu-link">Human/Mouse Whole Exome Sequencing</a></li>
+		<li id="nav-menu-item-6804" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/plant-animal-whole-genome-denovo-sequencing.html" class="menu-link sub-menu-link">Plant/Animal Whole Genome de novo Sequencing</a></li>
+		<li id="nav-menu-item-7474" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/hi-c-sequencing.html" class="menu-link sub-menu-link">Hi-C Sequencing</a></li>
+		<li id="nav-menu-item-7478" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/eccdna-sequencing.html" class="menu-link sub-menu-link">eccDNA Sequencing</a></li>
+		<li id="nav-menu-item-7477" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/t2t-genome-sequencing.html" class="menu-link sub-menu-link">Telomere-to-Telomere Sequencing</a></li>
+		<li id="nav-menu-item-8750" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cifi-sequencing-service.html" class="menu-link sub-menu-link">CiFi Sequencing Service</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1158" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/transcriptomics.html" class="menu-link sub-menu-link">Transcriptomics</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1159" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/bacterial-rna-sequencing.html" class="menu-link sub-menu-link">Bacterial RNA Sequencing</a></li>
+		<li id="nav-menu-item-1160" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/rna-seq-transcriptome.html" class="menu-link sub-menu-link">RNA-Seq</a></li>
+		<li id="nav-menu-item-1161" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/small-rna.html" class="menu-link sub-menu-link">Small RNA Sequencing</a></li>
+		<li id="nav-menu-item-1163" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/circrna-sequencing.html" class="menu-link sub-menu-link">CircRNA Sequencing</a></li>
+		<li id="nav-menu-item-1164" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ribosome-profiling.html" class="menu-link sub-menu-link">Ribosome Profiling (Ribo-seq)</a></li>
+		<li id="nav-menu-item-1165" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/total-rna-sequencing.html" class="menu-link sub-menu-link">Total RNA Sequencing</a></li>
+		<li id="nav-menu-item-1167" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/degradome-sequencing.html" class="menu-link sub-menu-link">Degradome Sequencing</a></li>
+		<li id="nav-menu-item-1168" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/exosomal-rna-sequencing.html" class="menu-link sub-menu-link">Exosomal RNA Sequencing</a></li>
+		<li id="nav-menu-item-1169" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ultra-low-rna-sequencing.html" class="menu-link sub-menu-link">Ultra Low RNA Sequencing</a></li>
+		<li id="nav-menu-item-1171" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/dual-rna-seq.html" class="menu-link sub-menu-link">Dual RNA-seq</a></li>
+		<li id="nav-menu-item-6692" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/polya-sequencing-tail-seq.html" class="menu-link sub-menu-link">Poly(A) Sequencing</a></li>
+		<li id="nav-menu-item-6691" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/polysome-sequencing.html" class="menu-link sub-menu-link">Polysome Sequencing</a></li>
+		<li id="nav-menu-item-6690" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/trna-sequencing-service.html" class="menu-link sub-menu-link">tRNA Sequencing Service</a></li>
+		<li id="nav-menu-item-6808" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ivt-mrna-sequencing.html" class="menu-link sub-menu-link">IVT mRNA Sequencing</a></li>
+		<li id="nav-menu-item-6944" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cappable-seq.html" class="menu-link sub-menu-link">Cappable-seq</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1172" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/epigenomics.html" class="menu-link sub-menu-link">Epigenomics</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1174" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/targeted-bisulfite-sequencing.html" class="menu-link sub-menu-link">Targeted Bisulfite Sequencing</a></li>
+		<li id="nav-menu-item-6195" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/em-seq-service.html" class="menu-link sub-menu-link">EM-seq Service</a></li>
+		<li id="nav-menu-item-1175" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/reduced-representation-bisulfite-sequencing.html" class="menu-link sub-menu-link">Reduced Representation Bisulfite Sequencing</a></li>
+		<li id="nav-menu-item-1176" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/whole-genome-bisulfite-sequencing.html" class="menu-link sub-menu-link">Whole Genome Bisulfite Sequencing (WGBS)</a></li>
+		<li id="nav-menu-item-1177" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/medip-sequencing.html" class="menu-link sub-menu-link">MeDIP‑Seq / hMeDIP‑Seq</a></li>
+		<li id="nav-menu-item-1178" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/chip-seq.html" class="menu-link sub-menu-link">ChIP-Seq</a></li>
+		<li id="nav-menu-item-1180" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/merip-sequencing.html" class="menu-link sub-menu-link">MeRIP Sequencing (m6A Analysis)</a></li>
+		<li id="nav-menu-item-1181" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/rip-seq.html" class="menu-link sub-menu-link">RIP-Seq</a></li>
+		<li id="nav-menu-item-1182" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/atac-seq.html" class="menu-link sub-menu-link">ATAC-Seq</a></li>
+		<li id="nav-menu-item-1185" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/dap-seq-service.html" class="menu-link sub-menu-link">DAP-Seq Service (DNA affinity purification sequencing)</a></li>
+		<li id="nav-menu-item-1186" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/5mc-5hmc-sequencing-1.html" class="menu-link sub-menu-link">5mC/5hmC Sequencing</a></li>
+		<li id="nav-menu-item-1187" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/oxbs-seq.html" class="menu-link sub-menu-link">oxBS-seq</a></li>
+		<li id="nav-menu-item-2983" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/nanopore-rna-methylation-sequencing-service.html" class="menu-link sub-menu-link">Nanopore RNA Methylation Sequencing Service</a></li>
+		<li id="nav-menu-item-2980" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/2-o-rna-methylation-sequencing-service.html" class="menu-link sub-menu-link">2'-O-RNA Methylation Sequencing Service</a></li>
+		<li id="nav-menu-item-6679" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/clip-seq.html" class="menu-link sub-menu-link">Precise CLIP-seq Services</a></li>
+		<li id="nav-menu-item-6694" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cut-tag-sequencing.html" class="menu-link sub-menu-link">CUT&#038;Tag Sequencing Service</a></li>
+		<li id="nav-menu-item-8286" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/methylation-screening-array-270k-service.html" class="menu-link sub-menu-link">Methylation Screening Array 270K Service</a></li>
+		<li id="nav-menu-item-8287" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/dna-methylation-assay-illumina-935k-service.html" class="menu-link sub-menu-link">DNA Methylation Assay (Illumina 935K) Service</a></li>
+		<li id="nav-menu-item-8325" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/illumina-5-base-sequencing.html" class="menu-link sub-menu-link">Illumina 5-base Sequencing Service</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1189" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/pacbio-smrt-sequencing.html" class="menu-link sub-menu-link">PacBio SMRT Sequencing</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1190" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/long-read-metagenomic-sequencing.html" class="menu-link sub-menu-link">Long-Read Metagenomic Sequencing</a></li>
+		<li id="nav-menu-item-1191" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/bacterial-whole-genome-de-novo-sequencing.html" class="menu-link sub-menu-link">Bacterial Whole Genome <em>de novo</em> Sequencing</a></li>
+		<li id="nav-menu-item-1193" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/full-length-transcripts-sequencing-iso-seq.html" class="menu-link sub-menu-link">Full-Length Transcripts Sequencing (Iso-Seq)</a></li>
+		<li id="nav-menu-item-1194" class="menu-item-depth-2 nav-hot menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/human-whole-genome-pacbio-smrt-sequencing.html" class="menu-link sub-menu-link">Human Whole Genome PacBio SMRT Sequencing</a></li>
+		<li id="nav-menu-item-1195" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/full-length-16s-18s-its-amplicon-sequencing.html" class="menu-link sub-menu-link">Full-Length 16S/18S/ITS Amplicon Sequencing</a></li>
+		<li id="nav-menu-item-1154" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/long-amplicon-analysis-laa.html" class="menu-link sub-menu-link">Long Amplicon Analysis (LAA)</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1209" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/nanopore-sequencing-1.html" class="menu-link sub-menu-link">Nanopore Sequencing</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1210" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/nanopore-full-length-transcripts-sequencing.html" class="menu-link sub-menu-link">Nanopore Full-Length Transcripts Sequencing</a></li>
+		<li id="nav-menu-item-1211" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/nanopore-direct-rna-sequencing.html" class="menu-link sub-menu-link">Nanopore Direct RNA Sequencing</a></li>
+		<li id="nav-menu-item-7144" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/nanopore-amplicon-sequencing.html" class="menu-link sub-menu-link">Nanopore Amplicon sequencing</a></li>
+		<li id="nav-menu-item-7143" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/nanopore-full-lengh-lncrna-sequencing.html" class="menu-link sub-menu-link">Nanopore Full Lengh Lncrna Sequencing</a></li>
+		<li id="nav-menu-item-7142" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/nanopore-target-sequencing.html" class="menu-link sub-menu-link">Nanopore Target Sequencing</a></li>
+		<li id="nav-menu-item-7141" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/nanopore-ultra-long-sequencing.html" class="menu-link sub-menu-link">Nanopore Ultra-Long Sequencing</a></li>
+		<li id="nav-menu-item-7140" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/pore-c.html" class="menu-link sub-menu-link">Pore-C Service</a></li>
+		<li id="nav-menu-item-7139" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/tail-iso-seq-service.html" class="menu-link sub-menu-link">TAIL Iso-seq Service</a></li>
+		<li id="nav-menu-item-8744" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/nano-trna-sequencing-service.html" class="menu-link sub-menu-link">Nano tRNA Sequencing</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1196" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/microbial-genomics.html" class="menu-link sub-menu-link">Microbiome</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1197" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/16s-18s-its-amplicon-sequencing.html" class="menu-link sub-menu-link">16S/18S/ITS Amplicon Sequencing</a></li>
+		<li id="nav-menu-item-1198" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/metagenomic-shotgun-sequencing.html" class="menu-link sub-menu-link">Metagenomic Shotgun Sequencing</a></li>
+		<li id="nav-menu-item-1199" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/viral-metagenomic-sequencing.html" class="menu-link sub-menu-link">Viral Metagenomic Sequencing</a></li>
+		<li id="nav-menu-item-1200" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/metatranscriptomic-sequencing.html" class="menu-link sub-menu-link">Metatranscriptomic Sequencing</a></li>
+		<li id="nav-menu-item-1201" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/microbial-whole-genome-sequencing.html" class="menu-link sub-menu-link">Microbial Whole Genome Sequencing</a></li>
+		<li id="nav-menu-item-1202" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/absolute-quantitative-16s-18s-its-amplicon-sequencing.html" class="menu-link sub-menu-link">Absolute Quantitative 16s/18s/ITS Amplicon Sequencing</a></li>
+		<li id="nav-menu-item-1203" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/microbial-identification-1.html" class="menu-link sub-menu-link">Microbial Identification</a></li>
+		<li id="nav-menu-item-7147" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/absoulte-metagenomic-sequencing.html" class="menu-link sub-menu-link">Absolute Metagenomic Sequencing Service</a></li>
+		<li id="nav-menu-item-7146" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/arg-analysis.html" class="menu-link sub-menu-link">Antibiotic Resistance Gene Analysis</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-8162" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/single-cell-sequencing.html" class="menu-link sub-menu-link">Single-Cell Sequencing</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-8167" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/single-cell-rna-sequencing.html" class="menu-link sub-menu-link">Single-cell RNA Sequencing</a></li>
+		<li id="nav-menu-item-8164" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/single-cell-dna-methylation-sequencing.html" class="menu-link sub-menu-link">Single-cell DNA Methylation Sequencing</a></li>
+		<li id="nav-menu-item-8165" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/single-cell-dna-sequencing.html" class="menu-link sub-menu-link">Single-Cell DNA Sequencing</a></li>
+		<li id="nav-menu-item-8166" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/single-cell-isoform-sequencing-service.html" class="menu-link sub-menu-link">Single-Cell Isoform Sequencing Service</a></li>
+		<li id="nav-menu-item-8163" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/10x-sequencing.html" class="menu-link sub-menu-link">10x Genomics Single-Cell Sequencing</a></li>
+		<li id="nav-menu-item-8049" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/microbial-single-cell-sequencing.html" class="menu-link sub-menu-link">Microbial Single-Cell Sequencing Service</a></li>
+		<li id="nav-menu-item-8741" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/sctcr-bcr-seq-service.html" class="menu-link sub-menu-link">scTCR/BCR-seq</a></li>
+		<li id="nav-menu-item-8742" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/scatac-seq-service.html" class="menu-link sub-menu-link">scATAC-seq</a></li>
+		<li id="nav-menu-item-8743" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/scnrna-seq-service.html" class="menu-link sub-menu-link">sc(n)RNA-seq</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-6647" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/genome-editing-sequencing.html" class="menu-link sub-menu-link">Genome Editing &#038; Sequencing</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1213" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/crispr-mutation-sequencing.html" class="menu-link sub-menu-link">CRISPR Sequencing</a></li>
+		<li id="nav-menu-item-1214" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/crispr-screen-sequencing.html" class="menu-link sub-menu-link">CRISPR Screen Sequencing</a></li>
+		<li id="nav-menu-item-4943" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/crispr-off-target-validation.html" class="menu-link sub-menu-link">CRISPR Off-Target Validation</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1212" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/ngs-applications.html" class="menu-link sub-menu-link">Other Services</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1215" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/antibody-screening-sequencing.html" class="menu-link sub-menu-link">Antibody Screening Sequencing (Phage Display Library Screening)</a></li>
+		<li id="nav-menu-item-1217" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/sanger-sequencing.html" class="menu-link sub-menu-link">Sanger Sequencing</a></li>
+		<li id="nav-menu-item-1218" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/pre-made-library-sequencing.html" class="menu-link sub-menu-link">Pre-made Library Sequencing</a></li>
+		<li id="nav-menu-item-1219" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/lentiviral-retroviral-integration-sites-analysis.html" class="menu-link sub-menu-link">Lentiviral/Retroviral Integration Sites Analysis</a></li>
+		<li id="nav-menu-item-1220" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/aav-genome-sequencing.html" class="menu-link sub-menu-link">AAV Genome Sequencing</a></li>
+		<li id="nav-menu-item-4915" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/aav-integration-sites-analysis.html" class="menu-link sub-menu-link">AAV (Adeno-Associated Virus) Integration Site Analysis</a></li>
+		<li id="nav-menu-item-1221" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/hla-typing.html" class="menu-link sub-menu-link">HLA Typing</a></li>
+		<li id="nav-menu-item-6693" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/drug-seq.html" class="menu-link sub-menu-link">Drug-seq Service</a></li>
+		<li id="nav-menu-item-6807" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/dna-barcoding.html" class="menu-link sub-menu-link">DNA Barcoding Services</a></li>
+		<li id="nav-menu-item-6806" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/drug-repurposing.html" class="menu-link sub-menu-link">Drug Repurposing Service</a></li>
+		<li id="nav-menu-item-6825" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/multi-omics.html" class="menu-link sub-menu-link">Multi-Omics Service</a></li>
+		<li id="nav-menu-item-7388" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/antibody-sequencing.html" class="menu-link sub-menu-link">Antibody Sequencing</a></li>
+		<li id="nav-menu-item-8515" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/phip-seq-service.html" class="menu-link sub-menu-link">PhIP-Seq</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-8740" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/spatial-multi-omics-sequencing-services.html" class="menu-link sub-menu-link">Spatial multi-omics sequencing</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-8739" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/stereo-seq-service.html" class="menu-link sub-menu-link">Stereo-seq</a></li>
+		<li id="nav-menu-item-8745" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/10x-xenium-in-situ-service.html" class="menu-link sub-menu-link">10x Xenium In Situ</a></li>
+		<li id="nav-menu-item-8746" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/10x-visium-hd-spatial-transcriptomics-service.html" class="menu-link sub-menu-link">10x Visium HD</a></li>
+		<li id="nav-menu-item-8747" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/10x-visium-ff-spatial-transcriptomics-service.html" class="menu-link sub-menu-link">10x Visium FF</a></li>
+		<li id="nav-menu-item-3819" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/10x-spatial-transcriptome-sequencing-service.html" class="menu-link sub-menu-link">10x Spatial Transcriptome Sequencing Service</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="nav-menu-item-1222" class="menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/genotyping.html" class="menu-link main-menu-link">Genotyping</a>
+<ul class="menu-depth-1">
+	<li id="nav-menu-item-1223" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/whole-genome-snp-genotyping.html" class="menu-link sub-menu-link">Whole Genome SNP Genotyping</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1224" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/genotyping-by-sequencing-gbs.html" class="menu-link sub-menu-link">Genotyping by Sequencing (GBS)</a></li>
+		<li id="nav-menu-item-3357" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/snp-microarray-2.html" class="menu-link sub-menu-link">SNP Microarray</a></li>
+		<li id="nav-menu-item-1226" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/2b-rad.html" class="menu-link sub-menu-link">2b-RAD</a></li>
+		<li id="nav-menu-item-1227" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ddrad-seq.html" class="menu-link sub-menu-link">ddRAD-seq</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1228" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/snp-fine-mapping.html" class="menu-link sub-menu-link">SNP Fine Mapping</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1229" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/massarray-snp-genotyping.html" class="menu-link sub-menu-link">MassARRAY SNP Genotyping</a></li>
+		<li id="nav-menu-item-1230" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/snapshot.html" class="menu-link sub-menu-link">SNaPshot Multiplex System for SNP Genotyping</a></li>
+		<li id="nav-menu-item-1231" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/taqman-snp-genotyping.html" class="menu-link sub-menu-link">TaqMan SNP Genotyping</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1232" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a class="menu-link sub-menu-link">CNV Genotyping</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1233" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cgh-microarray-service.html" class="menu-link sub-menu-link">CGH Microarray Service</a></li>
+		<li id="nav-menu-item-6826" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/mtdna-copy-number-quantification.html" class="menu-link sub-menu-link">Mitochondrial DNA Copy Number Quantification Test</a></li>
+		<li id="nav-menu-item-7481" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cnv-sequencing.html" class="menu-link sub-menu-link">CNV Sequencing Services</a></li>
+		<li id="nav-menu-item-7480" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/mlpa-service.html" class="menu-link sub-menu-link">MLPA Assay</a></li>
+		<li id="nav-menu-item-7479" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/multiplex-pcr-sequencing.html" class="menu-link sub-menu-link">Multiplex PCR Sequencing</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1234" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a class="menu-link sub-menu-link">DNA Fragment Service</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1235" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/microsatellite-genotyping-service.html" class="menu-link sub-menu-link">Microsatellite Genotyping Service</a></li>
+		<li id="nav-menu-item-1236" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/microsatellite-instability-analysis.html" class="menu-link sub-menu-link">Microsatellite Instability Analysis</a></li>
+		<li id="nav-menu-item-1237" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/microsatellite-development.html" class="menu-link sub-menu-link">Microsatellite Development</a></li>
+		<li id="nav-menu-item-1238" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/hi-ssrseq.html" class="menu-link sub-menu-link">Hi-SSRseq</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-7305" class="menu-item-depth-1 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/apoe-genotyping-service.html" class="menu-link sub-menu-link">APOE genotyping</a></li>
+	<li id="nav-menu-item-7475" class="menu-item-depth-1 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cell-line-identify.html" class="menu-link sub-menu-link">Cell Line Identification</a></li>
+	<li id="nav-menu-item-8047" class="menu-item-depth-1 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/parentage-test.html" class="menu-link sub-menu-link">Parentage Test</a></li>
+	<li id="nav-menu-item-8048" class="menu-item-depth-1 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/skim-sequencing.html" class="menu-link sub-menu-link">Skim Sequencing</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1239" class="menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/population-genetics.html" class="menu-link main-menu-link">Population Genetics</a>
+<ul class="menu-depth-1">
+	<li id="nav-menu-item-1240" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/genome-wide-association-study-gwas.html" class="menu-link sub-menu-link">Genome-wide association study (GWAS)</a></li>
+	<li id="nav-menu-item-1241" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/pan-genome.html" class="menu-link sub-menu-link">Pan Genome</a></li>
+	<li id="nav-menu-item-1242" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/variant-calling.html" class="menu-link sub-menu-link">Variant Calling</a></li>
+	<li id="nav-menu-item-1243" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/population-evolution.html" class="menu-link sub-menu-link">Population Evolution</a></li>
+	<li id="nav-menu-item-1244" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/genetic-linkage-map.html" class="menu-link sub-menu-link">Genetic Linkage Map</a></li>
+	<li id="nav-menu-item-1245" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/bulk-segregant-analysis-bsa.html" class="menu-link sub-menu-link">Bulk Segregant Analysis (BSA)</a></li>
+	<li id="nav-menu-item-7145" class="menu-item-depth-1 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/qtl-seq.html" class="menu-link sub-menu-link">QTL-seq</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1246" class="menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/bioinformatics-services.html" class="menu-link main-menu-link">Bioinformatics</a>
+<ul class="menu-depth-1">
+	<li id="nav-menu-item-1247" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/genomic-data-analysis.html" class="menu-link sub-menu-link">Genomic Data Analysis</a></li>
+	<li id="nav-menu-item-1248" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/transcriptomic-data-analysis.html" class="menu-link sub-menu-link">Transcriptomic Data Analysis</a></li>
+	<li id="nav-menu-item-2056" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/epigenomics-data-analysis-service.html" class="menu-link sub-menu-link">Epigenomics Data Analysis Service</a></li>
+	<li id="nav-menu-item-2057" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/long-read-sequencing-data-analysis-service.html" class="menu-link sub-menu-link">Long-Read Sequencing Data Analysis Service</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1249" class="menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/microarray-services.html" class="menu-link main-menu-link">Microarray</a>
+<ul class="menu-depth-1">
+	<li id="nav-menu-item-1250" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/transcriptomics-microarray.html" class="menu-link sub-menu-link">Transcriptomics Microarray</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-1252" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/gene-expression-profiling-microarray-service.html" class="menu-link sub-menu-link">Gene Expression Profiling Microarray Service</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1254" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/genomics-microarray.html" class="menu-link sub-menu-link">Genomics Microarray Services</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-3356" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/snp-microarray-2.html" class="menu-link sub-menu-link">SNP Microarray</a></li>
+		<li id="nav-menu-item-1256" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cgh-microarray-service.html" class="menu-link sub-menu-link">CGH Microarray Service</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-1258" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/dna-methylation-microarray-service.html" class="menu-link sub-menu-link">DNA Methylation Microarray Service</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-3429" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/methylation-screening-array-270k-service.html" class="menu-link sub-menu-link">Methylation Screening Array 270K Service</a></li>
+		<li id="nav-menu-item-3655" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/dna-methylation-assay-illumina-935k-service.html" class="menu-link sub-menu-link">DNA Methylation Assay (Illumina 935K) Service</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-7004" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/global-diversity-array.html" class="menu-link sub-menu-link">Global Diversity Array Service</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-7006" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/gsa-8.html" class="menu-link sub-menu-link">Infinium Global Diversity Array-8</a></li>
+		<li id="nav-menu-item-7005" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/infinium-gsa-24.html" class="menu-link sub-menu-link">Infinium Global Diversity Array-24</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="nav-menu-item-1259" class="menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/applications.html" class="menu-link main-menu-link">Solutions</a>
+<ul class="menu-depth-1">
+	<li id="nav-menu-item-9944" class="menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a class="menu-link sub-menu-link">Gene Therapy &#038; Genome Editing</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-8587" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/aav-long-read-sequencing.html" class="menu-link sub-menu-link">AAV Long-Read Sequencing</a></li>
+		<li id="nav-menu-item-8581" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/base-editing-safety-assessment-solution.html" class="menu-link sub-menu-link">Base Editing Safety Assessment</a></li>
+		<li id="nav-menu-item-8582" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/long-read-integration-site-analysis.html" class="menu-link sub-menu-link">Long-Read Integration Site Analysis</a></li>
+		<li id="nav-menu-item-8579" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/in-vivo-gene-therapy-biodistribution-sequencing.html" class="menu-link sub-menu-link">In Vivo Gene Therapy Sequencing &#038; Biodistribution</a></li>
+		<li id="nav-menu-item-8578" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ipsc-gene-editing-quality-control-solution.html" class="menu-link sub-menu-link">iPSC Gene Editing &#038; Quality Control</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-9945" class="menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a class="menu-link sub-menu-link">Cell Therapy &#038; Immune Research</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-8583" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/universal-car-t-safety-characterization.html" class="menu-link sub-menu-link">Universal CAR-T Safety Characterization</a></li>
+		<li id="nav-menu-item-8580" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/in-vivo-car-t-integration-site-analysis.html" class="menu-link sub-menu-link">In Vivo CAR-T Integration Site Analysis</a></li>
+		<li id="nav-menu-item-8748" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/t-track-tils-tcr-sequencing-quality-control.html" class="menu-link sub-menu-link">T-Track TIL Research Solution</a></li>
+		<li id="nav-menu-item-8753" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/car-t-single-cell-multiomics-solution.html" class="menu-link sub-menu-link">CAR-T Single-Cell Multiomics</a></li>
+		<li id="nav-menu-item-10710" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/tumor-neoantigen-detection.html" class="menu-link sub-menu-link">Tumor Neoantigen Detection and Prioritization Solution</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-9946" class="menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a class="menu-link sub-menu-link">RNA Therapeutics &#038; Applied Research</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-8752" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/aso-sirna-drug-development-omics-solution.html" class="menu-link sub-menu-link">ASO &#038; siRNA Drug Development Omics</a></li>
+		<li id="nav-menu-item-8584" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/synthetic-rna-sequencing-modification-analysis.html" class="menu-link sub-menu-link">Synthetic RNA Sequencing &#038; Modification</a></li>
+		<li id="nav-menu-item-8749" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/engineered-microbial-strain-safety-assessment-service.html" class="menu-link sub-menu-link">Engineered Microbial Strain Safety</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-9947" class="menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a class="menu-link sub-menu-link">Biomarker, cfDNA &#038; Multi-Omics</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-9949" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/biomarker.html" class="menu-link sub-menu-link">Biomarker Sequencing Solution</a></li>
+		<li id="nav-menu-item-8754" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cfdna-detection-platform.html" class="menu-link sub-menu-link">cfDNA Detection &#038; Analysis</a></li>
+		<li id="nav-menu-item-8947" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cfdna-methylation-sequencing-solution.html" class="menu-link sub-menu-link">cfDNA Methylation Sequencing</a></li>
+		<li id="nav-menu-item-8946" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/dna-methylation-clock-solution.html" class="menu-link sub-menu-link">DNA Methylation Clock Research</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-10037" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/ai-assisted-multi-omics-solutions.html" class="menu-link sub-menu-link">AI-Assisted Multi-Omics Solutions</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-10035" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ai-assisted-multi-omics-data-integration.html" class="menu-link sub-menu-link">AI-Assisted Multi-Omics Data Integration Service</a></li>
+		<li id="nav-menu-item-10034" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/machine-learning-biomarker-discovery.html" class="menu-link sub-menu-link">Machine Learning Biomarker Discovery Service</a></li>
+		<li id="nav-menu-item-10033" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ai-assisted-target-discovery-prioritization.html" class="menu-link sub-menu-link">AI-Assisted Target Discovery and Prioritization Service</a></li>
+		<li id="nav-menu-item-10032" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ai-assisted-molecular-subtyping.html" class="menu-link sub-menu-link">AI-Assisted Molecular Subtyping Service</a></li>
+		<li id="nav-menu-item-10031" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ai-assisted-single-cell-multi-omics-analysis.html" class="menu-link sub-menu-link">AI-Assisted Single-Cell Multi-Omics Analysis Service</a></li>
+		<li id="nav-menu-item-10030" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ai-assisted-spatial-omics-analysis.html" class="menu-link sub-menu-link">AI-Assisted Spatial Omics Analysis Service</a></li>
+		<li id="nav-menu-item-10029" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/cross-cohort-omics-integration-validation.html" class="menu-link sub-menu-link">Cross-Cohort Omics Integration and External Validation Service</a></li>
+		<li id="nav-menu-item-10028" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/omics-ai-model-benchmarking-validation.html" class="menu-link sub-menu-link">Omics AI Model Benchmarking and Validation Service</a></li>
+		<li id="nav-menu-item-10027" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ai-assisted-genomic-variant-prioritization.html" class="menu-link sub-menu-link">AI-Assisted Genomic Variant Prioritization Service</a></li>
+		<li id="nav-menu-item-10026" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ai-assisted-multi-omics-drug-response-analysis.html" class="menu-link sub-menu-link">AI-Assisted Multi-Omics Drug Response and Mechanism of Action Analysis Service</a></li>
+		<li id="nav-menu-item-10036" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/ai-assisted-microbiome-data-analysis.html" class="menu-link sub-menu-link">AI-Assisted Microbiome Data Analysis Service</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-9948" class="menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a class="menu-link sub-menu-link">Research Areas</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-9950" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/drug-development.html" class="menu-link sub-menu-link">Drug Development</a></li>
+		<li id="nav-menu-item-9951" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/oncology-research.html" class="menu-link sub-menu-link">Oncology Research</a></li>
+		<li id="nav-menu-item-9952" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/inherited-disease-research.html" class="menu-link sub-menu-link">Inherited Disease Research</a></li>
+		<li id="nav-menu-item-9953" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/microbial-research.html" class="menu-link sub-menu-link">Microbial Research</a></li>
+		<li id="nav-menu-item-9954" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/agriculture-and-food-science.html" class="menu-link sub-menu-link">Agriculture &#038; Food Science</a></li>
+	</ul>
+</li>
+	<li id="nav-menu-item-10167" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children"><a href="https://www.cd-genomics.com/organoid-research-solution.html" class="menu-link sub-menu-link">Organoid Research and Sequencing Solutions</a>
+	<ul class="menu-depth-2">
+		<li id="nav-menu-item-10166" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-model-development.html" class="menu-link sub-menu-link">Organoid Model Development Services</a></li>
+		<li id="nav-menu-item-10165" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-characterization.html" class="menu-link sub-menu-link">Organoid Characterization Services</a></li>
+		<li id="nav-menu-item-10164" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-histology.html" class="menu-link sub-menu-link">Organoid Histology and Immunostaining Services</a></li>
+		<li id="nav-menu-item-10163" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-exome-sequencing.html" class="menu-link sub-menu-link">Organoid Whole Exome Sequencing Services</a></li>
+		<li id="nav-menu-item-10162" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-sequencing-analysis.html" class="menu-link sub-menu-link">Organoid Sequencing and Analysis Services</a></li>
+		<li id="nav-menu-item-10161" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-epigenetics.html" class="menu-link sub-menu-link">Organoid Epigenetic Profiling Services</a></li>
+		<li id="nav-menu-item-6805" class="menu-item-depth-2 nav-new menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoids-sequencing.html" class="menu-link sub-menu-link">Organoids Sequencing Service</a></li>
+		<li id="nav-menu-item-10159" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-drug-transcriptomics.html" class="menu-link sub-menu-link">Organoid Drug Response Transcriptomics Services</a></li>
+		<li id="nav-menu-item-10158" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-rna-stability.html" class="menu-link sub-menu-link">Organoid RNA Stability Analysis Services</a></li>
+		<li id="nav-menu-item-10157" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-target-validation.html" class="menu-link sub-menu-link">Organoid Target Validation Services</a></li>
+		<li id="nav-menu-item-10156" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-drug-screening-services.html" class="menu-link sub-menu-link">Organoid Drug Screening Services</a></li>
+		<li id="nav-menu-item-10155" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/organoid-immune-coculture.html" class="menu-link sub-menu-link">Organoid Immune Cell Co-Culture Services</a></li>
+		<li id="nav-menu-item-10154" class="menu-item-depth-2 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/epithelial-organoid-services.html" class="menu-link sub-menu-link">Custom Epithelial Organoid Services</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="nav-menu-item-8445" class="menu-item-depth-0 nav-hot menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/bioinformatics-cloud-platform.html" class="menu-link main-menu-link">Cloud</a></li>
+<li id="nav-menu-item-348" class="menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor menu-item-has-children"><a class="menu-link main-menu-link">Company</a>
+<ul class="menu-depth-1">
+	<li id="nav-menu-item-2818" class="menu-item-depth-1 nav-guide menu-item menu-item-type-custom menu-item-object-custom"><a class="menu-link sub-menu-link">Sample Submission Guidelines</a></li>
+	<li id="nav-menu-item-400" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor"><a href="https://www.cd-genomics.com/resource.html" class="menu-link sub-menu-link">Resource</a></li>
+	<li id="nav-menu-item-6217" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/download.html" class="menu-link sub-menu-link">Download</a></li>
+	<li id="nav-menu-item-8691" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a rel="nofollow" href="https://www.cd-genomics.com/brochures.html" class="menu-link sub-menu-link">Brochures</a></li>
+	<li id="nav-menu-item-6216" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/case-study.html" class="menu-link sub-menu-link">Case Study</a></li>
+	<li id="nav-menu-item-1272" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/about-us.html" class="menu-link sub-menu-link">About Us</a></li>
+	<li id="nav-menu-item-1273" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a rel="nofollow" href="https://www.cd-genomics.com/contact-us.html" class="menu-link sub-menu-link">Contact Us</a></li>
+	<li id="nav-menu-item-1266" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/platform.html" class="menu-link sub-menu-link">Platform</a></li>
+	<li id="nav-menu-item-1267" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/careers.html" class="menu-link sub-menu-link">Careers</a></li>
+	<li id="nav-menu-item-399" class="menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.cd-genomics.com/feedback.html" class="menu-link sub-menu-link">Feedback</a></li>
+</ul>
+</li>
+ <li><a class="btn nav-inq">Get Your Instant Quote</a></li></ul>
+        </nav>
+        <div class="lang-switcher-tool"><span class="icon-globe"></span><select id="langSwitcher"><option value='en' data-domain='https://www.cd-genomics.com' selected>English</option><option value='de' data-domain='https://de.cd-genomics.com'>Deutsch</option><option value='fr' data-domain='https://fr.cd-genomics.com'>Français</option><option value='pt' data-domain='https://pt.cd-genomics.com'>Português</option></select></div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const select = document.getElementById('langSwitcher');
+        select.addEventListener('change', function () {
+            const selectedOption = select.options[select.selectedIndex];
+            const targetDomain = selectedOption.getAttribute('data-domain');
+//            const path = window.location.pathname + window.location.search;
+            const path = window.location.pathname;
+            window.location.href = targetDomain + path;
+        });
+    });
+    </script>
+        </div>
+</div>
+</header>
+
+<div class="nav-inqbg">
+    <div class="nav-inqbox">
+        <div class="close-nav-inq" role="button" tabindex="0" aria-label="Close quote request">×</div>
+        <div class="page-tit3">Quote Request</div>
+        
+<script src="https://www.recaptcha.net/recaptcha/enterprise.js?render=6LdYM3spAAAAAKkuLE2v_xCLQHvqSw6IOTmZQWY2&hl=en" async defer></script>
+<link href="https://www.cd-genomics.com/wp-content/themes/v1/css/validationEngine.jquery.css" rel="stylesheet" type="text/css">
+
+<script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.validationEngine-en.js"></script>
+<script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.validationEngine.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        // binds form submission and fields to the validation engine
+        $("#form-inquiry-nav").validationEngine({maxErrorsPerField:1,validationEventTrigger:'keyup'});
+
+        $("#form-inquiry-nav").bind("jqv.form.validating", function (event) {
+            $("#hookError").html("");
+        });
+        $("#form-inquiry-nav").bind("jqv.form.result", function (event, errorFound) {
+            if (errorFound) $("#hookError").append("There is some problems with your form");
+        });
+    });
+</script>
+<form id="form-inquiry-nav" name="form-inquiry" class="inquiry_form" method="post" action="/pub.html" role="form" autocomplete="off">
+    <div class="row">
+        <div class="col-sm-6">
+            <label>Name:</label>
+            <input type="text" id="firstname" name="fullname" class="form-control" placeholder="Name">
+        </div>
+        <div class="col-sm-6">
+            <label>Phone:</label>
+            <input type="text" id="phone" name="phone" class="form-control" placeholder="Phone">
+        </div>
+        <div class="col-sm-6">
+            <label><span class="red">*</span> Email:</label>
+            <textarea type="text" id="email" name="email" class="email-input form-control validate[required,custom[email]] Email_inquiry" placeholder="* Providing your work email helps us offer the best support for your research."></textarea>
+        </div>
+        <div class="col-sm-6">
+            <label><span class="red">*</span> Services &amp; Products of Interest:</label>
+            <input type="text" id="services" name="services" class="form-control validate[required]" value="Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights" placeholder="Service &amp; Products Interested">
+        </div>
+        <div class="col-sm-12">
+            <label>Project Description:</label>
+            <textarea rows="4" id="description" name="description" class="form-control" placeholder="Please Input Project Description: "></textarea>
+        </div>
+        <div class="col-sm-12">
+            <label>Organization:</label>
+            <input type="text" id="org" name="org" class="form-control" placeholder="Organization">
+        </div>
+        <div class="col-md-12">
+            <div class="project-notes"><span>!</span> For research purposes only, not intended for clinical diagnosis, treatment, or individual health assessments.</div>
+        </div>
+        <script>
+            function onClickSubmitnav(e) {
+                if ((typeof grecaptcha) != 'undefined'){
+                    grecaptcha.enterprise.ready(function() {
+                        grecaptcha.enterprise.execute('6LdYM3spAAAAAKkuLE2v_xCLQHvqSw6IOTmZQWY2', {action: 'submit'}).then(function(token) {
+                            // Add your logic to submit to your backend server here.
+                            $('#g-recaptcha-responseid-nav').val(token)
+
+                            if($('#form-inquiry-nav').validationEngine('validate')){
+                                $('#form-inquiry-nav').submit();
+                            }
+                        });
+                    });
+                }
+            }
+        </script>
+        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-responseid-nav">
+        <input type="hidden" name="business_code" value="">
+        <input type="hidden" name="refAuthor" value="">
+        <input type="hidden" name="AddTime" value="2025-05-07 08:28:20">
+        <input type="hidden" name="act" value="send">
+        <div class="col-sm-12">
+            <button type="button" class="submit btn" onclick="onClickSubmitnav(this)" id="btnsumibt">Submit</button>
+        </div>
+    </div>
+</form>
+    </div>
+</div>
+<script type="text/javascript">
+    $(function () {
+        $(".nav-inq").click(function () {
+            $(".nav-inqbg").toggle("slow");
+        });
+        $(".close-nav-inq").click(function () {
+            $(this).parents(".nav-inqbg").toggle("slow");
+        });
+    });
+</script>
+
+
+<main role="main">
+
+
+
+
+
+
+
+
+
+
+<section class="banner_inpage">
+    <picture>
+        <source media="(min-width: 500.1px)" type="image/webp" srcset="https://www.cd-genomics.com/wp-content/themes/v1/img/servicesbg.webp">
+        <source media="(max-width: 500px)" type="image/webp" srcset="https://www.cd-genomics.com/wp-content/themes/v1/img/servicesbg-min.webp">
+        <img fetchpriority="high" class="pic-img" width="1920" height="740" src="https://www.cd-genomics.com/wp-content/themes/v1/img/servicesbg.jpg" alt="CD Genomics for decorative banner">
+    </picture>
+    <div class="pic-table">
+        <div class="pic-cell">
+            <div class="auto-container">
+                <div class="page-tit1">Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights</div>
+                <!--<p></p>-->
+                <ul class="bread-crumb clearfix">
+                    <li><a href="https://www.cd-genomics.com">Home</a></li>  <li><a href="https://www.cd-genomics.com/resource.html">Resource</a></li><li><a href="https://www.cd-genomics.com/genome-research-list.html">Genome Research</a></li><li>Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights</li>                </ul>
+                <div style="display: flex;flex-wrap: wrap;justify-content: center;width: 100%;max-width: 800px;margin: auto;">
+                    <a class="btn btn-guide" role="button" tabindex="0" aria-label="Sample Submission Guidelines" target="_blank" style="margin:5px;">Sample Submission Guidelines</a>
+
+                    <div class="inq-right">
+                        <div class="inquiry-button inqicon" role="button" tabindex="0" aria-label="Get your instant quote"><i class="fa icon-comments-o"></i> <span>Get Your Instant Quote</span></div>
+                        <div class="inqbox">
+                            <i class="fa icon-close"></i>
+                            <div class="inquiry-button page-tit3">Get Your Instant Quote</div>
+                        </div>
+                    </div>
+                    <script type="text/javascript">
+                        $(".inqbox .fa").click(function (e) {$(this).parent(".inqbox").fadeOut(10);}); 
+                    </script>
+                    
+                    <a class="btn btn-report pdf-click-banner" role="button" tabindex="0" aria-label="Request demo report" style="margin:5px;" data-filename="report-template" data-img="/wp-content/themes/v1/images/report-template.jpg">Request Demo Report</a>
+                    <a class="btn btn-report1 pdf-click-banner" role="button" tabindex="0" aria-label="Request transcriptome sequencing report template" style="margin:5px;" data-filename="transcriptome-sequencing-report-template" data-img="/wp-content/themes/v1/images/transcriptome-sequencing-report-template.jpg">Request Demo Report</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<style>
+    blockquote{padding:0.5rem 1rem;margin:0 0 1rem;border-left:4px solid #ccc;font-style:italic;color:#555;background-color:#f9f9f9;}
+    blockquote p{margin:0;padding:0;color:#555;}
+
+    .backtop{z-index:999;}
+    .resource-fixed{display:block}
+    .resourceleft{display:none}
+    .close{float:none;font-size:initial;font-weight:initial;line-height:initial;color:initial;text-shadow:initial;opacity:1;filter:alpha(opacity=100)}
+    .close:hover,.close:focus{color:initial;text-decoration:none;cursor:pointer;opacity:1;filter:alpha(opacity=100)}
+    .side-menu{margin-top:0;position:sticky;z-index:9998;padding-right:15px}
+    @media(min-width:992px){.page-right{float: left;}}
+    @media(min-width:1200px){.side-menu{top:200px}}
+    .side-menu-fixed{z-index:999;background:#fff;margin-bottom:30px;transition:all ease-out .3s;display:flex;flex-direction:column;max-height:calc(100vh - 330px)}
+    .side-menu-fixed.affix{top:120px;transition:all ease-out .3s}
+    @media(max-width:1199px){.side-menu-fixed.affix{top:10px}}
+    .side-menu-fixed.close .title{display:none}
+    .side-menu-fixed.close ul{display:none}
+    .side-menu-fixed .title{font-size:18px;font-weight:bold;background-color:#13316f;padding:8px 10px;color:#fff;border-radius:8px 8px 0 0;flex-shrink:0}
+    .side-menu-fixed ul{margin:0 !important;padding-left:0}
+    .side-menu-fixed .menu-root{margin-left:0 !important;border:1px solid #dce0e6;border-top:0;padding-top:10px;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#ccc transparent;flex-grow:1;overflow-y:auto;overflow-x:hidden}
+    .side-menu-fixed .menu-root::-webkit-scrollbar{width:6px}
+    .side-menu-fixed .menu-root::-webkit-scrollbar-track{background:transparent}
+    .side-menu-fixed .menu-root::-webkit-scrollbar-thumb{background-color:#ccc;border-radius:3px}
+    .side-menu-fixed .menu-root>li{margin-right:6px}
+    .side-menu-fixed li{line-height:1.4;cursor:pointer;padding:5px 22px 5px 15px;list-style:none !important;margin-bottom:0;position:relative}
+    .side-menu-fixed li span.arrow{display:inline-flex;position:absolute;font-size:15px;right:0;top:9px;width:18px;height:16px;text-align:center;justify-content:center;align-items:center}
+    .side-menu-fixed li span.arrow:after{content:'\f105';font-family:'icomoon';transition:all ease-out .3s}
+    .side-menu-fixed li span.arrow.active:after{color:#003684;content:'\f107'}
+    .side-menu-fixed li ul{margin-top:5px !important;margin-right:-22px !important;display:none}
+    .side-menu-fixed li ul li{padding:3px 22px 3px 15px;font-size:.8rem}
+    .side-menu-fixed li ul li span.arrow{top:4px}
+    .side-menu-fixed li ul li ul{opacity:.85}
+    .side-menu-fixed li ul li ul li{padding-right:0}
+    .side-menu-fixed li:hover{color:#13316f}
+    .side-menu-fixed li:hover li{color:#515151}
+    .side-menu-fixed li.highlight{color:#9ec206;border-left:2.5px solid #9ec206;margin-left:-1px}
+    .side-menu-fixed li.highlight li{color:#515151}
+    .side-menu-fixed li.highlight li.highlight{border-left:0;margin-left:0;color:#eca400}
+    .side-menu-fixed .fa-close{position:absolute;display:inline-block;cursor:pointer;background-color:#003684;color:#fff;text-align:center;transition:all ease-out .3s;border-radius:50%;left:initial;right:10px;top:7px;width:30px;height:30px;line-height:30px;font-size:12px;font-style:normal;transform:rotate(0deg);}
+    .side-menu-fixed .fa-close:before{content:'\f00d';font-family:'icomoon';}
+    .side-menu-fixed .fa-close.close{right:initial;left:7px;top:10px;width:46px;height:46px;line-height:46px;font-size:18px;transform:rotate(0deg);}
+    .side-menu-fixed .fa-close.close:before{content:'\f0c9'}
+    .share-1{width:50px;text-align:center;padding:10px 0 5px;background:var(--w);box-shadow:0 2px 30px 0 rgba(0,0,0,.15);position:fixed;right:5px;bottom:200px;z-index:99999;border-radius:8px;overflow:hidden;}
+    .share-1 .a2a_share_title{font-family:Times;font-weight:bold;}
+    .share-1 .a2a_kit{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;}
+    @media(min-width:1199px){.side-menu-fixed .fa-close{display:none}}
+    @media(min-width:1200px){.side-menu-fixed .title{position:relative;cursor:pointer}
+    .side-menu-fixed .title:after{content:'\f0d7';font-family:'icomoon';display:inline-block;position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:18px;color:#fff;transition:all ease-out .3s}
+    .side-menu-fixed .title.toggle:after{content:'\f0d8'}}
+    @media(max-width:1366px){.side-menu-fixed ul li{font-size:.92em}}
+    @media(max-width:1199px){.side-menu-fixed{position:fixed;left:10px;top:80px;box-shadow:0 0 6px rgba(0,0,0,0.2)}
+    .side-menu-fixed ul{max-height:calc(100vh - 300px);overflow-y:auto}}
+    @media(max-width:768px){.share-1{right:auto;left:5px;bottom:10px;}}
+    .resource-show .page-content-resource-html{width:100%;}
+    .resource-show .side-menu{display:none}
+    .side-show .side-menu-fixed{display:none;}
+    .side-show{width:100%;}
+    .side-show .side-menu-fixed{display:none;}
+</style>
+<script type="text/javascript">
+    $(function() {
+        const $content = $('.page-content-resource-html');
+        if ($content.find('h2, h3, h4').length === 0) {
+            $('.page-content-resource-html').css({"width": "100%"});
+            $('.side-menu').addClass("side-show");
+        }
+        const $notes = $('.services-page');
+        const $items = $('.bread-crumb li');
+        if ($items.length >= 3) {
+            const thirdText = $items.eq(1).text().trim();
+            const allowedTexts = ['Resource'];
+            
+            if (allowedTexts.includes(thirdText)) {
+                $notes.removeClass("resource-show");
+                return;
+            }
+        }
+        $notes.addClass("resource-show");
+        $(".resource-show .side-menu").remove();
+    });
+</script>
+
+<div class="container services-container page-content-resource">
+    <div class="con_container page-html">
+        <div class="row services-page resource-show">
+            <div class="col-lg-9 col-md-12 page-right page-content-resource-html">
+                <div class="service-tit"><h1>Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights</h1></div>
+                <div class="services-article">
+                     <div class="resource-fixed">
+ <div class="resourceleft">
+ <div class="nav-resource">
+ <p>Quick Overview</p>
+			<a href="resource-how-analyze-metagenomic-sequencing-data.html#guide1"><span>01</span> Introduction</a>
+			<a href="resource-how-analyze-metagenomic-sequencing-data.html#guide2"><span>02</span> Data-Integrity Assessment</a>
+			<a href="resource-how-analyze-metagenomic-sequencing-data.html#guide3"><span>03</span> Data Pre-processing</a>
+ <a href="resource-how-analyze-metagenomic-sequencing-data.html#guide4"><span>04</span> Sequence Assembly and Binning</a>
+ <a href="resource-how-analyze-metagenomic-sequencing-data.html#guide5"><span>05</span> Gene Prediction and Redundancy Elimination</a>
+ <a href="resource-how-analyze-metagenomic-sequencing-data.html#guide6"><span>06</span> Quantification of Gene Abundance</a>
+<a href="resource-how-analyze-metagenomic-sequencing-data.html#guide7"><span>07</span> Taxonomic and Functional Annotation</a>
+<a href="resource-how-analyze-metagenomic-sequencing-data.html#guide8"><span>08</span> Conclusion</a>
+</div>
+</div><style>.nav-relatedbox{display:flex;}</style>
+ <div class="resourceright">
+<div class="guidebox"><div id="guide1" class="guidepoint"></div></div>
+<h2>Introduction</h2>
+<p><strong><a href="/metagenomic-shotgun-sequencing.html">Metagenomic sequencing</a></strong> data analysis unlocks hidden stories about complex microbial ecosystems. By following a clear metagenomic analysis workflow, researchers can transform raw reads into actionable knowledge-discovering new species, tracking antibiotic-resistance genes, and mapping metabolic networks. This guide walks you through every essential checkpoint:</p>
+<ul class="ullist">
+ <li>Data-integrity checks to confirm file completeness</li>
+ <li>Quality control and host-DNA removal for cleaner downstream results</li>
+ <li>Assembly and binning strategies that build contigs and MAGs</li>
+ <li>Gene prediction, abundance calculation, and annotation for functional insight</li>
+ <li>Statistical testing and visualisation that reveal biological meaning</li>
+</ul>
+<p>Whether you study human gut microbiomes or deep-sea sediments, the step-by-step tips below will strengthen your metagenomic sequencing data analysis from start to finish.</p>
+<div class="guidebox"><div id="guide2" class="guidepoint"></div></div>
+<h2>1 Data-Integrity Assessment</h2>
+<p>The preliminary validation phase comprises verification of file size, successful decompression, and absence of character corruption. Cryptographic hashing with md5sum is then applied to confirm byte-level fidelity of the sequencing archives.</p>
+<div class="guidebox"><div id="guide3" class="guidepoint"></div></div>
+<h2>2 Data Pre-processing</h2>
+<p>Metagenomic pipelines typically proceed via two principal trajectories. The first assembles short reads into contigs for downstream gene prediction and functional interrogation. The second constructs metagenome-assembled genomes (MAGs) through binning, followed by taxonomic profiling and differential functional-gene analysis (Figure 1).</p>
+
+<p class="ServiceShowPic">
+ <img decoding="async" loading="lazy" src="https://www.cd-genomics.com/wp-content/themes/v1/images/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-1.jpg" width="600" height="381" alt="Bar plot of soil bacterial phyla distribution across land use types">Figure 1. Brief process of metagenomic analysis.</p>
+<h3><strong>2.1 Quality Control</strong></h3>
+<p>Raw Illumina reads (FASTQ) often contain adaptor sequences and low-quality bases. Read-quality visualisation is performed with FastQC (Andrews 2010), whereas Trimmomatic embedded in KneadData removes adaptors and trims substandard nucleotides (Bolger et al. 2014). Prior to processing, paired-end files are renamed with &quot;_1&quot; and &quot;_2&quot; suffixes to ensure software compatibility. MultiQC aggregates quality metrics across multiple samples into a unified report (Ewels et al. 2016). Libraries are generally accepted when ≥85 % of bases exhibit Phred scores ≥30 (Q30) and when GC content falls within the expected range.</p>
+<h3><strong>2.2 Host Sequence Removal</strong></h3>
+<p>Specimens originating from host-associated environments frequently harbour host DNA that diminishes microbial signal. Reference genomes obtained from Ensembl Genomes are indexed, and reads are aligned with Bowtie2, BWA, KneadData, or Kraken2 to remove host sequences (Langmead et al. 2009; Li and Durbin 2009; Wood et al. 2019). Benchmarking indicates that Kraken2 affords superior processing speed and reduced resource consumption (Gao et al. 2025) (Figure 2). A secondary FastQC evaluation confirms improvement. In a representative study, Bowtie2 alignment to the human reference genome (GRCh38) eliminated 98 % of host reads, increasing the detection sensitivity for Clostridioides difficile from 50 % to 90 % and markedly enhancing antimicrobial-resistance gene profiling (Kok et al. 2022).</p>
+<p class="ServiceShowPic">
+ <img decoding="async" loading="lazy" src="https://www.cd-genomics.com/wp-content/themes/v1/images/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-2.jpg" width="500" height="372" alt="Bar plot of soil bacterial phyla distribution across land use types">Figure 2. Memory usage (top-right diagonal) and execution time (bottom-left diagonal) among different software (Gao et al. 2025).</p>
+<div class="greybg">
+ <p><strong>Service you may interested in</strong></p>
+
+<div class="row">
+ <div class="col-md-6">
+ <ul class="ullist"><li><a href="/metagenomic-shotgun-sequencing.html">Metagenomic Shotgun Sequencing</a></li>
+ <li><a href="/metatranscriptomic-sequencing.html">Metatranscriptomic Sequencing</a></li>
+ <li><a href="/viral-metagenomic-sequencing.html">Viral Metagenomic Sequencing</a>
+ </li>
+ </ul></div>
+<div class="col-md-6">
+ <ul class="ullist"><li><a href="/16s-18s-its-amplicon-sequencing.html">16S/18S/ITS Amplicon Sequencing</a></li>
+ <li><a href="/bioinformatics-services.html">Bioinformatic Service for Next Generation Sequencing</a>
+ </li>
+ </ul></div></div>
+ <p><strong>Resource</strong></p>
+<div class="row">
+ <div class="col-md-6">
+ <ul class="ullist"><li><a href="/an-overview-of-genome-assembly.html">An Overview of Genome Assembly</a></li>
+ <li><a href="/resource-genome-assembly-overview-tools.html">Genome Assembly: Overview of the Tools</a>
+ </li>
+ </ul></div>
+<div class="col-md-6">
+ <ul class="ullist"><li>
+ <p><a href="/a-guide-to-de-novo-genome-assembly.html">A Guide to De Novo Genome Assembly</a> </p>
+ </li>
+ </ul></div></div>
+</div>
+<div class="guidebox"><div id="guide4" class="guidepoint"></div></div>
+<h2>3 Sequence Assembly and Binning</h2>
+<h3>3.1 De novo Assembly</h3>
+<p>Short-read libraries are converted to contiguous sequences (contigs) with MEGAHIT (Li et al., 2015) or metaSPAdes (Bankevich et al., 2012). K-mer length, typically an odd integer, exerts a determinant effect on assembly efficiency and accuracy; optimal values may be inferred with KmerGenie (Chikhi and Medvedev, 2014). metaSPAdes produces contigs of superior fidelity albeit at greater computational cost, rendering it suitable for single-sample projects, whereas MEGAHIT affords rapid co-assembly across multiple samples. For a 252 Gb soil dataset, GPU-accelerated MEGAHIT concluded assembly within 44.1 h, tripling N50 and mean contig length relative to conventional methods and elevating the read-mapping rate to 55.8 %-a four-fold enhancement (Li et al., 2015). Increased N50 values reflect improved assembly continuity.</p>
+<h3>3.2 Binning and Genome Reconstruction</h3>
+<p>Assembled contigs are clustered into metagenome-assembled genomes (MAGs) via MetaBAT 2 (Kang et al., 2019) or related algorithms. Outputs from MaxBin 2, MetaBAT 2, and CONCOCT are routinely integrated with the MetaWRAP workflow (Uritskiy et al., 2018). The bin_refinement module reassembles draft genomes while enforcing user-defined completeness and contamination thresholds; quant_bins subsequently maps sample reads to each bin to quantify relative abundance. Application of this protocol to Cambodian fermented soybean (Sieng) microbiota yielded six high-quality MAGs (Tamang et al., 2023), whereas a separate investigation dereplicated 126 MAGs into 58 non-redundant genomic datasets (Banchi et al., 2023) (Figure 3).</p>
+<p class="ServiceShowPic">
+ <img decoding="async" loading="lazy" src="https://www.cd-genomics.com/wp-content/themes/v1/images/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-3.jpg" width="650" height="400" alt="level microbiota diversity changes after high-fermented-food intervention in humans">Figure 3. A study constructed 58 non-redundant genomic datasets from 126 metagenomic assembly genomes (MAGs). (Banchi et al. 2023)</p>
+<div class="guidebox"><div id="guide5" class="guidepoint"></div></div>
+<h2>4 Gene Prediction and Redundancy Elimination</h2>
+<p>Open reading frames and non-coding RNAs are annotated with Prokka (parameter --metagenome), which embeds Prodigal and Infernal to derive corresponding protein sequences (Seemann 2014). Resultant fasta files may be further curated with SeqKit. Signal peptides are inferred with SignalP 6.0, whereas transmembrane helices-and, by extension, secreted proteins-are detected with TMHMM.</p>
+<p>
+ To mitigate inflation caused by highly similar sequences, predicted proteins are clustered with CD-HIT or MMseqs2, thereby generating a non-redundant gene catalogue (Unigene set) suitable for quantitative and functional analyses (Fu et al. 2012; Steinegger and Söding 2017). Similarity thresholds are adjusted in accordance with project objectives. This strategy enabled the recovery and functional annotation of metagenome-derived genes from Venice Lagoon sediments (Figure 4; Marine Bioscience and Technology study).</p>
+<p class="ServiceShowPic">
+ <img decoding="async" loading="lazy" src="https://www.cd-genomics.com/wp-content/themes/v1/images/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-4.jpg" width="560" height="527" alt="level microbiota diversity changes after high-fermented-food intervention in humans">Figure 4. Heatmap of the biosynthetic gene clusters (BGCs) detected in the MAG dataset (Banchi et al. 2023).</p>
+ <div class="guidebox"><div id="guide6" class="guidepoint"></div></div>
+<h2>5 Quantification of Gene Abundance</h2>
+<p>
+Gene-abundance profiling provides relative or absolute estimates of specific loci within microbial consortia and, consequently, infers community metabolic capacity. Two widely adopted strategies are summarised below.</p>
+<p>
+Gene-abundance profiling provides relative or absolute estimates of specific loci within microbial consortia and, consequently, infers community metabolic capacity. Two widely adopted strategies are summarised below.</p>
+<ul class="ullist">
+ <li>Read-mapping strategy. Sequencing reads are aligned to a non-redundant gene catalogue (Unigenes) with BWA or Bowtie 2. Per-gene coverage is subsequently calculated with CoverM and normalised as transcripts per million (TPM), reads per kilobase per million (RPKM), or unnormalised counts (Mortazavi et al., 2008; Corchete et al., 2020). TPM affords robust cross-sample comparison, whereas RPKM remains preferable for single-end libraries.</li>
+ <li>k-mer-based strategy. Alignment-free estimation is performed with Salmon, which derives abundance directly from k-mer frequencies, thereby reducing computational overhead.</li></ul>
+ <div class="guidebox"><div id="guide7" class="guidepoint"></div></div>
+<h2>6 Taxonomic and Functional Annotation</h2>
+<h3>
+ 6.1 Taxonomic Profiling</h3>
+<p>
+ Taxonomic reconstruction elucidates community composition and facilitates the discovery of novel taxa. Three complementary algorithms are routinely employed:</p>
+ <ul class="ullist"><li>Kraken 2 classifies reads through k-mer hashing and achieves high sensitivity, particularly for low-abundance organisms, although an elevated false-positive rate has been reported.</li>
+ <li>MetaPhlAn 4 exploits clade-specific marker genes to provide species-level precision, yet it may overlook taxa lacking canonical markers.</li>
+ <li>GTDB-Tk identifies universal marker genes, generates multiple-sequence alignments, and performs phylogenomic placement, thereby offering refined classification of previously undescribed lineages (Chaumeil et al., 2020; Manghi et al., 2023).</li>
+</ul>
+<p>In standard workflows, MetaPhlAn 4 supplies the core taxonomic profile; Kraken 2 augments detection of rare species; and GTDB-Tk resolves ambiguous or novel clades. Critical assignments are verified manually with BLAST searches. Community structure and phylogenetic relationships for the present study are illustrated in Figures 5 and 6.</p>
+<p class="ServiceShowPic">
+ <img decoding="async" loading="lazy" src="https://www.cd-genomics.com/wp-content/themes/v1/images/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-5.jpg" width="500" height="416" alt="level microbiota diversity changes after high-fermented-food intervention in humans">Figure 5. Taxonomic profile of the Ascomycota component in the samples based on a Krona chart (Tedersoo et al. 2021).</p>
+ <p class="ServiceShowPic">
+ <img decoding="async" loading="lazy" src="https://www.cd-genomics.com/wp-content/themes/v1/images/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-6.jpg" width="500" height="399" alt="level microbiota diversity changes after high-fermented-food intervention in humans">Figure 6. Phylogenetic tree of MAGs reconstructed from Venice Lagoon sediment, based on a concatenated alignment of 43 conserved marker genes.(Banchi et al. 2023)</p>
+ <h3>6.2 Functional Annotation</h3>
+ <p>Initial functional prediction of metagenome-assembled genomes (MAGs) was conducted with Prokka, which integrates Prodigal and Infernal for open-reading-frame and RNA annotation. Orthologous groups were subsequently assigned with eggNOG-mapper against the eggNOG database (Huerta-Cepas et al.). Additional domain-specific analyses were undertaken in accordance with the study objectives: metabolic-pathway reconstruction with KofamKOALA; identification of carbohydrate-active enzymes via the CAZy repository; protease classification with the MEROPS database; antimicrobial-resistance gene detection using AMRFinderPlus; and prediction of community metabolic potential with HUMAnN 3 (Aramaki et al., 2020; Beghini et al., 2021).</p>
+<p>
+ The concatenated annotation pipeline enabled inference of carbon, nitrogen, and sulphur cycling genes, as well as biosynthetic gene clusters, within Venice Lagoon sediment MAGs (Figure 7; Banchi et al., 2023).</p>
+ <p class="ServiceShowPic">
+ <img decoding="async" loading="lazy" src="https://www.cd-genomics.com/wp-content/themes/v1/images/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-7.jpg" width="650" height="444" alt="level microbiota diversity changes after high-fermented-food intervention in humans">Figure 7. Heatmap showing the metabolic potential of the MAGs based on the presence of key genes and metabolic pathways (Banchi et al. 2023).</p>
+ <p>7 Data Analysis and Visualisation</p>
+<p>
+ 7.1 Statistical Evaluation of Gene Abundance</p>
+<p>
+ A gene-abundance matrix, normalised as transcripts per million (TPM) or raw read counts, was compiled for differential-expression analysis. Low-abundance features and batch effects were filtered prior to inference. Differential genes were identified with DESeq2 in R, applying an adjusted P &lt; 0.05 and |log₂ fold-change| &gt; 1. Additional feature selection employed linear discriminant analysis effect size (LEfSe; LDA score &gt; 2) and random-forest classification. Where machine-learning models were implemented, candidate biomarkers exhibiting an area under the receiver-operating-characteristic curve (AUC) &gt; 0.70 were deemed informative.</p>
+<p>
+ </p>
+<p>
+ 7.2 Complementary Analyses and Visualisation</p>
+<p>
+ Network association mapping, differential-gene plotting, and time-series evaluation were performed as required. Environmental drivers of community structure were interrogated with constrained ordination-canonical correspondence analysis (CCA) or redundancy analysis (RDA)-using the vegan package in R. Resultant ordinations were rendered with ggvegan and ggplot2, facilitating customised graphical output (Figure 8).</p>
+ <p class="ServiceShowPic">
+ <img decoding="async" loading="lazy" src="https://www.cd-genomics.com/wp-content/themes/v1/images/how-to-analyze-metagenomic-sequencing-data-a-step-by-step-guide-8.jpg" width="750" height="300" alt="level microbiota diversity changes after high-fermented-food intervention in humans">Figure 8. Correlation analysis between environmental factors and microbial community composition (Liu et al. 2023).</p>
+ <div class="guidebox"><div id="guide8" class="guidepoint"></div></div>
+ <h2>Conclusion</h2>
+ <p><strong><a href="/metagenomic-shotgun-sequencing.html">Metagenomic studies</a></strong> succeed when every pipeline step-quality filtering, assembly, binning, annotation, and statistics-works in harmony. By:</p>
+ <ul class="ullist">
+ <li>Verifying data integrity before analysis,</li>
+ <li>Removing host contamination to sharpen microbial signals,</li>
+ <li>Choosing assembly tools that fit dataset size and goals,</li>
+ <li>Refining MAGs and non-redundant gene catalogues, and</li>
+ <li>Linking taxonomy, function, and environment with rigorous statistics,</li>
+ </ul>
+ <p>researchers gain a panoramic view of microbial diversity and function. Adopting these best-practice checkpoints will boost accuracy, cut processing time, and help translate sequencing reads into ecological or clinical insight. As tools evolve, regularly benchmarking new software against your existing workflow ensures your metagenomic sequencing tips stay future-proof and reproducible.</p>
+
+<p class="reference"><strong>References:</strong></p>
+<ol class="ollist reference-ol">
+ <li>Andrews, S. (2010). FastQC: A quality control tool for high throughput sequence data.</li>
+<li>Aramaki T, Blanc-Mathieu R, Endo H, Ohkubo K, Kanehisa M, Goto S, Ogata H (2020) KofamKOALA: KEGG Ortholog assignment based on profile HMM and adaptive score threshold. Bioinformatics 36:2251-2252. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/bioinformatics/btz859">https://doi.org/10.1093/bioinformatics/btz859</a></li>
+<li>Banchi E, Corre E, Del Negro P, Celussi M, Malfatti F (2023) Genome-resolved metagenomics of Venice Lagoon surface sediment bacteria reveals high biosynthetic potential and metabolic plasticity as successful strategies in an impacted environment. Mar Life Sci Technol 6:126-142. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1007/s42995-023-00192-z">https://doi.org/10.1007/s42995-023-00192-z</a></li>
+<li>Bankevich A, Nurk S, Antipov D, Gurevich AA, Dvorkin M, Kulikov AS, Lesin VM, Nikolenko SI, Pham S, Prjibelski AD, Pyshkin AV, Sirotkin AV, Vyahhi N, Tesler G, Alekseyev MA, Pevzner PA (2012) SPAdes: A New Genome Assembly Algorithm and Its Applications to Single-Cell Sequencing. Journal of Computational Biology 19:455-477. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1089/cmb.2012.0021">https://doi.org/10.1089/cmb.2012.0021</a></li>
+<li>Beghini F, McIver LJ, Blanco-Míguez A, Dubois L, Asnicar F, Maharjan S, Mailyan A, Manghi P, Scholz M, Thomas AM, Valles-Colomer M, Weingart G, Zhang Y, Zolfo M, Huttenhower C, Franzosa EA, Segata N (2021) Integrating taxonomic, functional, and strain-level profiling of diverse microbial communities with bioBakery 3. eLife 10:e65088. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.7554/eLife.65088">https://doi.org/10.7554/eLife.65088</a></li>
+<li>Bolger AM, Lohse M, Usadel B (2014) Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics 30:2114-2120. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/bioinformatics/btu170">https://doi.org/10.1093/bioinformatics/btu170</a></li>
+<li>Chaumeil P-A, Mussig AJ, Hugenholtz P, Parks DH (2020) GTDB-Tk: a toolkit to classify genomes with the Genome Taxonomy Database. Bioinformatics 36:1925-1927. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/bioinformatics/btz848">https://doi.org/10.1093/bioinformatics/btz848</a></li>
+<li>Chikhi R, Medvedev P (2014) Informed and automated k -mer size selection for genome assembly. Bioinformatics 30:31-37. https://doi.org/10.1093/bioinformatics/btt310</li>
+<li>Corchete LA, Rojas EA, Alonso-López D, De Las Rivas J, Gutiérrez NC, Burguillo FJ (2020) Systematic comparison and assessment of RNA-seq procedures for gene expression quantitative analysis. Sci Rep 10:19737. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1038/s41598-020-76881-x">https://doi.org/10.1038/s41598-020-76881-x</a></li>
+<li>Ewels P, Magnusson M, Lundin S, Käller M (2016) MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics 32:3047-3048. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/bioinformatics/btw354">https://doi.org/10.1093/bioinformatics/btw354</a></li>
+<li>Fu L, Niu B, Zhu Z, Wu S, Li W (2012) CD-HIT: accelerated for clustering the next-generation sequencing data. Bioinformatics 28:3150-3152. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/bioinformatics/bts565">https://doi.org/10.1093/bioinformatics/bts565</a></li>
+<li>Gao Y, Luo H, Lyu H, Yang H, Yousuf S, Huang S, Liu Y-X (2025) Benchmarking short-read metagenomics tools for removing host contamination. GigaScience 14:giaf004. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/gigascience/giaf004">https://doi.org/10.1093/gigascience/giaf004</a></li>
+<li>Huerta-Cepas J, Szklarczyk D, Heller D, Forslund SK, Cook H, Mende DR, Letunic I, Rattei T, Jensen LJ eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/nar/gky1085">https://doi.org/10.1093/nar/gky1085</a></li>
+<li>Kang DD, Li F, Kirton E, Thomas A, Egan R, An H, Wang Z (2019) MetaBAT 2: an adaptive binning algorithm for robust and efficient genome reconstruction from metagenome assemblies. PeerJ 7:e7359. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.7717/peerj.7359">https://doi.org/10.7717/peerj.7359</a></li>
+<li>Kok NA, Peker N, Schuele L, De Beer JL, Rossen JWA, Sinha B, Couto N (2022) Host DNA depletion can increase the sensitivity of Mycobacterium spp. detection through shotgun metagenomics in sputum. Front Microbiol 13:949328. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.3389/fmicb.2022.949328">https://doi.org/10.3389/fmicb.2022.949328</a></li>
+<li>Langmead B, Trapnell C, Pop M, Salzberg SL (2009) Ultrafast and memory-efficient alignment of short DNA sequences to the human genome. Genome Biol 10:R25. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1186/gb-2009-10-3-r25">https://doi.org/10.1186/gb-2009-10-3-r25</a></li>
+<li>Li D, Liu C-M, Luo R, Sadakane K, Lam T-W (2015) MEGAHIT: an ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph. Bioinformatics 31:1674-1676. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/bioinformatics/btv033">https://doi.org/10.1093/bioinformatics/btv033</a></li>
+<li>Li H, Durbin R (2009) Fast and accurate short read alignment with Burrows-Wheeler transform. Bioinformatics 25:1754-1760. https://doi.org/10.1093/bioinformatics/btp324</li>
+<li>Liu N-H, Ma J, Lin S-Q, Xu K-D, Zhang Y-Z, Qin Q-L, Zhang X-Y (2023) Biogeographic distribution patterns of the bacterial and archaeal communities in two seamounts in the Pacific Ocean. Front Mar Sci 10:1160321. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.3389/fmars.2023.1160321">https://doi.org/10.3389/fmars.2023.1160321</a></li>
+<li>Manghi P, Blanco-Míguez A, Manara S, NabiNejad A, Cumbo F, Beghini F, Armanini F, Golzato D, Huang KD, Thomas AM, Piccinno G, Punčochář M, Zolfo M, Lesker TR, Bredon M, Planchais J, Glodt J, Valles-Colomer M, Koren O, Pasolli E, Asnicar F, Strowig T, Sokol H, Segata N (2023) MetaPhlAn 4 profiling of unknown species-level genome bins improves the characterization of diet-associated microbiome changes in mice. Cell Reports 42:112464. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1016/j.celrep.2023.112464">https://doi.org/10.1016/j.celrep.2023.112464</a></li>
+<li>Mortazavi A, Williams BA, McCue K, Schaeffer L, Wold B (2008) Mapping and quantifying mammalian transcriptomes by RNA-Seq. Nat Methods 5:621-628. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1038/nmeth.1226">https://doi.org/10.1038/nmeth.1226</a></li>
+<li>Seemann T (2014) Prokka: rapid prokaryotic genome annotation. Bioinformatics 30:2068-2069. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1093/bioinformatics/btu153">https://doi.org/10.1093/bioinformatics/btu153</a></li>
+<li>Steinegger M, Söding J (2017) MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. Nat Biotechnol 35:1026-1028. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1038/nbt.3988">https://doi.org/10.1038/nbt.3988</a></li>
+<li>Tamang JP, Kharnaior P, Das M, Ek S, Thapa N (2023) Metagenomics and metagenome-assembled genomes analysis of sieng, an ethnic fermented soybean food of Cambodia. Food Bioscience 56:103277. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1016/j.fbio.2023.103277">https://doi.org/10.1016/j.fbio.2023.103277</a></li>
+<li>Tedersoo L, <em>et al</em>,. (2021) The Global Soil Mycobiome consortium dataset for boosting fungal diversity research. Fungal Diversity 111:573-588. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1007/s13225-021-00493-7">https://doi.org/10.1007/s13225-021-00493-7</a></li>
+<li>Uritskiy GV, DiRuggiero J, Taylor J (2018) MetaWRAP-a flexible pipeline for genome-resolved metagenomic data analysis. Microbiome 6:158. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1186/s40168-018-0541-1">https://doi.org/10.1186/s40168-018-0541-1</a></li>
+<li>Wood DE, Lu J, Langmead B (2019) Improved metagenomic analysis with Kraken 2. Genome Biol 20:257. <a target="_blank" rel="nofollow noopener norefferrer" href="https://doi.org/10.1186/s13059-019-1891-0">https://doi.org/10.1186/s13059-019-1891-0</a></li>
+</ol>
+ </div></div>
+                    <div class="project-notes"><i class="fa icon-exclamation-circle"></i> For research purposes only, not intended for clinical diagnosis, treatment, or individual health assessments.</div>
+                </div>
+                </div>
+            <div class="col-lg-3 col-md-12 side-menu">
+                <style>
+                    .ytmCuedOverlayPlayButton{margin-left:-21px !important;margin-top:-21px !important;width:42px !important;height:42px !important;}
+                </style>
+                <div class="side-video"></div>
+                <script type="text/javascript">$(".side-video").prepend($(".resource-video")[0])</script>
+                <div class="share-1">
+                    <div class="a2a_share_title">Share</div>
+                    <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+                        <a class="a2a_button_facebook"></a>
+                        <a class="a2a_button_x"></a>
+                        <a class="a2a_button_linkedin"></a>
+                        <a class="a2a_dd" href="https://www.addtoany.com/share"></a>
+                    </div>
+                    <script defer src="https://static.addtoany.com/menu/page.js"></script>
+                </div>
+                <script src="https://www.cd-genomics.com/wp-content/themes/v1/js/h-menu.min.js?ver=202601201" type="text/javascript"></script>
+            </div>
+        </div>
+        <div class="pub-box1"></div>
+
+        <script src="https://www.cd-genomics.com/wp-content/themes/v1/js/tabs.js" type="text/javascript"></script>
+        <script type="text/javascript">
+            var get_tabs=document.getElementById('tabs')
+            if (get_tabs){
+                new Tabs(get_tabs);
+            }
+
+            $(document).ready(function(){
+                $("#tabs nav").click(function() {
+                    $("html, body").animate({
+                        scrollTop: $("#tabs .content").offset().top - 360
+                    }, 500); 
+                });
+            });
+        </script>
+        
+        
+            <div class="page-tit3">Related Services</div>
+    <div class="row related-services">
+        
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a class="related-servicesbox" href="https://www.cd-genomics.com/16s-18s-its-amplicon-sequencing.html">
+                    <div class="related-servicesimg"><img src="https://www.cd-genomics.com/wp-content/themes/v1/img/public/related-1.jpg" loading="lazy" decoding="async" width="125" height="16" alt="16S/18S/ITS Amplicon Sequencing"></div>
+                    <div class="page-tit4">16S/18S/ITS Amplicon Sequencing</div>
+                </a>
+            </div>
+        
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a class="related-servicesbox" href="https://www.cd-genomics.com/metagenomic-shotgun-sequencing.html">
+                    <div class="related-servicesimg"><img src="https://www.cd-genomics.com/wp-content/themes/v1/img/public/related-16.jpg" loading="lazy" decoding="async" width="125" height="16" alt="Metagenomic Shotgun Sequencing"></div>
+                    <div class="page-tit4">Metagenomic Shotgun Sequencing</div>
+                </a>
+            </div>
+        
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a class="related-servicesbox" href="https://www.cd-genomics.com/viral-metagenomic-sequencing.html">
+                    <div class="related-servicesimg"><img src="https://www.cd-genomics.com/wp-content/themes/v1/img/public/related-11.jpg" loading="lazy" decoding="async" width="125" height="16" alt="Viral Metagenomic Sequencing"></div>
+                    <div class="page-tit4">Viral Metagenomic Sequencing</div>
+                </a>
+            </div>
+        
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a class="related-servicesbox" href="https://www.cd-genomics.com/metatranscriptomic-sequencing.html">
+                    <div class="related-servicesimg"><img src="https://www.cd-genomics.com/wp-content/themes/v1/img/public/related-8.jpg" loading="lazy" decoding="async" width="125" height="16" alt="Metatranscriptomic Sequencing"></div>
+                    <div class="page-tit4">Metatranscriptomic Sequencing</div>
+                </a>
+            </div>
+        
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a class="related-servicesbox" href="https://www.cd-genomics.com/microbial-whole-genome-sequencing.html">
+                    <div class="related-servicesimg"><img src="https://www.cd-genomics.com/wp-content/themes/v1/img/public/related-7.jpg" loading="lazy" decoding="async" width="125" height="16" alt="Microbial Whole Genome Sequencing"></div>
+                    <div class="page-tit4">Microbial Whole Genome Sequencing</div>
+                </a>
+            </div>
+        
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a class="related-servicesbox" href="https://www.cd-genomics.com/absolute-quantitative-16s-18s-its-amplicon-sequencing.html">
+                    <div class="related-servicesimg"><img src="https://www.cd-genomics.com/wp-content/themes/v1/img/public/related-10.jpg" loading="lazy" decoding="async" width="125" height="16" alt="Absolute Quantitative 16s/18s/ITS Amplicon Sequencing"></div>
+                    <div class="page-tit4">Absolute Quantitative 16s/18s/ITS Amplicon Sequencing</div>
+                </a>
+            </div>
+        
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a class="related-servicesbox" href="https://www.cd-genomics.com/microbial-identification-1.html">
+                    <div class="related-servicesimg"><img src="https://www.cd-genomics.com/wp-content/themes/v1/img/public/related-4.jpg" loading="lazy" decoding="async" width="125" height="16" alt="Microbial Identification"></div>
+                    <div class="page-tit4">Microbial Identification</div>
+                </a>
+            </div>
+            </div>
+
+            
+    </div>
+</div>
+
+<div class="pdf-modalbg pdf-modalbg-featured">
+<div class="demo-flex">
+    <div id="pdf-modal" class="pdf-modal">
+        <div class="row download-info-row">
+            <div class="col-lg-5 col-md-5 col-sm-5 col-xs-4">
+                <div class="download-info-left">
+                    <img id="FeaturedImg" src="" width="350" height="600" class="img-responsive" alt="">
+                </div>
+            </div>
+            
+            <script src="https://www.recaptcha.net/recaptcha/enterprise.js?render=6LdYM3spAAAAAKkuLE2v_xCLQHvqSw6IOTmZQWY2&hl=en" async defer></script>
+            <link href="https://www.cd-genomics.com/wp-content/themes/v1/css/validationEngine.jquery.css"
+                    rel="stylesheet">
+            <script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.validationEngine-en.js?v=1.0"></script>
+            <script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.validationEngine.js?v=1.0"></script>
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    // binds form submission and fields to the validation engine
+
+                    $("#FeaturedFormID").validationEngine({maxErrorsPerField: 1, validationEventTrigger: 'keyup',scroll:false});
+
+                    $("#FeaturedFormID").bind("jqv.form.validating", function (event) {
+                        $("#hookError").html("");
+                    });
+                    $("#FeaturedFormID").bind("jqv.form.result", function (event, errorFound) {
+                        if (errorFound) $("#hookError").append("There is some problems with your form");
+                    });
+                });
+            </script>
+            <div class="col-lg-7 col-md-7 col-sm-7 col-xs-8">
+                <div class="download-info-right">
+                    <h2 class="page-tit2">PDF Download</h2>
+                    <form id="FeaturedFormID" class="form-horizontal inquiry_form" method="post" action=""
+                            role="form" autocomplete="off">
+                        <div class="form-group">
+                            <span class="red">*</span> Email Address:<br>
+                            <input type="text" name="email" autocomplete="off"
+                                    class="form-control inputborderSecond validate[required,custom[email]] text-input"
+                                    placeholder="Email Address" onkeydown="if(event.key === 'Enter'){return false;}">
+                        </div>
+                        <div class="form-group">
+                            <div class="form-code">
+                                <p>CD Genomics needs the contact information you provide to us in order to contact
+                                    you about our products and services and other content that may be of interest to
+                                    you. By clicking below, you consent to the storage and processing of the
+                                    personal information submitted above by CD Genomics to provide the content you
+                                    have requested.</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-code checkbox">
+                                <input type="checkbox" id="agreement" name="check" class="form-control validate[required]">
+                                <label for="agreement" class="label">
+                                    <span class="checkbg">* I agree to receive communications from CD Genomics.</span>
+                                    <p>* Tick to confirm.</p>
+                                    <svg viewBox="-9 -9 43 35.191" width="16" height="16">
+                                        <path id="check-icon" d=" M 0 9 Q 8 17 8 17 Q 8 17 25 0" fill="none" stroke-width="6"
+                                            stroke="rgb(0,0,0)" stroke-linecap="round"></path>
+                                    </svg>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" id="FeaturedFilename" name="f_name" value="">
+                        <input type="hidden" name="act" value="send">
+                        <div class="form-group">
+                            <button type="button" onclick="download_pdf_submit()" id="fbtnsumibt"
+                                    class="Submitbutton submit btn">DOWNLOAD NOW
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+        <div class="close-pdf-modal close-pdf-modal-featured">×</div>
+        <script>
+            function download_pdf_submit() {
+                if ((typeof grecaptcha) != 'undefined') {
+
+                    grecaptcha.enterprise.ready(function () {
+                        grecaptcha.enterprise.execute('6LdYM3spAAAAAKkuLE2v_xCLQHvqSw6IOTmZQWY2', {action: 'submit'}).then(function (token) {
+                            var check1 = $('#agreement');
+                            if (check1.prop("checked")) {
+                                check1.siblings("label").children("p").removeClass("p-on");
+
+                            } else {
+                                check1.siblings("label").children("p").addClass("p-on");
+                            }
+                            if ($('#FeaturedFormID').validationEngine('validate')) {
+                                $("#fbtnsumibt").attr('disabled', true)
+                                let email = $("#FeaturedFormID input[name='email']").val()
+                                let f_name = $("#FeaturedFormID input[name='f_name']").val()
+
+
+                                $.post('https://www.cd-genomics.com/wp-admin/admin-ajax.php', {
+                                    email: email,
+                                    action: 'download_featured_submit',
+                                    file_name: f_name,
+                                    token: token,
+                                }, response => {
+                                    response = typeof response == 'string' ? JSON.parse(response) : response
+                                    if (response.code == 1) {
+                                        setCookie_s('download_info_submit', 'Zn3XX5adNx0%nv$2', 9999)
+                                        if (response.url != '') {
+                                            $(".pdf-modalbg").toggle("hide");
+                                            window.open(response.url);
+                                        }
+                                    }
+                                    $("#fbtnsumibt").attr('disabled', false)
+                                })
+                            }
+                        });
+                    });
+                }
+
+            }
+
+            function setCookie_s(c_name, value, exdays) {
+                var exdate = new Date();
+                exdate.setDate(exdate.getDate() + exdays);
+                var c_value = escape(value) + ((exdays == null) ? "" : ";expires=" + exdate.toUTCString());
+                document.cookie = c_name + "=" + c_value;
+            }
+
+        </script>
+
+    </div>
+</div>
+</div>
+
+
+
+<style>
+    .demo-info-row,.demo-info-row .inquiry_form input,.demo-info-row .inquiry_form textarea,.demo-info-row .inquiry_form .checkbg{font-size:12px;}
+    .demo-info-row .inquiry_form .row{margin-left:-5px;margin-right:-5px;}
+    .demo-info-row .inquiry_form .row>div{padding:0 5px;}
+</style>
+<div class="pdf-modalbg pdf-modalbg-banner">
+<div class="demo-flex">
+    <div id="pdf-modal-banner" class="pdf-modal">
+        <div class="row download-info-row demo-info-row">
+            <div class="col-lg-5 col-md-5 col-sm-5 col-xs-12">
+                <div class="download-info-left">
+                    <img id="FeaturedImgBanner" src="" width="350" height="600" class="img-responsive" alt="">
+                </div>
+            </div>
+            
+            <script src="https://www.recaptcha.net/recaptcha/enterprise.js?render=6LdYM3spAAAAAKkuLE2v_xCLQHvqSw6IOTmZQWY2&hl=en" async defer></script>
+            <link href="https://www.cd-genomics.com/wp-content/themes/v1/css/validationEngine.jquery.css"
+                    rel="stylesheet">
+            <script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.validationEngine-en.js?v=1.0"></script>
+            <script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.validationEngine.js?v=1.0"></script>
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    // binds form submission and fields to the validation engine
+
+                    $("#DemoReportFormBanner").validationEngine({maxErrorsPerField: 1, validationEventTrigger: 'keyup',scroll:false});
+
+                    $("#DemoReportFormBanner").bind("jqv.form.validating", function (event) {
+                        $("#hookError").html("");
+                    });
+                    $("#DemoReportFormBanner").bind("jqv.form.result", function (event, errorFound) {
+                        if (errorFound) $("#hookError").append("There is some problems with your form");
+                    });
+                });
+            </script>
+            <div class="col-lg-7 col-md-7 col-sm-7 col-xs-12">
+                <div class="download-info-right">
+                    <div class="page-tit3">Request a Demo Report</div>
+                    <p>Interested in seeing a sample project report? Complete the form below and our team will send the requested demo report to your email.</p>
+                    <form id="DemoReportFormBanner" class="form-horizontal inquiry_form" method="post" action="/pubr.html" role="form" autocomplete="off">
+                        <div class="form-group">
+                            <span class="red">*</span> Email Address:<br>
+                            <input type="text" name="email" autocomplete="off" class="form-control inputborderSecond validate[required,custom[email]] text-input" placeholder="Email Address" onkeydown="if(event.key === 'Enter'){return false;}">
+                        </div>
+                        <div class="form-group">
+                            <span class="red">*</span> Demo Report of Interest:<br>
+                            <input type="text"  name="services" class="form-control validate[required]" value="Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights" placeholder="Demo Report of Interest">
+                        </div>
+                    <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            Name:<br>
+                            <input type="text" name="fullname" class="form-control" placeholder="Name">
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                        <span class="red">*</span> Organization:<br>
+                            <input type="text"  name="org" class="form-control validate[required]" placeholder="Organization">
+                        </div>
+                    </div>
+                    </div>
+                        <div class="form-group">
+                        <span class="red">*</span> Project Description:<br>
+                            <textarea rows="2"  name="description" class="form-control validate[required]" placeholder="Please describe your project."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-code checkbox">
+                                <input type="checkbox" id="agreementBanner" name="check" class="form-control validate[required]">
+                                <label for="agreementBanner" class="label">
+                                    <span class="checkbg">* I agree to receive communications from CD Genomics.</span>
+                                    <p>* Tick to confirm.</p>
+                                    <svg viewBox="-9 -9 43 35.191" width="16" height="16">
+                                        <path id="check-icon" d=" M 0 9 Q 8 17 8 17 Q 8 17 25 0" fill="none" stroke-width="6"
+                                              stroke="rgb(0,0,0)" stroke-linecap="round"></path>
+                                    </svg>
+                                </label>
+                            </div>
+                        </div>
+                        <script>
+                            function onClickSubmitDemoReportFormBanner(e) {
+                                var check1 = $('#agreementBanner');
+                                if (check1.prop("checked")) {
+                                    check1.siblings("label").children("p").removeClass("p-on");
+
+                                } else {
+                                    check1.siblings("label").children("p").addClass("p-on");
+                                }
+                                if ((typeof grecaptcha) != 'undefined'){
+                                    grecaptcha.enterprise.ready(function() {
+                                        grecaptcha.enterprise.execute('6LdYM3spAAAAAKkuLE2v_xCLQHvqSw6IOTmZQWY2', {action: 'submit'}).then(function(token) {
+                                            // Add your logic to submit to your backend server here.
+                                            $('#g-recaptcha-response-demo-report-formidBanner').val(token)
+
+                                            if($('#DemoReportFormBanner').validationEngine('validate')){
+                                                $('#DemoReportFormBanner').submit();
+                                            }
+                                        });
+                                    });
+                                }
+                            }
+                        </script>
+                        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response-demo-report-formidBanner">
+                        <input type="hidden" name="business_code" value="">
+                        <input type="hidden" name="refAuthor" value="">
+                        <input type="hidden" name="AddTime" value="2025-05-07 08:28:20">
+                        <input type="hidden" name="act" value="send">
+                        <input type="hidden" name="type" value="2">
+                        <input type="hidden" name="SourcePage" value="Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights">
+                        <div class="form-group">
+                            <button type="button" onclick="onClickSubmitDemoReportFormBanner(this)" class="Submitbutton submit btn">Request Demo Report</button>
+                        </div>
+                        <div class="demo-report-notice">For research purposes only, not intended for clinical diagnosis, treatment, or individual health assessments.</div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+        <div class="close-pdf-modal close-pdf-modal-banner">×</div>
+
+
+    </div>
+</div>
+</div>
+<script type="text/javascript">
+    $(function () {
+        $(".pdf-click-banner").click(function () {
+            let img=$(this).data('img')
+
+            $("#FeaturedImgBanner").attr('src',img)
+            $(".pdf-modalbg-banner").toggle("slow");
+        });
+        $(".close-pdf-modal-banner").click(function () {
+            $(this).parents(".pdf-modalbg-banner").toggle("slow");
+        });
+    });
+</script>
+
+<script type="text/javascript">
+    $(function () {
+        const targetTexts = ["Sequencing", "Genotyping", "Population Genetics", "Bioinformatics", "Microarray", "Microarray Services", "Applications", "Transcriptome Sequencing"];
+        const text = $('.bread-crumb li:nth-child(2)').text();
+        const text1 = $('.bread-crumb li:nth-child(2) a').text();
+        const text2 = $('.bread-crumb li:nth-child(3)').text();
+        const text3 = $('.bread-crumb li:nth-child(3) a').text();
+        if (targetTexts.includes(text)) {
+            $(".banner_inpage .btn-guide").addClass("btn-block");
+            $(".banner_inpage .btn-report").addClass("btn-block");
+        }
+        if (targetTexts.includes(text1)) {
+            $(".banner_inpage .btn-guide").addClass("btn-block");
+            $(".banner_inpage .btn-report").addClass("btn-block");
+        }
+        if (targetTexts.includes(text2)) {
+            $(".banner_inpage .btn-guide").addClass("btn-block");
+            $(".banner_inpage .btn-report").removeClass("btn-block");
+            $(".banner_inpage .btn-report1").addClass("btn-block");
+        }
+        if (targetTexts.includes(text3)) {
+            $(".banner_inpage .btn-guide").addClass("btn-block");
+            $(".banner_inpage .btn-report").removeClass("btn-block");
+            $(".banner_inpage .btn-report1").addClass("btn-block");
+        }
+    });
+</script>
+
+<script type="text/javascript">
+    $(function () {
+        $('.fold li span.afinve2').on('click', function () {
+            var parent = $(this).parent().parent();
+            var labeul = $(this).parent().parent("li").find(">ul");
+            if ($(this).parent().parent().hasClass('open') == false) {
+                $(this).parent().parent("li").addClass("open").find(labeul).slideDown(300);
+                $(this).addClass("open")
+            } else {
+                $(this).parent().parent("li").removeClass("open").find(labeul).slideUp(300);
+                if ($(this).parent().parent().find("ul").length > 0) {
+                    $(this).removeClass("open")
+                } else {
+                    $(this).addClass("open")
+                }
+            }
+        });
+
+    });
+</script>
+
+
+<div class="container services-container greybg">
+    <div class="con_container">
+        <div class="row service-tit">
+            <div class="col-md-12 col-lg-12 col-sm-12">
+                <h2 class="page-tit2">Quote Request</h2>
+            </div>
+        </div>
+        
+<script src="https://www.recaptcha.net/recaptcha/enterprise.js?render=6LdYM3spAAAAAKkuLE2v_xCLQHvqSw6IOTmZQWY2&hl=en" async defer></script>
+<link href="https://www.cd-genomics.com/wp-content/themes/v1/css/validationEngine.jquery.css" rel="stylesheet" type="text/css">
+
+<script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.validationEngine-en.js"></script>
+<script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.validationEngine.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        // binds form submission and fields to the validation engine
+        $("#form-inquiry").validationEngine({maxErrorsPerField:1,validationEventTrigger:'keyup'});
+
+        $("#form-inquiry").bind("jqv.form.validating", function (event) {
+            $("#hookError").html("");
+        });
+        $("#form-inquiry").bind("jqv.form.result", function (event, errorFound) {
+            if (errorFound) $("#hookError").append("There is some problems with your form");
+        });
+    });
+</script>
+<form id="form-inquiry" name="form-inquiry" class="inquiry_form" method="post" action="/pub.html" role="form" autocomplete="off">
+    <div class="row">
+        <div class="col-sm-6">
+            <label>Name:</label>
+            <input type="text" id="firstname" name="fullname" class="form-control" placeholder="Name">
+        </div>
+        <div class="col-sm-6">
+            <label>Phone:</label>
+            <input type="text" id="phone" name="phone" class="form-control" placeholder="Phone">
+        </div>
+        <div class="col-sm-6">
+            <label><span class="red">*</span> Email:</label>
+            <textarea type="text" id="email" name="email" class="email-input form-control validate[required,custom[email]] Email_inquiry" placeholder="* Providing your work email helps us offer the best support for your research."></textarea>
+        </div>
+        <div class="col-sm-6">
+            <label><span class="red">*</span> Services &amp; Products of Interest:</label>
+            <input type="text" id="services" name="services" class="form-control validate[required]" value="Metagenomic Sequencing Data: Step-by-Step Guide From Quality Check to Insights" placeholder="Service &amp; Products Interested">
+        </div>
+        <div class="col-sm-12">
+            <label>Project Description:</label>
+            <textarea rows="4" id="description" name="description" class="form-control" placeholder="Please Input Project Description: "></textarea>
+        </div>
+        <div class="col-sm-6">
+            <label>Organization:</label>
+            <input type="text" id="org" name="org" class="form-control" placeholder="Organization">
+        </div>
+        <div class="col-md-6">
+            <div class="project-notes"><span>!</span> For research purposes only, not intended for clinical diagnosis, treatment, or individual health assessments.</div>
+        </div>
+        <script>
+            function onClickSubmit(e) {
+                if ((typeof grecaptcha) != 'undefined'){
+                    grecaptcha.enterprise.ready(function() {
+                        grecaptcha.enterprise.execute('6LdYM3spAAAAAKkuLE2v_xCLQHvqSw6IOTmZQWY2', {action: 'submit'}).then(function(token) {
+                            // Add your logic to submit to your backend server here.
+                            $('#g-recaptcha-responseid').val(token)
+
+                            if($('#form-inquiry').validationEngine('validate')){
+                                $('#form-inquiry').submit();
+                            }
+                        });
+                    });
+                }
+            }
+        </script>
+        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-responseid">
+        <input type="hidden" name="business_code" value="">
+        <input type="hidden" name="refAuthor" value="">
+        <input type="hidden" name="AddTime" value="2025-05-07 08:28:20">
+        <input type="hidden" name="act" value="send">
+        <div class="col-sm-6">
+            <button type="button" class="submit btn" onclick="onClickSubmit(this)" id="btnsumibt">Submit</button>
+        </div>
+    </div>
+</form>
+    </div>
+</div>
+
+
+
+</main><footer role="contentinfo"><div class="foot">
+    <div class="con_container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3 col-sm-12">
+                <a href="/" aria-label="CD Genomics home"><img loading="lazy" decoding="async" class="foot-logo" width="252" height="72" src="https://www.cd-genomics.com/wp-content/themes/v1/img/logo.svg" alt="CD Genomics"/></a>
+            </div>
+            <div class="col-lg-4 col-md-3 col-sm-5">
+                <div class="page-tit4">Contact CD Genomics</div>
+                <ul class="li-two">
+                    <li><span class="fa icon-map-marker"></span> <span id="xload-fa" class="xload-tel" data-file="https://www.cd-genomics.com/wp-content/themes/v1/_noindex/ajax/d0cf3fa3365514d3" data-scroll="false"></span><script>$(function () { $("#xload-fa").xload(); });</script><noscript><img loading="lazy" decoding="async" width="252" height="72" src="https://www.cd-genomics.com/wp-content/themes/v1/_noindex/address.svg" alt="address" style="height: 36px;display: inline-block;margin-top: 4px;"></noscript></li>
+                    <li><span class="fa icon-phone"></span> <span id="xload-ft" class="xload-tel" data-file="https://www.cd-genomics.com/wp-content/themes/v1/_noindex/ajax/1f3bd67bd2d9720c" data-scroll="false"></span><script>$(function () { $("#xload-ft").xload(); });</script><noscript><img loading="lazy" decoding="async" width="252" height="72" src="https://www.cd-genomics.com/wp-content/themes/v1/_noindex/phone.svg" alt="phone" style="height: 36px;display: inline-block;margin-top: 4px;"></noscript></li>
+                    <li><span class="fa icon-fax"></span> <span id="xload-ff" class="xload-tel" data-file="https://www.cd-genomics.com/wp-content/themes/v1/_noindex/ajax/2dd2e32c96396fb6" data-scroll="false"></span><script>$(function () { $("#xload-ff").xload(); });</script><noscript><img loading="lazy" decoding="async" width="252" height="72" src="https://www.cd-genomics.com/wp-content/themes/v1/_noindex/fax.svg" alt="fax" style="height: 36px;display: inline-block;margin-top: 4px;"></noscript></li>
+                    <li><span class="fa icon-envelope"></span> <span id="xload-fe" class="xload-tel" data-file="https://www.cd-genomics.com/wp-content/themes/v1/_noindex/ajax/347e411ce706e118" data-scroll="false"></span><script>$(function () { $("#xload-fe").xload(); });</script><noscript><a class="email-info"></a></noscript></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-4">
+                <div class="page-tit4">Services</div>
+                <ul class="li-one">
+                    <li><a href="/next-generation-sequencing.html" aria-label="Next Generation Sequencing">Next Generation Sequencing</a></li>
+                    <li><a href="/long-read-sequencing.html" aria-label="Long-Read Sequencing">Long-Read Sequencing</a></li>
+                    <li><a href="/genotyping.html" aria-label="Genotyping">Genotyping</a></li>
+                    <li><a href="/bioinformatics-services.html" aria-label="Bioinformatics Services">Bioinformatics Services</a></li>
+                    <li><a href="/microarray-services.html" aria-label="Microarray Services">Microarray Services</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-sm-3">
+                <div class="page-tit4"><a href="/about-us.html" aria-label="About Us"><span class="fa icon-flask" aria-hidden="true"></span> About Us</a></div>
+                <div class="page-tit4"><a href="/contact-us.html" aria-label="Contact Us"><span class="fa icon-globe" aria-hidden="true"></span> Contact Us</a></div>
+                <div class="page-tit4"><a href="/blog" aria-label="Blog"><span class="f-blog">B</span> Blog</a></div>
+                <a class="f-btn" href="/ordering.html" aria-label="Submit Your Request">Submit Your Request</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="f-fluid text-center">
+    <div class="global-sites-links"><strong>Global Sites:</strong>
+                    <a href="https://de.cd-genomics.com/" target="_blank" rel="noopener noreferrer" aria-label="CD Genomics German site">German</a> | <a href="https://fr.cd-genomics.com/" target="_blank" rel="noopener noreferrer" aria-label="CD Genomics French site">French</a> | <a href="https://pt.cd-genomics.com/" target="_blank" rel="noopener noreferrer" aria-label="CD Genomics Portuguese site">Portuguese</a>
+            </div>
+    <a href="/terms-conditions.html" rel="nofollow" aria-label="Terms and Conditions">Terms &amp; Conditions</a> | <a href="/privacy-policy.html" rel="nofollow" aria-label="Privacy Policy">Privacy Policy</a> | <a href="/feedback.html" rel="nofollow" aria-label="Feedback">Feedback</a>&nbsp;&nbsp;  Copyright © <span id="footer-copyright"></span> CD Genomics. All rights reserved.
+    <div class="foot-link">
+        <ul class="so-two">
+            <li><a href="https://www.facebook.com/pages/CD-Genomics/1433298210256701" aria-label="Visit CD Genomics on Facebook" target="_blank" rel="noopener noreferrer"><span class="fa icon-facebook" aria-hidden="true"></span></a></li>
+            <li><a href="https://x.com/CDGenomics2005" aria-label="Visit CD Genomics on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 448 448" width="12" height="12" aria-hidden="true" focusable="false"><path d="M51.7 405.3c8.1-9.5 16.1-19.1 24.3-28.6 36.4-42.3 72.9-84.5 109.4-126.8 1.8-2.1 2-3.4.3-5.8C141.9 180.5 98 116.8 54.1 53c-.8-1.1-1.5-2.3-2.3-3.4.9-1 1.9-.6 2.7-.6 32.7-.1 65.3 0 97.9-.1 2.3 0 3.5.9 4.8 2.7 28.7 41.7 57.4 83.5 86.2 125.3 1.8 2.6 2.5 2.9 4.8.3 35.5-41.3 71.1-82.6 106.7-124 2.6-2.9 5-4.4 9-4.3 8.2.4 16.4.2 25.4.2-3.2 3.8-6 7-8.7 10.3-39.3 45.6-78.6 91.2-118.1 136.8-2.6 3-2.7 4.8-.4 8.1 45.5 65.9 90.9 131.9 136.4 198 .7 1 1.3 2.2 1.9 3.2H296.6c-.6-1-1.1-2-1.9-2.9-30.3-44-60.6-88.1-90.9-132.1-2.3-3.3-2.3-3.3-4.8-.3-25 29-50 58-74.9 87-13.9 16.1-27.6 32.2-41.4 48.3-10.5-.2-20.8-.2-31-.2zM93.8 72.6c.6 1 1.1 1.9 1.8 2.8 4.8 6.9 9.7 13.9 14.6 20.8 66.2 94.6 132.5 189.1 198.6 283.7 1.7 2.4 3.3 3.2 6.2 3.2 13-.2 26-.1 39-.1 1.2 0 2.5.4 3.7-.6-.5-.8-1-1.6-1.5-2.3-71.3-101.7-142.6-203.6-213.9-305.5-1.3-1.9-2.7-2.5-4.8-2.4-13.5.1-27 .1-40.5.1-.9-.2-2.1-.4-3.2.3z" stroke="#ffffff" style="fill:#ffffff"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/cd-genomics" aria-label="Visit CD Genomics on LinkedIn" target="_blank" rel="noopener noreferrer"><span class="fa icon-linkedin" aria-hidden="true"></span></a></li>
+        </ul>
+    </div>
+</div>
+<div id="back-to-top" class="backtop" role="button" tabindex="0" aria-label="Back to top"><span class="fa icon-caret-up" aria-hidden="true"></span> Top</div></footer>
+<script type="text/javascript">
+    var copyright = document.getElementById("footer-copyright");
+    copyright.innerText = new Date().getFullYear();
+</script>
+<script src="https://www.cd-genomics.com/wp-content/themes/v1/js/menu.min.js?v=202512309" type="text/javascript"></script>
+<script defer="defer" src="https://www.cd-genomics.com/wp-content/themes/v1/js/base.js?v=202609280" type="text/javascript"></script>
+<script defer="defer" src="https://www.cd-genomics.com/wp-content/themes/v1/_noindex/ajax/jquery.base64.js?v=24526546" type="text/javascript"></script>
+
+<script>privacy_policy_config = {name: "4sRtQp", debug: true, url: "https://www.cd-genomics.com/privacy-policy.html"};</script>
+<script src="https://www.cd-genomics.com/wp-content/themes/v1/js/jquery.privacy.policy.js" type="text/javascript"></script>
+<style> 
+.grecaptcha-badge{position:fixed !important;bottom:0 !important;right:0 !important;z-index:9999 !important;transform:none !important;overflow:hidden !important;width:70px !important;height:60px !important;transition:width 0.3s ease !important;box-shadow:none !important;}
+.grecaptcha-badge:hover{width:256px !important;}
+body>.grecaptcha-badge{visibility:visible !important;}
+</style>
+</body>
+</html>
