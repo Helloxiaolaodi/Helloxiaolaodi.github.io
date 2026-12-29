@@ -5,6 +5,7 @@
 #tufted.margin-note({
   html.elem("span", attrs: (class: "photo-stack"), {
     image("imgs/10-cycling-meaning-spring.jpg", width: 140pt)
+    image("imgs/08-cycling-jiangxi-6-citys-map.jpg", width: 140pt)
     image("imgs/01-home-photo-1.jpg", width: 140pt)
     image("imgs/02-cycling-jiangxi-4-citys.jpg", width: 140pt)
     image("imgs/03-pbp2027-jiangxi-brm200-medal.jpg", width: 140pt)
